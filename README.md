@@ -1,8 +1,9 @@
 # haute-couture
 
-**GitHub Pages:** https://wenhuizhang.github.io/haute-couture/
-
 # FORM / STYLE — 私人订制
+
+**正式访问地址（无自定义 DNS，仅用 GitHub Pages 项目页）：**  
+https://wenhuizhang.github.io/haute-couture/
 
 A multilingual static tailoring atlas, brand comparator and in-browser fitting studio.  
 多语言身形图鉴、二十品牌比较、纸样设计与本地试衣工具。
@@ -19,13 +20,12 @@ No runtime dependencies beyond Node 18+ (build and tests) and Python 3 (local st
 
 ## Deploy (GitHub Pages · 方案一)
 
-线上站点：**https://wenhuizhang.github.io/haute-couture/**
-
+- **线上 URL：** https://wenhuizhang.github.io/haute-couture/（未绑定独立域名，不配置 CNAME / DNS）
 - **Source：** [Settings → Pages](https://github.com/wenhuizhang/haute-couture/settings/pages) → **Build and deployment → GitHub Actions**（已启用）
 - **流程：** 推送到 `main` 触发 [`.github/workflows/pages.yml`](.github/workflows/pages.yml)：`npm run check`（`build` + `test`）→ 上传并发布 **`dist/`**
 - **本地：** `dist/` 不纳入版本库，改 `src/` 后先 `npm run check`，再 push；PR 由 [`.github/workflows/ci.yml`](.github/workflows/ci.yml) 跑同样检查
 
-项目页路径为 `/haute-couture/`，站内均为相对链接，无需 `base` 配置。
+站内为相对链接，路径前缀 `/haute-couture/` 由 GitHub 项目页自动提供，无需 `<base>`。
 
 ## Repository layout
 

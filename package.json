@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "description": "Multilingual tailoring atlas, brand comparator, and in-browser fitting studio (FORM / STYLE).",
+  "homepage": "https://wenhuizhang.github.io/haute-couture/",
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
