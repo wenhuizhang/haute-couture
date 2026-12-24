@@ -42,7 +42,7 @@ function changeLanguage(code){
  const panel=$('#lang-panel');if(!Ls.has(code)||code===lang){if(panel)panel.hidden=true;return}
  try{localStorage.setItem('atelier.language',code)}catch{}
  if(page===4)try{sessionStorage.setItem('settings',JSON.stringify({values:[...document.querySelectorAll('input[type=number]')].map(n=>n.value),i:$('#shape').value,cut:$('#cut').selectedIndex}))}catch{}
- if(page===2)params.set('pair',[...document.querySelectorAll('main select')].map(s=>s.value).join(','))
+ if(page===2){const s=[...document.querySelectorAll('.compare-select')];params.set('pair',s.map(x=>x.value).join(','));params.set('n',s.length)}
  params.set('lang',code);location.search=params
 }
 function vocab(){

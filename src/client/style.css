@@ -659,8 +659,56 @@ article small {
     box-shadow: 0 12px 40px #27151912
 }
 
+.compare-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 20px;
+    margin-bottom: 8px
+}
+
+.compare-count {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 999px;
+    background: #f2f4f7;
+    border: 1px solid #e4e7ec
+}
+
+.compare-count button {
+    min-width: 2.2rem;
+    padding: 6px 10px;
+    font-size: 12px;
+    border: none;
+    border-radius: 999px;
+    background: transparent
+}
+
+.compare-count button.on {
+    background: #fff;
+    color: var(--wine);
+    box-shadow: 0 1px 3px #10182826
+}
+
+.compare-count span {
+    padding: 0 10px 0 4px;
+    font-size: 12px;
+    color: #667085
+}
+
+.compare-hint {
+    margin: 0 0 10px;
+    font-size: 12px;
+    color: #806e5f
+}
+
 .compare-toolbar {
-    margin: 14px 0 18px
+    margin: 0;
+    flex: 1;
+    min-width: min(100%, 280px)
 }
 
 .compare-toolbar input {
@@ -694,11 +742,37 @@ article small {
     background: #f3eadc
 }
 
+.compare-pills button.on {
+    border-color: var(--wine);
+    background: var(--wine);
+    color: var(--cream)
+}
+
 .compare-stage {
     display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    gap: clamp(12px, 2vw, 24px);
-    align-items: start
+    gap: clamp(10px, 1.5vw, 16px);
+    align-items: stretch;
+    margin-top: 14px
+}
+
+.compare-stage[data-cols="1"] {
+    grid-template-columns: minmax(0, 1fr)
+}
+
+.compare-stage[data-cols="2"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr))
+}
+
+.compare-stage[data-cols="3"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr))
+}
+
+.compare-stage[data-cols="4"] {
+    grid-template-columns: repeat(4, minmax(0, 1fr))
+}
+
+.compare-stage[data-cols="5"] {
+    grid-template-columns: repeat(5, minmax(0, 1fr))
 }
 
 .compare-slot label {
@@ -720,21 +794,9 @@ article small {
     background: #fff
 }
 
-.compare-vs {
-    align-self: center;
-    margin: 0;
-    padding: 6px 10px;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: .14em;
-    color: #667085;
-    background: #f2f4f7;
-    border-radius: 999px
-}
-
 .compare-card {
-    padding: 14px 16px;
-    min-height: 8rem;
+    padding: 12px 14px;
+    min-height: 6.5rem;
     border: 1px solid var(--line);
     background: #fff
 }
@@ -756,99 +818,109 @@ article small {
     color: #806e5f
 }
 
-.compare-rows {
-    margin-top: 22px;
-    border-top: 1px solid var(--line)
+.compare-table-wrap {
+    margin-top: 18px;
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #fff
 }
 
-.compare-row {
-    display: grid;
-    grid-template-columns: 1fr minmax(72px, 9rem) 1fr;
-    gap: 12px;
-    align-items: center;
-    padding: 14px 0;
-    border-bottom: 1px solid #ebe4d8
+.compare-table {
+    width: 100%;
+    min-width: min(100%, 36rem);
+    border-collapse: collapse;
+    font-size: 12px;
+    line-height: 1.45
 }
 
-.compare-dim {
-    text-align: center;
+.compare-table th,
+.compare-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #ebe4d8;
+    vertical-align: top;
+    text-align: start
+}
+
+.compare-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: #f9fafb;
     font-size: 11px;
     letter-spacing: .06em;
-    color: #806e5f;
-    line-height: 1.35
+    color: #475467
 }
 
-.compare-cell {
-    font-size: 13px;
-    line-height: 1.55;
-    min-width: 0
+.compare-table th[scope="row"] {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    min-width: 5.5rem;
+    max-width: 8rem;
+    background: #faf7ef;
+    font-weight: 400;
+    color: #806e5f
 }
 
-.compare-text .compare-cell {
-    font-size: 12px;
+.compare-table tbody tr:last-child th,
+.compare-table tbody tr:last-child td {
+    border-bottom: none
+}
+
+.compare-text-row td {
+    font-size: 11px;
     color: #3d3530
 }
 
-.bar-wrap {
+.bar-in-cell {
     display: flex;
     align-items: center;
     gap: 8px;
-    width: 100%
+    min-width: 4.5rem
 }
 
-.bar-wrap.bar-l {
-    flex-direction: row-reverse;
-    justify-content: flex-start
-}
-
-.bar-wrap.bar-r {
-    justify-content: flex-start
-}
-
-.bar {
+.bar-in-cell .bar {
     flex: 1;
     height: 8px;
-    max-width: 100%;
     border-radius: 999px;
     background: linear-gradient(90deg, var(--wine), #9a3d52)
 }
 
-.bar-val {
+.bar-in-cell span {
     flex-shrink: 0;
-    width: 1.5em;
-    font-size: 12px;
+    width: 1.25em;
     font-variant-numeric: tabular-nums;
-    color: var(--wine)
+    color: var(--wine);
+    font-size: 11px
 }
 
 .house-dir article[hidden] {
     display: none
 }
 
-@media(max-width:768px) {
-    .compare-stage {
-        grid-template-columns: 1fr;
-        gap: 12px
+@media(max-width:900px) {
+
+    .compare-stage[data-cols="3"],
+    .compare-stage[data-cols="4"],
+    .compare-stage[data-cols="5"] {
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+    }
+}
+
+@media(max-width:600px) {
+
+    .compare-stage,
+    .compare-stage[data-cols] {
+        grid-template-columns: 1fr
     }
 
-    .compare-vs {
-        justify-self: center
+    .compare-head {
+        flex-direction: column;
+        align-items: stretch
     }
 
-    .compare-row {
-        grid-template-columns: 1fr;
-        gap: 6px;
-        padding: 12px 0
-    }
-
-    .compare-dim {
-        order: -1;
-        text-align: start;
-        font-size: 10px
-    }
-
-    .compare-text .compare-cell:first-child {
-        border-bottom: 1px dashed #ebe4d8;
-        padding-bottom: 8px
+    .compare-toolbar input {
+        max-width: none
     }
 }
