@@ -1,6 +1,6 @@
 # haute-couture
 
-[FORM / STYLE · Live website](https://form-style-atelier.halvedmalt256.chatgpt.site)
+**GitHub Pages:** https://wenhuizhang.github.io/haute-couture/
 
 # FORM / STYLE — 私人订制
 
@@ -15,7 +15,9 @@ npm test         # geometry, content, and 50-locale checks
 npm start        # http://localhost:8080
 ```
 
-No runtime dependencies beyond Node 18+ (build and tests) and Python 3 (local static server). No analytics, external fonts, API keys, or photo uploads. Deploy the contents of `dist/` at any static host after `npm run build`. All page links are relative.
+No runtime dependencies beyond Node 18+ (build and tests) and Python 3 (local static server). No analytics, external fonts, API keys, or photo uploads. All page links are relative.
+
+**Deploy:** Pushes to `main` run [`.github/workflows/pages.yml`](.github/workflows/pages.yml) — `npm run check`, then publish `dist/` to GitHub Pages. Enable once in the repo: **Settings → Pages → Build and deployment → Source: GitHub Actions**. You can also deploy `dist/` to any static host after `npm run build`.
 
 ## Repository layout
 

@@ -59,4 +59,5 @@ for (const page of ['index', 'shapes', 'houses', 'notes', 'studio']) {
   fs.writeFileSync(path.join(dist, `${page}.html`), html)
 }
 
+fs.writeFileSync(path.join(dist, '.nojekyll'), '')
 console.log('Built dist/ from src/')
