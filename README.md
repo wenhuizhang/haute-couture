@@ -27,6 +27,11 @@ No runtime dependencies beyond Node 18+ (build and tests) and Python 3 (local st
 
 站内为相对链接，路径前缀 `/haute-couture/` 由 GitHub 项目页自动提供，无需 `<base>`。
 
+### 若打开 `haute-couture.com` 出现 Cloudflare Error 1001
+
+本仓库**没有**配置该域名，也没有 `CNAME` 文件。站点只在 **https://wenhuizhang.github.io/haute-couture/** 发布。  
+`haute-couture.com` 若在 Cloudflare 开户但未添加有效 DNS（或未把 NS 指到注册商要求的地址），会出现 **DNS resolution error**。请改用上面的 GitHub 链接；若暂时不用自有域名，可在 Cloudflare 暂停站点或补全 DNS 后再在 [Pages 设置](https://github.com/wenhuizhang/haute-couture/settings/pages) 里填 Custom domain。
+
 ## Repository layout
 
 | Path | Role |
