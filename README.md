@@ -17,13 +17,15 @@ npm start        # http://localhost:8080
 
 No runtime dependencies beyond Node 18+ (build and tests) and Python 3 (local static server). No analytics, external fonts, API keys, or photo uploads. All page links are relative.
 
-**GitHub Pages (pick one):**
+## Deploy (GitHub Pages · 方案一)
 
-1. **GitHub Actions (recommended)** — [Settings → Pages](https://github.com/wenhuizhang/haute-couture/settings/pages): **Build and deployment → Source → GitHub Actions**. Each push to `main` runs [`.github/workflows/pages.yml`](.github/workflows/pages.yml) (`npm run check`, then publish fresh `dist/`). After enabling, re-run the latest failed workflow or push again.
+线上站点：**https://wenhuizhang.github.io/haute-couture/**
 
-2. **Branch `/dist`** — Same settings page: **Source → Deploy from branch → Branch `main` → Folder `/dist`**. Uses the `dist/` already in the repo (run `npm run build` locally before you commit if you change sources).
+- **Source：** [Settings → Pages](https://github.com/wenhuizhang/haute-couture/settings/pages) → **Build and deployment → GitHub Actions**（已启用）
+- **流程：** 推送到 `main` 触发 [`.github/workflows/pages.yml`](.github/workflows/pages.yml)：`npm run check`（`build` + `test`）→ 上传并发布 **`dist/`**
+- **本地：** `dist/` 不纳入版本库，改 `src/` 后先 `npm run check`，再 push；PR 由 [`.github/workflows/ci.yml`](.github/workflows/ci.yml) 跑同样检查
 
-Site URL: **https://wenhuizhang.github.io/haute-couture/** (project pages; relative links work under this path.)
+项目页路径为 `/haute-couture/`，站内均为相对链接，无需 `base` 配置。
 
 ## Repository layout
 
@@ -34,7 +36,7 @@ Site URL: **https://wenhuizhang.github.io/haute-couture/** (project pages; relat
 | `src/template.html` | Shared HTML shell for all pages |
 | `assets/images/` | Illustrations and Chinese posters (copied into `dist/` on build) |
 | `scripts/build.mjs` | Assembles `dist/content.js`, `dist/languages.js`, HTML, and assets |
-| `dist/` | **Build output** — deploy this directory |
+| `dist/` | **Build output**（`npm run build`，仅本地或 CI；GitHub Actions 发布） |
 | `test.cjs` | Regression tests run against `dist/` |
 
 Edit copy in `src/data/`, UI in `src/client/`, then `npm run check` before committing.
