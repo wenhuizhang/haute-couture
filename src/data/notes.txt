@@ -1,0 +1,9 @@
+人体测量|Landmarks|标记自然腰线，分别量胸高、胸距、肩斜、前后腰节和腰至臀线距离。围度处软尺水平，不压迫身体。|Mark the natural waist. Record bust height and spacing, shoulder slope, front and back waist lengths and hip depth. Keep girth tape level without compression.
+松量分配|Ease|成衣围度减人体围度即总松量，包含活动与造型空间。弹力面料可用负松量，先测伸长与回弹。|Finished girth minus body girth gives total ease for movement and shape. Test stretch and recovery before using negative ease.
+省道与切展|Darts and spreading|以胸点为旋转中心，闭合原省并打开新省，缝制省尖退离胸点。公主线可合并胸省和腰省。|Pivot at the apex, closing one dart to open another. End the stitched dart short of the apex. A princess seam combines bust and waist shaping.
+面料力学|Textile mechanics|克重 GSM 是单位面积质量。弯曲刚度影响挺度，剪切性能影响斜向变形。同版对比真丝、粗花呢与欧根纱。|GSM measures mass per area. Bending stiffness affects structure and shear affects bias distortion. Compare silk, tweed and organza on one pattern.
+廓形词典|Silhouette glossary|H 直身，X 收腰，A 放摆，V 宽肩，O 茧型，I 柱形。衣服轮廓与人体特征可自由组合。|H straight, X fitted waist, A flared, V wide shoulder, O cocoon and I column. Any garment outline can be explored on different bodies.
+数字样衣|Digital fitting|在 CLO 3D 中保持人体与姿势不变，逐项改变松量和面料参数，对比压力图与应变图，再用坯布样衣验证。|In CLO 3D hold avatar and pose constant. Vary ease and fabric one at a time, compare pressure and strain maps, then test a muslin.
+试衣顺序|Fit sequence|先看肩颈与前后平衡，再查胸、腰、臀和活动量。每次只改一个变量，复核侧缝、对位点和丝缕。|Start with neck, shoulder and balance. Check bust, waist, hip and movement. Change one variable, then recheck seams, notches and grain.
+学习路径|Study sequence|从 Chanel 短外套、Celine 直筒裤到 Max Mara 大衣和 Burberry 风衣，再练 Dior 收腰、Armani 软结构与 McQueen 雕塑肩。|Start with a Chanel-style box jacket and Celine trousers. Progress to coats and trenches, Dior waist shaping, Armani softness and McQueen shoulder structure.
+色彩策略|Colour strategies|黑白用明度对比，大地色靠同色深浅，橄榄绿与芥末黄强调色相反差。试衣时在自然光下比较面料光泽。|Try black and white for value contrast, tonal earth colours for depth or olive and mustard for hue contrast. Compare sheen in daylight.
