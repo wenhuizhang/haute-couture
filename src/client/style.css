@@ -383,75 +383,128 @@ meter {
     }
 }
 
+.lang-wrap {
+    position: relative;
+    flex-shrink: 0;
+    margin-inline-start: auto
+}
+
 #lang {
     font-size: 12px;
     white-space: nowrap;
-    max-width: 55vw;
+    max-width: min(28vw, 11rem);
     overflow: hidden;
     text-overflow: ellipsis;
     border-radius: 2px;
     padding: 5px 10px
 }
 
-dialog {
-    width: min(280px, 88vw);
-    padding: 14px 16px;
-    max-height: 86dvh;
+.lang-panel {
+    position: fixed;
+    z-index: 200;
+    top: var(--lang-top, 4rem);
+    right: var(--lang-right, 5vw);
+    left: auto;
+    width: min(220px, 88vw);
+    max-height: min(70dvh, 26rem);
+    padding: 10px 12px 12px;
+    display: flex;
+    flex-direction: column;
     background: var(--cream);
     border: 1px solid var(--line);
     color: var(--wine);
-    margin: auto
+    box-shadow: 0 10px 32px #2715192e
 }
 
-dialog::backdrop {
-    background: #27151980;
-    backdrop-filter: blur(4px)
-}
-
-.chooser {
+.lang-head {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    font-size: 14px;
-    gap: 8px
+    gap: 8px;
+    font-size: 11px;
+    letter-spacing: .08em;
+    color: #806e5f;
+    margin-bottom: 6px
 }
 
-.chooser b {
-    font-size: 13px;
-    letter-spacing: .06em;
-    font-weight: 400
+.lang-head button {
+    padding: 0 6px;
+    line-height: 1.2;
+    border-color: transparent;
+    font-size: 18px
 }
 
-#query {
+.lang-panel #query {
     width: 100%;
-    margin: 8px 0;
-    font-size: 13px;
-    padding: 6px 10px;
+    margin: 0 0 6px;
+    font-size: 12px;
+    padding: 5px 8px;
     cursor: text;
     background: #fff
 }
 
-#options {
+.lang-panel #options {
     display: flex;
     flex-direction: column;
-    gap: 2px;
-    max-height: 55dvh;
-    overflow-y: auto
+    gap: 1px;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-width: thin
 }
 
-#options button {
-    padding: 5px 8px;
-    font-size: 12px;
+.lang-panel #options button {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 4px 6px;
+    font-size: 11px;
     line-height: 1.35;
     border-color: transparent;
     text-align: start
 }
 
-#options button:hover,
-#options button:focus,
-#options button[lang]:focus-visible {
+.lang-name {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.lang-code {
+    flex-shrink: 0;
+    font: 10px/1.2 Arial, sans-serif;
+    letter-spacing: .03em;
+    opacity: .55
+}
+
+.lang-panel #options button.on {
+    background: #f3eadc
+}
+
+.lang-panel #options button.on .lang-code {
+    opacity: .85
+}
+
+.lang-panel #options button:hover,
+.lang-panel #options button:focus,
+.lang-panel #options button[lang]:focus-visible {
     background: var(--wine);
     color: var(--cream)
+}
+
+.lang-panel #options button:hover .lang-code,
+.lang-panel #options button:focus .lang-code {
+    opacity: .9;
+    color: inherit
+}
+
+.lang-empty {
+    margin: 8px 6px;
+    font-size: 11px;
+    color: #806e5f
 }
 
 header {
@@ -536,18 +589,23 @@ svg,
 }
 
 @media(max-width:600px) {
-    dialog {
-        padding: 12px
+    .lang-panel {
+        width: min(200px, 92vw);
+        padding: 8px 10px 10px
     }
 
-    #options button {
-        font-size: 11px;
-        padding: 4px 6px;
+    .lang-panel #options button {
+        font-size: 10px;
+        padding: 3px 4px
+    }
+
+    .lang-panel #options button .lang-name {
+        white-space: normal;
         overflow-wrap: anywhere
     }
 
     #lang {
-        max-width: 47vw;
+        max-width: 40vw;
         font-size: 11px;
         padding: 4px 8px
     }
