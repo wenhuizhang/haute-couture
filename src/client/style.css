@@ -650,3 +650,205 @@ article small {
 .split>article>div>h2 {
     margin-top: 24px
 }
+
+.house-compare {
+    margin-top: 8px;
+    padding: clamp(16px, 2.5vw, 28px);
+    border: 1px solid var(--line);
+    background: linear-gradient(180deg, #fff 0%, #faf6ee 100%);
+    box-shadow: 0 12px 40px #27151912
+}
+
+.compare-toolbar {
+    margin: 14px 0 18px
+}
+
+.compare-toolbar input {
+    width: 100%;
+    max-width: 420px;
+    padding: 10px 14px;
+    font-size: 14px;
+    border-radius: 999px;
+    border: 1px solid #d0d5dd;
+    background: #fff
+}
+
+.compare-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 4px
+}
+
+.compare-pills button {
+    padding: 5px 12px;
+    font-size: 12px;
+    border-radius: 999px;
+    border: 1px solid #d0d5dd;
+    background: #fff
+}
+
+.compare-pills button:hover,
+.compare-pills button:focus-visible {
+    border-color: var(--wine);
+    background: #f3eadc
+}
+
+.compare-stage {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: clamp(12px, 2vw, 24px);
+    align-items: start
+}
+
+.compare-slot label {
+    display: block;
+    font-size: 11px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: #806e5f;
+    margin-bottom: 6px
+}
+
+.compare-select {
+    width: 100%;
+    margin-bottom: 12px;
+    padding: 10px 12px;
+    font-size: 15px;
+    border-radius: 10px;
+    border: 1px solid #d0d5dd;
+    background: #fff
+}
+
+.compare-vs {
+    align-self: center;
+    margin: 0;
+    padding: 6px 10px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .14em;
+    color: #667085;
+    background: #f2f4f7;
+    border-radius: 999px
+}
+
+.compare-card {
+    padding: 14px 16px;
+    min-height: 8rem;
+    border: 1px solid var(--line);
+    background: #fff
+}
+
+.compare-card h2 {
+    margin: 0 0 6px;
+    font-size: clamp(22px, 2.5vw, 30px)
+}
+
+.compare-tag {
+    margin: 0 0 8px;
+    font-size: 13px;
+    color: #754c33
+}
+
+.compare-designers {
+    margin: 0 0 10px;
+    font-size: 12px;
+    color: #806e5f
+}
+
+.compare-rows {
+    margin-top: 22px;
+    border-top: 1px solid var(--line)
+}
+
+.compare-row {
+    display: grid;
+    grid-template-columns: 1fr minmax(72px, 9rem) 1fr;
+    gap: 12px;
+    align-items: center;
+    padding: 14px 0;
+    border-bottom: 1px solid #ebe4d8
+}
+
+.compare-dim {
+    text-align: center;
+    font-size: 11px;
+    letter-spacing: .06em;
+    color: #806e5f;
+    line-height: 1.35
+}
+
+.compare-cell {
+    font-size: 13px;
+    line-height: 1.55;
+    min-width: 0
+}
+
+.compare-text .compare-cell {
+    font-size: 12px;
+    color: #3d3530
+}
+
+.bar-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%
+}
+
+.bar-wrap.bar-l {
+    flex-direction: row-reverse;
+    justify-content: flex-start
+}
+
+.bar-wrap.bar-r {
+    justify-content: flex-start
+}
+
+.bar {
+    flex: 1;
+    height: 8px;
+    max-width: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--wine), #9a3d52)
+}
+
+.bar-val {
+    flex-shrink: 0;
+    width: 1.5em;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    color: var(--wine)
+}
+
+.house-dir article[hidden] {
+    display: none
+}
+
+@media(max-width:768px) {
+    .compare-stage {
+        grid-template-columns: 1fr;
+        gap: 12px
+    }
+
+    .compare-vs {
+        justify-self: center
+    }
+
+    .compare-row {
+        grid-template-columns: 1fr;
+        gap: 6px;
+        padding: 12px 0
+    }
+
+    .compare-dim {
+        order: -1;
+        text-align: start;
+        font-size: 10px
+    }
+
+    .compare-text .compare-cell:first-child {
+        border-bottom: 1px dashed #ebe4d8;
+        padding-bottom: 8px
+    }
+}
