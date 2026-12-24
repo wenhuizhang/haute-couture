@@ -17,7 +17,13 @@ npm start        # http://localhost:8080
 
 No runtime dependencies beyond Node 18+ (build and tests) and Python 3 (local static server). No analytics, external fonts, API keys, or photo uploads. All page links are relative.
 
-**Deploy:** Pushes to `main` run [`.github/workflows/pages.yml`](.github/workflows/pages.yml) — `npm run check`, then publish `dist/` to GitHub Pages. Enable once in the repo: **Settings → Pages → Build and deployment → Source: GitHub Actions**. You can also deploy `dist/` to any static host after `npm run build`.
+**GitHub Pages (pick one):**
+
+1. **GitHub Actions (recommended)** — [Settings → Pages](https://github.com/wenhuizhang/haute-couture/settings/pages): **Build and deployment → Source → GitHub Actions**. Each push to `main` runs [`.github/workflows/pages.yml`](.github/workflows/pages.yml) (`npm run check`, then publish fresh `dist/`). After enabling, re-run the latest failed workflow or push again.
+
+2. **Branch `/dist`** — Same settings page: **Source → Deploy from branch → Branch `main` → Folder `/dist`**. Uses the `dist/` already in the repo (run `npm run build` locally before you commit if you change sources).
+
+Site URL: **https://wenhuizhang.github.io/haute-couture/** (project pages; relative links work under this path.)
 
 ## Repository layout
 
