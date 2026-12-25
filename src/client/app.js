@@ -49,8 +49,8 @@ if (page === 2) {
         '<label class="compare-toolbar search-field"><span class="visually-hidden">' + T('搜索品牌', 'Search houses') + '</span><input type="search" id="house-q" placeholder="' + T('搜索品牌…', 'Search houses…') + '" aria-label="' + T('搜索品牌', 'Search houses') + '" autocomplete="off" spellcheck="false"></label></div>' +
         '<p class="compare-hint">' + T('点选下方胶囊加入或移除对照；上方下拉可单独替换某一栏。', 'Tap a pill to add or remove a house. Use the dropdowns to swap one column.') + '</p>' +
         '<div class="compare-pills">' + houses.map((h, j) => '<button type="button" data-j="' + j + '">' + h[0] + '</button>').join('') + '</div>' +
-        '<div class="compare-stage" id="compare-stage" data-cols="' + count + '"></div>' +
-        '<div class="compare-table-wrap"><table class="compare-table" id="compare-table"></table></div></section>' +
+        '<div class="compare-matrix" id="compare-matrix"><div class="compare-matrix-inner"><div class="compare-stage" id="compare-stage"></div>' +
+        '<div class="compare-table-wrap"><table class="compare-table" id="compare-table"></table></div></div></div></section>' +
         '<h2>' + T('全部品牌', 'Directory') + '</h2><div class="house-dir catalog" id="house-dir">' + houses.map((h, j) => '<article data-name="' + h[0].toLowerCase() + '"><h3>' + h[0] + '</h3>' + (look ? '<b>' + look[32 + j] + '</b><br>' : '') + h[2 + Number(E)] + '<p>' + h[4 + Number(E)] + '</p>' + swatches(h[6]) + '</article>').join('') + '</div>'
     const barCell = v => '<div class="bar-in-cell"><div class="bar" style="width:' + Math.min(10, Math.max(0, v)) * 10 + '%"></div><span>' + v + '</span></div>'
     const paintCard = (slot, j) => {
@@ -59,8 +59,11 @@ if (page === 2) {
     }
     const renderStage = () => {
         const stage = $('#compare-stage')
-        stage.dataset.cols = count
-        stage.innerHTML = indices.map((j, i) => '<div class="compare-slot"><label>' + T('品牌', 'House') + ' ' + (i + 1) + '</label><select class="compare-select" aria-label="House ' + (i + 1) + '">' + houseOpts + '</select><div class="compare-card"></div></div>').join('')
+        const matrix = $('#compare-matrix'), inner = matrix.querySelector('.compare-matrix-inner')
+        matrix.dataset.cols = count
+        inner.style.setProperty('--compare-cols', count)
+        inner.style.minWidth = count > 2 ? (8 + count * 12) + 'rem' : '100%'
+        stage.innerHTML = '<div class="compare-axis">' + T('维度', 'Dimension') + '</div>' + indices.map((j, i) => '<div class="compare-slot"><label>' + T('品牌', 'House') + ' ' + (i + 1) + '</label><select class="compare-select" aria-label="House ' + (i + 1) + '">' + houseOpts + '</select><div class="compare-card"></div></div>').join('')
         stage.querySelectorAll('.compare-select').forEach((sel, i) => {
             sel.value = indices[i]
             sel.onchange = () => {
@@ -73,11 +76,12 @@ if (page === 2) {
         stage.querySelectorAll('.compare-slot').forEach((slot, i) => paintCard(slot, indices[i]))
     }
     const renderTable = () => {
+        const columns = '<colgroup><col class="dimension-col">' + indices.map(() => '<col class="house-col">').join('') + '</colgroup>'
         const head = '<thead><tr><th scope="col">' + T('维度', 'Dimension') + '</th>' + indices.map(j => '<th scope="col">' + houses[j][0] + '</th>').join('') + '</tr></thead>'
         const body = [[rowLabels[0], j => houses[j][2 + Number(E)]], [rowLabels[1], j => houses[j][4 + Number(E)]], [rowLabels[2], j => profiles[j][+E]]].map(([label, pick]) =>
             '<tr class="compare-text-row"><th scope="row">' + label + '</th>' + indices.map(j => '<td>' + pick(j) + '</td>').join('') + '</tr>').join('') +
             dims.map((label, di) => '<tr><th scope="row">' + label + '</th>' + indices.map(j => '<td>' + barCell(parseInt(houses[j][7][di], 16)) + '</td>').join('') + '</tr>').join('')
-        $('#compare-table').innerHTML = head + '<tbody>' + body + '</tbody>'
+        $('#compare-table').innerHTML = columns + head + '<tbody>' + body + '</tbody>'
     }
     const updatePills = () => document.querySelectorAll('.compare-pills button').forEach(btn => {
         const on = indices.includes(+btn.dataset.j)

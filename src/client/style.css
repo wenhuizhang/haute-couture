@@ -865,31 +865,34 @@ article small {
     color: var(--cream)
 }
 
+.compare-matrix {
+    margin-top: 14px;
+    overflow-x: auto;
+    scrollbar-width: thin
+}
+
+.compare-matrix-inner {
+    width: 100%
+}
+
 .compare-stage {
     display: grid;
-    gap: clamp(10px, 1.5vw, 16px);
+    grid-template-columns: 8rem repeat(var(--compare-cols), minmax(0, 1fr));
     align-items: stretch;
-    margin-top: 14px
+    width: calc(100% - 2px);
+    margin-inline: 1px
 }
 
-.compare-stage[data-cols="1"] {
-    grid-template-columns: minmax(0, 1fr)
+.compare-axis {
+    padding: 2.25rem 12px 0;
+    font-size: 11px;
+    letter-spacing: .06em;
+    color: var(--ink-muted)
 }
 
-.compare-stage[data-cols="2"] {
-    grid-template-columns: repeat(2, minmax(0, 1fr))
-}
-
-.compare-stage[data-cols="3"] {
-    grid-template-columns: repeat(3, minmax(0, 1fr))
-}
-
-.compare-stage[data-cols="4"] {
-    grid-template-columns: repeat(4, minmax(0, 1fr))
-}
-
-.compare-stage[data-cols="5"] {
-    grid-template-columns: repeat(5, minmax(0, 1fr))
+.compare-slot {
+    min-width: 0;
+    padding: 0 8px
 }
 
 .compare-slot label {
@@ -945,8 +948,8 @@ article small {
 }
 
 .compare-table-wrap {
-    margin-top: 20px;
-    overflow-x: auto;
+    margin-top: 14px;
+    overflow: visible;
     border: 1px solid var(--line);
     border-radius: var(--radius-card);
     background: var(--surface);
@@ -955,10 +958,14 @@ article small {
 
 .compare-table {
     width: 100%;
-    min-width: min(100%, 36rem);
+    table-layout: fixed;
     border-collapse: collapse;
     font-size: 12px;
     line-height: 1.45
+}
+
+.compare-table .dimension-col {
+    width: 8rem
 }
 
 .compare-table th,
@@ -1051,22 +1058,7 @@ article small {
     display: none
 }
 
-@media(max-width:900px) {
-
-    .compare-stage[data-cols="3"],
-    .compare-stage[data-cols="4"],
-    .compare-stage[data-cols="5"] {
-        grid-template-columns: repeat(2, minmax(0, 1fr))
-    }
-}
-
 @media(max-width:600px) {
-
-    .compare-stage,
-    .compare-stage[data-cols] {
-        grid-template-columns: 1fr
-    }
-
     .compare-head {
         flex-direction: column;
         align-items: stretch
