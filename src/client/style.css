@@ -1060,7 +1060,8 @@ article small {
         align-items: stretch
     }
 
-    .compare-toolbar input {
-        max-width: none
+    .compare-toolbar {
+        max-width: none;
+        margin-inline-start: 0
     }
 }
