@@ -23,27 +23,27 @@ if (page === 2) {
     const rowLabels = T(['廓形代码', '穿着场景', '品牌故事'], ['Silhouette code', 'Occasion', 'House note'])
     const houseOpts = houses.map((h, j) => '<option value="' + j + '">' + h[0] + '</option>').join('')
     const minN = 1, maxN = 5
-  const parseIndices = raw => {
-   if (!raw) return null
-   const out = []
-   for (const x of raw.split(',')) {
-    const j = +x
-    if (!houses[j] || out.includes(j)) continue
-    out.push(j)
-   }
-   return out.length ? out : null
-  }
-  const fillCount = (list, n) => {
-   const ix = list.slice(0, n)
-   while (ix.length < n) {
-    let j = 0
-    while (ix.includes(j)) j++
-    ix.push(j)
-   }
-   return ix
-  }
-  let count = Math.min(maxN, Math.max(minN, +(params.get('n') || 0) || parseIndices(params.get('pair'))?.length || 2))
-  let indices = fillCount(parseIndices(params.get('pair')) || [0, 1], count)
+    const parseIndices = raw => {
+        if (!raw) return null
+        const out = []
+        for (const x of raw.split(',')) {
+            const j = +x
+            if (!houses[j] || out.includes(j)) continue
+            out.push(j)
+        }
+        return out.length ? out : null
+    }
+    const fillCount = (list, n) => {
+        const ix = list.slice(0, n)
+        while (ix.length < n) {
+            let j = 0
+            while (ix.includes(j)) j++
+            ix.push(j)
+        }
+        return ix
+    }
+    let count = Math.min(maxN, Math.max(minN, +(params.get('n') || 0) || parseIndices(params.get('pair'))?.length || 2))
+    let indices = fillCount(parseIndices(params.get('pair')) || [0, 1], count)
     main.innerHTML = title('20  /  DESIGN CODES', T('品牌比较', 'House codes'), T('可同时比较 1–5 家。设计师代表不同历史时期；色号、场景与评分为编辑解读，非官方数据。', 'Compare one to five houses. Designers span different eras. Palettes, audiences and ratings are editorial readings.')) +
         '<section class="house-compare"><div class="compare-head"><div class="compare-count" role="group" aria-label="' + T('对照数量', 'Compare count') + '">' + [1, 2, 3, 4, 5].map(n => '<button type="button" data-n="' + n + '"' + (n === count ? ' class="on"' : '') + '>' + n + '</button>').join('') + '<span>' + T('家', 'houses') + '</span></div>' +
         '<div class="compare-toolbar"><input type="search" id="house-q" placeholder="' + T('搜索品牌…', 'Search houses…') + '" aria-label="' + T('搜索品牌', 'Search houses') + '"></div></div>' +
@@ -52,73 +52,73 @@ if (page === 2) {
         '<div class="compare-stage" id="compare-stage" data-cols="' + count + '"></div>' +
         '<div class="compare-table-wrap"><table class="compare-table" id="compare-table"></table></div></section>' +
         '<h2>' + T('全部品牌', 'Directory') + '</h2><div class="house-dir catalog" id="house-dir">' + houses.map((h, j) => '<article data-name="' + h[0].toLowerCase() + '"><h3>' + h[0] + '</h3>' + (look ? '<b>' + look[32 + j] + '</b><br>' : '') + h[2 + Number(E)] + '<p>' + h[4 + Number(E)] + '</p>' + swatches(h[6]) + '</article>').join('') + '</div>'
-  const barCell = v => '<div class="bar-in-cell"><div class="bar" style="width:' + Math.min(10, Math.max(0, v)) * 10 + '%"></div><span>' + v + '</span></div>'
-  const paintCard = (slot, j) => {
-   const h = houses[j]
-   slot.querySelector('.compare-card').innerHTML = '<h2>' + h[0] + '</h2>' + (look ? '<p class="compare-tag">' + look[32 + j] + '</p>' : '') + '<p class="compare-designers"><small>' + h[1] + '</small></p>' + swatches(h[6])
-  }
-  const renderStage = () => {
-   const stage = $('#compare-stage')
-   stage.dataset.cols = count
-   stage.innerHTML = indices.map((j, i) => '<div class="compare-slot"><label>' + T('品牌', 'House') + ' ' + (i + 1) + '</label><select class="compare-select" aria-label="House ' + (i + 1) + '">' + houseOpts + '</select><div class="compare-card"></div></div>').join('')
-   stage.querySelectorAll('.compare-select').forEach((sel, i) => { sel.value = indices[i]; sel.onchange = () => { indices[i] = +sel.value; sync() } })
-   stage.querySelectorAll('.compare-slot').forEach((slot, i) => paintCard(slot, indices[i]))
-  }
-  const renderTable = () => {
-   const head = '<thead><tr><th scope="col">' + T('维度', 'Dimension') + '</th>' + indices.map(j => '<th scope="col">' + houses[j][0] + '</th>').join('') + '</tr></thead>'
-   const body = [[rowLabels[0], j => houses[j][2 + Number(E)]], [rowLabels[1], j => houses[j][4 + Number(E)]], [rowLabels[2], j => profiles[j][+E]]].map(([label, pick]) =>
-    '<tr class="compare-text-row"><th scope="row">' + label + '</th>' + indices.map(j => '<td>' + pick(j) + '</td>').join('') + '</tr>').join('') +
-    dims.map((label, di) => '<tr><th scope="row">' + label + '</th>' + indices.map(j => '<td>' + barCell(parseInt(houses[j][7][di], 16)) + '</td>').join('') + '</tr>').join('')
-   $('#compare-table').innerHTML = head + '<tbody>' + body + '</tbody>'
-  }
-  const updatePills = () => document.querySelectorAll('.compare-pills button').forEach(btn => {
-   const on = indices.includes(+btn.dataset.j)
-   btn.classList.toggle('on', on)
-   btn.setAttribute('aria-pressed', on ? 'true' : 'false')
-  })
-  const sync = (push = true) => {
-   indices = fillCount(indices, count)
-   renderStage()
-   renderTable()
-   updatePills()
-   if (push) {
-    params.set('pair', indices.join(','))
-    params.set('n', count)
-    history.replaceState(null, '', location.pathname + '?' + params)
-   }
-  }
-  document.querySelectorAll('.compare-count button').forEach(btn => {
-   btn.onclick = () => {
-    count = +btn.dataset.n
-    document.querySelectorAll('.compare-count button').forEach(b => b.classList.toggle('on', b === btn))
-    indices = fillCount(indices, count)
-    sync()
-   }
-  })
-  document.querySelectorAll('.compare-pills button').forEach(btn => {
-   btn.onclick = () => {
-    const j = +btn.dataset.j, at = indices.indexOf(j)
-    if (at >= 0) {
-     if (count <= minN) return
-     indices.splice(at, 1)
-     count--
-     document.querySelectorAll('.compare-count button').forEach(b => b.classList.toggle('on', +b.dataset.n === count))
-    } else {
-     if (indices.length >= count && count < maxN) {
-      count++
-      document.querySelectorAll('.compare-count button').forEach(b => b.classList.toggle('on', +b.dataset.n === count))
-     }
-     if (indices.length < count) indices.push(j)
-     else indices[count - 1] = j
+    const barCell = v => '<div class="bar-in-cell"><div class="bar" style="width:' + Math.min(10, Math.max(0, v)) * 10 + '%"></div><span>' + v + '</span></div>'
+    const paintCard = (slot, j) => {
+        const h = houses[j]
+        slot.querySelector('.compare-card').innerHTML = '<h2>' + h[0] + '</h2>' + (look ? '<p class="compare-tag">' + look[32 + j] + '</p>' : '') + '<p class="compare-designers"><small>' + h[1] + '</small></p>' + swatches(h[6])
     }
-    sync()
-   }
-  })
-  $('#house-q').oninput = e => {
-   const q = e.target.value.trim().toLowerCase()
-   document.querySelectorAll('#house-dir article').forEach(el => { el.hidden = q && !el.dataset.name.includes(q) })
-  }
-  sync(false)
+    const renderStage = () => {
+        const stage = $('#compare-stage')
+        stage.dataset.cols = count
+        stage.innerHTML = indices.map((j, i) => '<div class="compare-slot"><label>' + T('品牌', 'House') + ' ' + (i + 1) + '</label><select class="compare-select" aria-label="House ' + (i + 1) + '">' + houseOpts + '</select><div class="compare-card"></div></div>').join('')
+        stage.querySelectorAll('.compare-select').forEach((sel, i) => { sel.value = indices[i]; sel.onchange = () => { indices[i] = +sel.value; sync() } })
+        stage.querySelectorAll('.compare-slot').forEach((slot, i) => paintCard(slot, indices[i]))
+    }
+    const renderTable = () => {
+        const head = '<thead><tr><th scope="col">' + T('维度', 'Dimension') + '</th>' + indices.map(j => '<th scope="col">' + houses[j][0] + '</th>').join('') + '</tr></thead>'
+        const body = [[rowLabels[0], j => houses[j][2 + Number(E)]], [rowLabels[1], j => houses[j][4 + Number(E)]], [rowLabels[2], j => profiles[j][+E]]].map(([label, pick]) =>
+            '<tr class="compare-text-row"><th scope="row">' + label + '</th>' + indices.map(j => '<td>' + pick(j) + '</td>').join('') + '</tr>').join('') +
+            dims.map((label, di) => '<tr><th scope="row">' + label + '</th>' + indices.map(j => '<td>' + barCell(parseInt(houses[j][7][di], 16)) + '</td>').join('') + '</tr>').join('')
+        $('#compare-table').innerHTML = head + '<tbody>' + body + '</tbody>'
+    }
+    const updatePills = () => document.querySelectorAll('.compare-pills button').forEach(btn => {
+        const on = indices.includes(+btn.dataset.j)
+        btn.classList.toggle('on', on)
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false')
+    })
+    const sync = (push = true) => {
+        indices = fillCount(indices, count)
+        renderStage()
+        renderTable()
+        updatePills()
+        if (push) {
+            params.set('pair', indices.join(','))
+            params.set('n', count)
+            history.replaceState(null, '', location.pathname + '?' + params)
+        }
+    }
+    document.querySelectorAll('.compare-count button').forEach(btn => {
+        btn.onclick = () => {
+            count = +btn.dataset.n
+            document.querySelectorAll('.compare-count button').forEach(b => b.classList.toggle('on', b === btn))
+            indices = fillCount(indices, count)
+            sync()
+        }
+    })
+    document.querySelectorAll('.compare-pills button').forEach(btn => {
+        btn.onclick = () => {
+            const j = +btn.dataset.j, at = indices.indexOf(j)
+            if (at >= 0) {
+                if (count <= minN) return
+                indices.splice(at, 1)
+                count--
+                document.querySelectorAll('.compare-count button').forEach(b => b.classList.toggle('on', +b.dataset.n === count))
+            } else {
+                if (indices.length >= count && count < maxN) {
+                    count++
+                    document.querySelectorAll('.compare-count button').forEach(b => b.classList.toggle('on', +b.dataset.n === count))
+                }
+                if (indices.length < count) indices.push(j)
+                else indices[count - 1] = j
+            }
+            sync()
+        }
+    })
+    $('#house-q').oninput = e => {
+        const q = e.target.value.trim().toLowerCase()
+        document.querySelectorAll('#house-dir article').forEach(el => { el.hidden = q && !el.dataset.name.includes(q) })
+    }
+    sync(false)
 }
 if (page === 3) {
     main.innerHTML = title('02  /  PATTERN ENGINEERING', T('制版笔记', 'Pattern notebook'), T('先标人体基准线，后定衣服结构。', 'Mark body landmarks before drawing seams.')) + '<div class="catalog">' + notes.map(r => '<article><h3>' + r[+E] + '</h3>' + r[2 + Number(E)] + '</article>').join('') + '</div><h2>' + T('同一人体，六件西装', 'One body, six jackets') + '</h2><p>' + T('胸／腰／臀 88／68／94 cm。教学实验，非品牌原版。', 'Bust / waist / hip 88 / 68 / 94 cm. Teaching simulation, not proprietary patterns.') + '</p><div style="overflow:auto"><table>' + [T(['风格', '胸围', '腰围', '单肩延伸', '肩垫厚', '后中长', '胸松量', '腰松量'], ['Style', 'Bust', 'Waist', 'Shoulder extension', 'Pad', 'Back length', 'Bust ease', 'Waist ease']), ...['Chanel 98 92 0.5 0.5 52 10 24', 'Dior 94 73 0 0.5 60 6 5', 'Armani 104 96 1 0 72 16 28', 'Saint-Laurent 98 78 3 1.5 76 10 10', 'McQueen 94 72 4 2 66 6 4', 'Balenciaga 124 120 9 2.5 85 36 52'].map(l => l.split(' '))].map(r => '<tr><td>' + r.join('</td><td>') + '</td></tr>').join('') + '</table></div><h2>' + T('方法与来源', 'Methods & sources') + '</h2><p><a href="https://www.iso.org/standard/61686.html">ISO 8559-1 · Anthropometry ↗</a>　<a href="https://www.cashmerette.com/pages/full-bust-adjustment">Cashmerette · FBA ↗</a>　<a href="https://www.seamwork.com/sewing-tutorials/how-to-lengthen-and-shorten-a-sewing-pattern">Seamwork · Length ↗</a></p><h2>' + T('中文海报原图', 'Original posters in Chinese') + '</h2><div class="catalog">' + Array.from({ length: 9 }, (_, i) => '<a href="0' + (i + 1) + '.png" download><img loading="lazy" width="100%" alt="Poster ' + (i + 1) + '" src="0' + (i + 1) + '.png"></a>').join('') + '</div>'
