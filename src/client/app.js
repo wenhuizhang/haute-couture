@@ -61,7 +61,15 @@ if (page === 2) {
         const stage = $('#compare-stage')
         stage.dataset.cols = count
         stage.innerHTML = indices.map((j, i) => '<div class="compare-slot"><label>' + T('品牌', 'House') + ' ' + (i + 1) + '</label><select class="compare-select" aria-label="House ' + (i + 1) + '">' + houseOpts + '</select><div class="compare-card"></div></div>').join('')
-        stage.querySelectorAll('.compare-select').forEach((sel, i) => { sel.value = indices[i]; sel.onchange = () => { indices[i] = +sel.value; sync() } })
+        stage.querySelectorAll('.compare-select').forEach((sel, i) => {
+            sel.value = indices[i]
+            sel.onchange = () => {
+                const previous = indices[i], next = +sel.value, duplicate = indices.indexOf(next)
+                if (duplicate >= 0 && duplicate !== i) indices[duplicate] = previous
+                indices[i] = next
+                sync()
+            }
+        })
         stage.querySelectorAll('.compare-slot').forEach((slot, i) => paintCard(slot, indices[i]))
     }
     const renderTable = () => {
