@@ -1039,10 +1039,18 @@ article small {
     min-width: 4.5rem
 }
 
-.bar-in-cell .bar {
+.bar-track {
     flex: 1;
     height: 8px;
     border-radius: 999px;
+    overflow: hidden;
+    background: #eadfd2
+}
+
+.bar-fill {
+    height: 100%;
+    min-width: 2px;
+    border-radius: inherit;
     background: linear-gradient(90deg, var(--wine), #9a3d52)
 }
 

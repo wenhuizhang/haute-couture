@@ -52,7 +52,10 @@ if (page === 2) {
         '<div class="compare-matrix" id="compare-matrix"><div class="compare-matrix-inner"><div class="compare-stage" id="compare-stage"></div>' +
         '<div class="compare-table-wrap"><table class="compare-table" id="compare-table"></table></div></div></div></section>' +
         '<h2>' + T('全部品牌', 'Directory') + '</h2><div class="house-dir catalog" id="house-dir">' + houses.map((h, j) => '<article data-name="' + h[0].toLowerCase() + '"><h3>' + h[0] + '</h3>' + (look ? '<b>' + look[32 + j] + '</b><br>' : '') + h[2 + Number(E)] + '<p>' + h[4 + Number(E)] + '</p>' + swatches(h[6]) + '</article>').join('') + '</div>'
-    const barCell = v => '<div class="bar-in-cell"><div class="bar" style="width:' + Math.min(10, Math.max(0, v)) * 10 + '%"></div><span>' + v + '</span></div>'
+    const barCell = v => {
+        const score = Math.min(10, Math.max(0, v))
+        return '<div class="bar-in-cell" aria-label="' + score + ' / 10"><div class="bar-track"><div class="bar-fill" style="width:' + score * 10 + '%"></div></div><span>' + score + '</span></div>'
+    }
     const paintCard = (slot, j) => {
         const h = houses[j]
         slot.querySelector('.compare-card').innerHTML = '<h2>' + h[0] + '</h2>' + (look ? '<p class="compare-tag">' + look[32 + j] + '</p>' : '') + '<p class="compare-designers"><small>' + h[1] + '</small></p>' + swatches(h[6])
