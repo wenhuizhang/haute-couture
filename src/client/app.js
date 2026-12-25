@@ -81,9 +81,13 @@ if (page === 2) {
     const renderTable = () => {
         const columns = '<colgroup><col class="dimension-col">' + indices.map(() => '<col class="house-col">').join('') + '</colgroup>'
         const head = '<thead><tr><th scope="col">' + T('维度', 'Dimension') + '</th>' + indices.map(j => '<th scope="col">' + houses[j][0] + '</th>').join('') + '</tr></thead>'
-        const body = [[rowLabels[0], j => houses[j][2 + Number(E)]], [rowLabels[1], j => houses[j][4 + Number(E)]], [rowLabels[2], j => profiles[j][+E]]].map(([label, pick]) =>
-            '<tr class="compare-text-row"><th scope="row">' + label + '</th>' + indices.map(j => '<td>' + pick(j) + '</td>').join('') + '</tr>').join('') +
-            dims.map((label, di) => '<tr><th scope="row">' + label + '</th>' + indices.map(j => '<td>' + barCell(parseInt(houses[j][7][di], 16)) + '</td>').join('') + '</tr>').join('')
+        const summaryRows = [[rowLabels[0], j => houses[j][2 + Number(E)]], [rowLabels[1], j => houses[j][4 + Number(E)]], [rowLabels[2], j => profiles[j][+E]]].map(([label, pick]) =>
+            '<tr class="compare-text-row"><th scope="row">' + label + '</th>' + indices.map(j => '<td>' + pick(j) + '</td>').join('') + '</tr>').join('')
+        const scoreRows = dims.map((label, di) =>
+            '<tr class="compare-score-row"><th scope="row">' + label + '</th>' + indices.map(j => '<td>' + barCell(parseInt(houses[j][7][di], 16)) + '</td>').join('') + '</tr>').join('')
+        const span = indices.length + 1
+        const body = '<tr class="compare-section"><th colspan="' + span + '">' + T('编辑摘要', 'Editorial profile') + '</th></tr>' + summaryRows +
+            '<tr class="compare-section"><th colspan="' + span + '">' + T('编辑评分 · 0–10', 'Editorial scores · 0–10') + '</th></tr>' + scoreRows
         $('#compare-table').innerHTML = columns + head + '<tbody>' + body + '</tbody>'
     }
     const updatePills = () => document.querySelectorAll('.compare-pills button').forEach(btn => {
