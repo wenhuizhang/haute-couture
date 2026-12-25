@@ -9,16 +9,19 @@ const hasRTL = ['ug', 'ar', 'he', 'fa', 'ur'].includes(lang)
 document.documentElement.dir = hasRTL ? 'rtl' : 'ltr'
 function setupLanguages() {
     const host = $('header')
-    host.insertAdjacentHTML('beforeend', '<div class="lang-wrap"><button type="button" id="lang" aria-haspopup="listbox" aria-expanded="false" aria-controls="lang-panel" aria-label="Language / 语言">◎　' + L[1] + ' ▾</button><div id="lang-panel" class="lang-panel" hidden><div class="lang-head"><span class="lang-title">语言 · 50</span><span id="lang-meta" class="lang-meta" aria-live="polite"></span><button type="button" id="close" aria-label="Close">×</button></div><label class="search-field lang-search"><span class="visually-hidden">Search languages</span><input type="search" id="query" placeholder="' + (lang === 'zh' ? '搜索语言…' : 'Search languages…') + '" aria-label="Search languages" autocomplete="off" spellcheck="false"></label><div id="options" role="listbox" aria-label="Languages"></div></div></div>')
+    host.insertAdjacentHTML('beforeend', '<div class="lang-wrap"><button type="button" id="lang" aria-haspopup="listbox" aria-expanded="false" aria-controls="lang-panel" aria-label="Language / 语言">◎　' + L[1] + ' ▾</button><div id="lang-panel" class="lang-panel" hidden><div class="lang-head"><span class="lang-title">语言 · 50</span><span id="lang-meta" class="lang-meta" aria-live="polite"></span><button type="button" id="lang-close" aria-label="Close">×</button></div><label class="search-field lang-search"><span class="visually-hidden">Search languages</span><input type="search" id="query" placeholder="' + (lang === 'zh' ? '搜索语言…' : 'Search languages…') + '" aria-label="Search languages" autocomplete="off" spellcheck="false"></label><div id="options" role="listbox" aria-label="Languages"></div></div></div>')
     const panel = $('#lang-panel'), search = $('#query'), btn = $('#lang')
+    const backdrop = document.createElement('div')
+    backdrop.className = 'lang-backdrop'
+    backdrop.hidden = true
+    document.body.append(backdrop)
     const norm = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
     const langs = languages.map(([code, name]) => {
         let alias = { ug: '新疆 维吾尔语 維吾爾語 uyghur uighur xinjiang', yue: '粤语 廣東話 广东话 cantonese', zh: '中文 普通话 Mandarin', ko: '韩语 韩国语', ja: '日语 日本語', ru: '俄语', fr: '法语' }[code] || ''
         try { for (let region of new Set(['zh', 'en', lang])) alias += ' ' + new Intl.DisplayNames(region, { type: 'language' }).of(code) } catch { }
         return { code, name, keys: norm(code + ' ' + name + ' ' + alias) }
     })
-    const closePanel = () => { panel.hidden = true; btn.setAttribute('aria-expanded', 'false') }
-    const placePanel = () => { const r = btn.getBoundingClientRect(); panel.style.setProperty('--lang-top', r.bottom + 6 + 'px'); panel.style.setProperty('--lang-right', window.innerWidth - r.right + 'px') }
+    const closePanel = () => { panel.hidden = true; backdrop.hidden = true; btn.setAttribute('aria-expanded', 'false') }
     function list() {
         const q = norm(search.value.trim()), box = $('#options'), meta = $('#lang-meta'); box.replaceChildren()
         let shown = 0
@@ -33,13 +36,13 @@ function setupLanguages() {
         if (meta) meta.textContent = shown + ' / 50'
         if (!shown) { let p = document.createElement('p'); p.className = 'lang-empty'; p.textContent = lang === 'zh' ? '无匹配语言' : 'No matches'; box.append(p) }
     }
-    const openPanel = () => { search.value = ''; list(); placePanel(); panel.hidden = false; btn.setAttribute('aria-expanded', 'true'); search.focus() }
-    btn.onclick = () => panel.hidden ? openPanel() : closePanel()
-    $('#close').onclick = closePanel; search.oninput = list
-    search.onkeydown = e => { if (e.key === 'Enter' && !e.isComposing) $('#options button[role=option]')?.click() }
-    document.addEventListener('click', e => { if (!panel.hidden && !e.target.closest('.lang-wrap')) closePanel() })
+    const openPanel = () => { search.value = ''; list(); panel.hidden = false; backdrop.hidden = false; btn.setAttribute('aria-expanded', 'true'); search.focus() }
+    btn.onclick = e => { e.stopPropagation(); panel.hidden ? openPanel() : closePanel() }
+    $('#lang-close').onclick = e => { e.preventDefault(); e.stopPropagation(); closePanel() }
+    backdrop.onclick = () => closePanel()
+    search.oninput = list
+    search.onkeydown = e => { if (e.key === 'Enter' && !e.isComposing) $('#options button[role=option]')?.click(); if (e.key === 'Escape') closePanel() }
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) closePanel() })
-    window.addEventListener('resize', () => { if (!panel.hidden) placePanel() })
 }
 function changeLanguage(code) {
     const panel = $('#lang-panel'); if (!Ls.has(code) || code === lang) { if (panel) panel.hidden = true; return }

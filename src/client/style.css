@@ -477,13 +477,25 @@ meter {
     box-shadow: var(--focus-ring)
 }
 
-.lang-panel {
+.lang-panel[hidden],
+.lang-backdrop[hidden] {
+    display: none !important
+}
+
+.lang-backdrop {
     position: fixed;
+    inset: 0;
+    z-index: 150;
+    background: #27151940;
+    backdrop-filter: blur(2px)
+}
+
+.lang-panel {
+    position: absolute;
     z-index: 200;
-    top: var(--lang-top, 4rem);
-    right: var(--lang-right, 5vw);
-    left: auto;
-    width: min(248px, 88vw);
+    top: calc(100% + 8px);
+    inset-inline-end: 0;
+    width: min(248px, calc(100vw - 2rem));
     max-height: min(72dvh, 28rem);
     padding: 12px 14px 14px;
     display: flex;
