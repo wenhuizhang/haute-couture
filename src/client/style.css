@@ -6,10 +6,76 @@ body {
     --wine: #64172c;
     --line: #d8cbb9;
     --cream: #faf7ef;
+    --ink-muted: #806e5f;
+    --surface: #fff;
+    --radius-card: 12px;
+    --radius-pill: 999px;
+    --shadow-panel: 0 18px 48px #27151924, 0 2px 8px #2715190f;
+    --focus-ring: 0 0 0 3px #64172c22;
     color: #29231f;
     background: var(--cream);
     margin: 0;
     font: 16px/1.8 Arial, "PingFang SC", sans-serif
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0
+}
+
+.search-field {
+    position: relative;
+    display: block
+}
+
+.search-field::before {
+    content: "";
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    width: 14px;
+    height: 14px;
+    transform: translateY(-58%);
+    opacity: .42;
+    pointer-events: none;
+    background: currentColor;
+    color: var(--wine);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24'%3E%3Ccircle cx='11' cy='11' r='7' stroke='black' stroke-width='2'/%3E%3Cpath stroke='black' stroke-width='2' stroke-linecap='round' d='M16 16l5 5'/%3E%3C/svg%3E") center/contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24'%3E%3Ccircle cx='11' cy='11' r='7' stroke='black' stroke-width='2'/%3E%3Cpath stroke='black' stroke-width='2' stroke-linecap='round' d='M16 16l5 5'/%3E%3C/svg%3E") center/contain no-repeat
+}
+
+.search-field input {
+    width: 100%;
+    padding: 9px 14px 9px 2.35rem;
+    font-size: 13px;
+    line-height: 1.35;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-pill);
+    background: var(--surface);
+    color: inherit;
+    cursor: text;
+    transition: border-color .15s ease, box-shadow .15s ease, background .15s ease
+}
+
+.search-field input::placeholder {
+    color: #a89888
+}
+
+.search-field input:hover {
+    border-color: #c9b9a4
+}
+
+.search-field input:focus {
+    outline: none;
+    border-color: var(--wine);
+    box-shadow: var(--focus-ring);
+    background: #fff
 }
 
 header,
@@ -395,8 +461,20 @@ meter {
     max-width: min(28vw, 11rem);
     overflow: hidden;
     text-overflow: ellipsis;
-    border-radius: 2px;
-    padding: 5px 10px
+    border-radius: var(--radius-pill);
+    padding: 6px 12px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    transition: border-color .15s ease, box-shadow .15s ease
+}
+
+#lang:hover {
+    border-color: #c9b9a4
+}
+
+#lang[aria-expanded="true"] {
+    border-color: var(--wine);
+    box-shadow: var(--focus-ring)
 }
 
 .lang-panel {
@@ -405,15 +483,17 @@ meter {
     top: var(--lang-top, 4rem);
     right: var(--lang-right, 5vw);
     left: auto;
-    width: min(220px, 88vw);
-    max-height: min(70dvh, 26rem);
-    padding: 10px 12px 12px;
+    width: min(248px, 88vw);
+    max-height: min(72dvh, 28rem);
+    padding: 12px 14px 14px;
     display: flex;
     flex-direction: column;
-    background: var(--cream);
+    gap: 8px;
+    background: linear-gradient(180deg, #fff 0%, var(--cream) 100%);
     border: 1px solid var(--line);
+    border-radius: var(--radius-card);
     color: var(--wine);
-    box-shadow: 0 10px 32px #2715192e
+    box-shadow: var(--shadow-panel)
 }
 
 .lang-head {
@@ -422,35 +502,53 @@ meter {
     justify-content: space-between;
     gap: 8px;
     font-size: 11px;
-    letter-spacing: .08em;
-    color: #806e5f;
-    margin-bottom: 6px
+    letter-spacing: .1em;
+    color: var(--ink-muted);
+    margin: 0
+}
+
+.lang-title {
+    text-transform: uppercase
+}
+
+.lang-meta {
+    margin-inline-start: auto;
+    margin-inline-end: 6px;
+    font-size: 10px;
+    letter-spacing: .04em;
+    color: #a89888;
+    font-variant-numeric: tabular-nums
 }
 
 .lang-head button {
-    padding: 0 6px;
-    line-height: 1.2;
+    padding: 2px 8px;
+    line-height: 1;
     border-color: transparent;
-    font-size: 18px
+    font-size: 17px;
+    border-radius: 6px;
+    opacity: .7
 }
 
-.lang-panel #query {
-    width: 100%;
-    margin: 0 0 6px;
-    font-size: 12px;
-    padding: 5px 8px;
-    cursor: text;
-    background: #fff
+.lang-head button:hover {
+    opacity: 1;
+    background: #f3eadc
+}
+
+.lang-search {
+    margin: 0
 }
 
 .lang-panel #options {
     display: flex;
     flex-direction: column;
-    gap: 1px;
+    gap: 2px;
     flex: 1;
     min-height: 0;
     overflow-y: auto;
-    scrollbar-width: thin
+    scrollbar-width: thin;
+    padding: 2px 0;
+    margin: 0 -4px;
+    padding-inline: 4px
 }
 
 .lang-panel #options button {
@@ -458,11 +556,13 @@ meter {
     align-items: baseline;
     justify-content: space-between;
     gap: 10px;
-    padding: 4px 6px;
+    padding: 6px 8px;
     font-size: 11px;
     line-height: 1.35;
     border-color: transparent;
-    text-align: start
+    border-radius: 8px;
+    text-align: start;
+    transition: background .12s ease, color .12s ease
 }
 
 .lang-name {
@@ -502,9 +602,14 @@ meter {
 }
 
 .lang-empty {
-    margin: 8px 6px;
+    margin: 12px 8px;
+    padding: 10px;
     font-size: 11px;
-    color: #806e5f
+    text-align: center;
+    color: var(--ink-muted);
+    border: 1px dashed var(--line);
+    border-radius: 8px;
+    background: #fff8
 }
 
 header {
@@ -652,11 +757,12 @@ article small {
 }
 
 .house-compare {
-    margin-top: 8px;
-    padding: clamp(16px, 2.5vw, 28px);
+    margin-top: 12px;
+    padding: clamp(18px, 2.8vw, 32px);
     border: 1px solid var(--line);
-    background: linear-gradient(180deg, #fff 0%, #faf6ee 100%);
-    box-shadow: 0 12px 40px #27151912
+    border-radius: calc(var(--radius-card) + 2px);
+    background: linear-gradient(165deg, #fff 0%, #fcf8f1 48%, #f6efe3 100%);
+    box-shadow: var(--shadow-panel)
 }
 
 .compare-head {
@@ -671,32 +777,35 @@ article small {
 .compare-count {
     display: inline-flex;
     align-items: center;
-    gap: 4px;
+    gap: 3px;
     padding: 4px;
-    border-radius: 999px;
-    background: #f2f4f7;
-    border: 1px solid #e4e7ec
+    border-radius: var(--radius-pill);
+    background: #f3eadc;
+    border: 1px solid var(--line)
 }
 
 .compare-count button {
-    min-width: 2.2rem;
-    padding: 6px 10px;
+    min-width: 2.15rem;
+    padding: 7px 10px;
     font-size: 12px;
+    font-variant-numeric: tabular-nums;
     border: none;
-    border-radius: 999px;
-    background: transparent
+    border-radius: var(--radius-pill);
+    background: transparent;
+    transition: background .15s ease, color .15s ease, box-shadow .15s ease
 }
 
 .compare-count button.on {
-    background: #fff;
+    background: var(--surface);
     color: var(--wine);
-    box-shadow: 0 1px 3px #10182826
+    box-shadow: 0 1px 4px #2715191a
 }
 
 .compare-count span {
-    padding: 0 10px 0 4px;
-    font-size: 12px;
-    color: #667085
+    padding: 0 12px 0 4px;
+    font-size: 11px;
+    letter-spacing: .06em;
+    color: var(--ink-muted)
 }
 
 .compare-hint {
@@ -708,32 +817,28 @@ article small {
 .compare-toolbar {
     margin: 0;
     flex: 1;
-    min-width: min(100%, 280px)
-}
-
-.compare-toolbar input {
-    width: 100%;
-    max-width: 420px;
-    padding: 10px 14px;
-    font-size: 14px;
-    border-radius: 999px;
-    border: 1px solid #d0d5dd;
-    background: #fff
+    min-width: min(100%, 300px);
+    max-width: 440px;
+    margin-inline-start: auto
 }
 
 .compare-pills {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 4px
+    gap: 7px;
+    margin-bottom: 2px;
+    padding: 12px 0 4px;
+    border-top: 1px solid #ebe4d8
 }
 
 .compare-pills button {
     padding: 5px 12px;
-    font-size: 12px;
-    border-radius: 999px;
-    border: 1px solid #d0d5dd;
-    background: #fff
+    font-size: 11px;
+    letter-spacing: .02em;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--line);
+    background: var(--surface);
+    transition: border-color .15s ease, background .15s ease, color .15s ease, transform .1s ease
 }
 
 .compare-pills button:hover,
@@ -786,19 +891,28 @@ article small {
 
 .compare-select {
     width: 100%;
-    margin-bottom: 12px;
-    padding: 10px 12px;
-    font-size: 15px;
+    margin-bottom: 10px;
+    padding: 9px 12px;
+    font-size: 14px;
     border-radius: 10px;
-    border: 1px solid #d0d5dd;
-    background: #fff
+    border: 1px solid var(--line);
+    background: var(--surface);
+    transition: border-color .15s ease, box-shadow .15s ease
+}
+
+.compare-select:focus {
+    outline: none;
+    border-color: var(--wine);
+    box-shadow: var(--focus-ring)
 }
 
 .compare-card {
-    padding: 12px 14px;
+    padding: 14px 16px;
     min-height: 6.5rem;
     border: 1px solid var(--line);
-    background: #fff
+    border-radius: var(--radius-card);
+    background: var(--surface);
+    box-shadow: 0 4px 16px #2715190a
 }
 
 .compare-card h2 {
@@ -819,11 +933,12 @@ article small {
 }
 
 .compare-table-wrap {
-    margin-top: 18px;
+    margin-top: 20px;
     overflow-x: auto;
     border: 1px solid var(--line);
-    border-radius: 10px;
-    background: #fff
+    border-radius: var(--radius-card);
+    background: var(--surface);
+    box-shadow: inset 0 1px 0 #fff
 }
 
 .compare-table {
@@ -846,10 +961,17 @@ article small {
     position: sticky;
     top: 0;
     z-index: 2;
-    background: #f9fafb;
+    background: #f6f0e6;
     font-size: 11px;
     letter-spacing: .06em;
-    color: #475467
+    color: var(--ink-muted)
+}
+
+.compare-table thead th:not(:first-child) {
+    font-family: Georgia, "Songti SC", serif;
+    font-size: 13px;
+    letter-spacing: 0;
+    color: var(--wine)
 }
 
 .compare-table th[scope="row"] {
@@ -868,9 +990,27 @@ article small {
     border-bottom: none
 }
 
+.compare-table tbody tr:nth-child(even) td {
+    background: #faf7f2
+}
+
 .compare-text-row td {
     font-size: 11px;
     color: #3d3530
+}
+
+.house-dir {
+    margin-top: 8px
+}
+
+.house-dir article {
+    border-radius: var(--radius-card);
+    transition: border-color .15s ease, box-shadow .15s ease
+}
+
+.house-dir article:hover {
+    border-color: #c9b9a4;
+    box-shadow: 0 6px 20px #2715190d
 }
 
 .bar-in-cell {

@@ -9,7 +9,7 @@ const hasRTL = ['ug', 'ar', 'he', 'fa', 'ur'].includes(lang)
 document.documentElement.dir = hasRTL ? 'rtl' : 'ltr'
 function setupLanguages() {
     const host = $('header')
-    host.insertAdjacentHTML('beforeend', '<div class="lang-wrap"><button type="button" id="lang" aria-haspopup="listbox" aria-expanded="false" aria-controls="lang-panel" aria-label="Language / 语言">◎　' + L[1] + ' ▾</button><div id="lang-panel" class="lang-panel" hidden><div class="lang-head"><span>语言 · 50</span><button type="button" id="close" aria-label="Close">×</button></div><input type="search" id="query" placeholder="搜索 / Search" aria-label="Search languages"><div id="options" role="listbox" aria-label="Languages"></div></div></div>')
+    host.insertAdjacentHTML('beforeend', '<div class="lang-wrap"><button type="button" id="lang" aria-haspopup="listbox" aria-expanded="false" aria-controls="lang-panel" aria-label="Language / 语言">◎　' + L[1] + ' ▾</button><div id="lang-panel" class="lang-panel" hidden><div class="lang-head"><span class="lang-title">语言 · 50</span><span id="lang-meta" class="lang-meta" aria-live="polite"></span><button type="button" id="close" aria-label="Close">×</button></div><label class="search-field lang-search"><span class="visually-hidden">Search languages</span><input type="search" id="query" placeholder="' + (lang === 'zh' ? '搜索语言…' : 'Search languages…') + '" aria-label="Search languages" autocomplete="off" spellcheck="false"></label><div id="options" role="listbox" aria-label="Languages"></div></div></div>')
     const panel = $('#lang-panel'), search = $('#query'), btn = $('#lang')
     const norm = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
     const langs = languages.map(([code, name]) => {
@@ -20,15 +20,18 @@ function setupLanguages() {
     const closePanel = () => { panel.hidden = true; btn.setAttribute('aria-expanded', 'false') }
     const placePanel = () => { const r = btn.getBoundingClientRect(); panel.style.setProperty('--lang-top', r.bottom + 6 + 'px'); panel.style.setProperty('--lang-right', window.innerWidth - r.right + 'px') }
     function list() {
-        const q = norm(search.value.trim()), box = $('#options'); box.replaceChildren()
+        const q = norm(search.value.trim()), box = $('#options'), meta = $('#lang-meta'); box.replaceChildren()
+        let shown = 0
         for (let { code, name, keys } of langs) {
             if (q && !keys.includes(q)) continue
+            shown++
             let el = document.createElement('button'); el.type = 'button'; el.role = 'option'; el.lang = code; el.dir = 'auto'
             el.className = code === lang ? 'on' : ''; el.setAttribute('aria-selected', code === lang ? 'true' : 'false')
             el.innerHTML = '<span class="lang-name">' + name + '</span><span class="lang-code">' + code + '</span>'
             el.onclick = () => changeLanguage(code); box.append(el)
         }
-        if (!box.childElementCount) { let p = document.createElement('p'); p.className = 'lang-empty'; p.textContent = '0 / 50'; box.append(p) }
+        if (meta) meta.textContent = shown + ' / 50'
+        if (!shown) { let p = document.createElement('p'); p.className = 'lang-empty'; p.textContent = lang === 'zh' ? '无匹配语言' : 'No matches'; box.append(p) }
     }
     const openPanel = () => { search.value = ''; list(); placePanel(); panel.hidden = false; btn.setAttribute('aria-expanded', 'true'); search.focus() }
     btn.onclick = () => panel.hidden ? openPanel() : closePanel()

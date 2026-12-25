@@ -46,7 +46,7 @@ if (page === 2) {
     let indices = fillCount(parseIndices(params.get('pair')) || [0, 1], count)
     main.innerHTML = title('20  /  DESIGN CODES', T('品牌比较', 'House codes'), T('可同时比较 1–5 家。设计师代表不同历史时期；色号、场景与评分为编辑解读，非官方数据。', 'Compare one to five houses. Designers span different eras. Palettes, audiences and ratings are editorial readings.')) +
         '<section class="house-compare"><div class="compare-head"><div class="compare-count" role="group" aria-label="' + T('对照数量', 'Compare count') + '">' + [1, 2, 3, 4, 5].map(n => '<button type="button" data-n="' + n + '"' + (n === count ? ' class="on"' : '') + '>' + n + '</button>').join('') + '<span>' + T('家', 'houses') + '</span></div>' +
-        '<div class="compare-toolbar"><input type="search" id="house-q" placeholder="' + T('搜索品牌…', 'Search houses…') + '" aria-label="' + T('搜索品牌', 'Search houses') + '"></div></div>' +
+        '<label class="compare-toolbar search-field"><span class="visually-hidden">' + T('搜索品牌', 'Search houses') + '</span><input type="search" id="house-q" placeholder="' + T('搜索品牌…', 'Search houses…') + '" aria-label="' + T('搜索品牌', 'Search houses') + '" autocomplete="off" spellcheck="false"></label></div>' +
         '<p class="compare-hint">' + T('点选下方胶囊加入或移除对照；上方下拉可单独替换某一栏。', 'Tap a pill to add or remove a house. Use the dropdowns to swap one column.') + '</p>' +
         '<div class="compare-pills">' + houses.map((h, j) => '<button type="button" data-j="' + j + '">' + h[0] + '</button>').join('') + '</div>' +
         '<div class="compare-stage" id="compare-stage" data-cols="' + count + '"></div>' +
