@@ -1,0 +1,13 @@
+# en
+Height|Bust|Underbust|Bottom|Top|Outerwear|Arms down|Arms raised|Stride|Wide stance
+Solid|Stripes|Checks|Polka dots|Houndstooth|Image|Skirt panel|Skirt front|Skirt back|Front|Back|Sleeve|Trouser front|Trouser back
+Too tight|Needs stretch|Close|Fitted|Relaxed|Loose|Mid-thigh|Knee|Calf|Ankle|Wrist|Hem
+Avatar|Garment|Display|Re-drape|Front view|Side view|Back view|Turntable|Wind|Walk|Pause|Simulate|Simulating…|Settled|Paused|None|Body
+Photo measurements|Pose|Style|Size|Made to measure|Flare|Slit|Neckline|Boat neck|V-neck|Round neck|Front opening|Buttoned|Open|Buttons|Zipper
+Reset pattern|Weight|Stiffness|Stretch|Print|Print color|Print size|Save colorway|Strain map|Fit map|Mesh|Show avatar|Show seams|Cloth self-collision
+Full-circle skirt|Half-circle skirt|A-line skirt|Pencil skirt|Fitted top|Dress|Trousers|Jacket|Coat
+Silk satin|Worsted wool|Tweed|Linen|Velvet|Organza|Denim|Leather|Jersey knit
+Drag the background to orbit · drag the cloth to pull it · Ctrl + wheel to zoom
+Drag the dots to edit the pattern; the 3D garment follows.
+Computed entirely in this browser; nothing is uploaded.
+An approximation: make a toile before cutting cloth.

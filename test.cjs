@@ -98,7 +98,70 @@ assert.ok(Math.abs(sector('circle').angle-Math.PI)<.1&&Math.abs(sector('semicirc
 assert.equal(sector('circle').count,2)
 const obj=C.exportOBJ([{name:'a',positions:new Float32Array([0,0,0,1,0,0,0,1,0]),indices:new Uint32Array([0,1,2])},{name:'b',positions:new Float32Array([0,0,1,1,0,1,0,1,1]),indices:new Uint32Array([0,1,2])}])
 assert.ok(obj.includes('o a')&&obj.includes('f 1 2 3')&&obj.includes('f 4 5 6'))
+// Poses move the arms and legs but never the girths; walking swings left and right in opposition.
+const reach=b=>Math.max(...b.arms.map(a=>Math.abs(a.points[3].x)))
+assert.ok(reach(C.makeBody(C.DEFAULT_BODY,C.POSES.t))>reach(body)+15,'T-pose lifts the arms')
+for(const level of ['chest','waist','hips'])assert.ok(Math.abs(C.bodyGirth(C.makeBody(C.DEFAULT_BODY,C.POSES.stride),level)-C.DEFAULT_BODY[level])<.6)
+const step=C.walkPose(.25),half=C.blendPose({},C.POSES.t,.5)
+assert.ok(step.stride[0]>10&&step.stride[1]<-10&&step.swing[0]<-10&&C.walkPose(.75).stride[0]<-10)
+assert.ok(Math.abs(half.arm-(C.DEFAULT_POSE.arm+C.POSES.t.arm)/2)<1e-9)
+const posed=C.createSim(C.buildGarment(body,{kind:'jacket'}),body,C.FABRICS.wool)
+for(let f=0;f<6;f++){posed.setBody(C.makeBody(C.DEFAULT_BODY,C.blendPose({},C.POSES.open,f/5)));posed.step(1/60,4)}
+assert.ok(finite(posed.cloth.pos),'cloth follows a moving body')
+// Pattern edits, slits, necklines and open fronts change the cut.
+const hipsOf=design=>C.fitReport(C.buildGarment(body,Object.assign({kind:'pencil'},design)),body,C.FABRICS.wool)[1].garment
+assert.ok(Math.abs(hipsOf({adjust:{hips:6}})-hipsOf({})-6)<1.5,'a dragged hip point widens the hip girth')
+const splitCount=c=>c.tubes.reduce((n,t)=>n+t.splits.length,0)
+assert.ok(splitCount(C.buildGarment(body,{kind:'pencil',slit:20}))>splitCount(C.buildGarment(body,{kind:'pencil'})),'a slit opens the side seam')
+const opened=C.buildGarment(body,{kind:'coat',front:'open'}),closed=C.buildGarment(body,{kind:'coat',front:'closed'})
+assert.ok(splitCount(opened)>splitCount(closed)&&opened.n>closed.n,'an open front has two edges')
+assert.ok(opened.seams.length>0&&opened.seams.every(s=>s.kind&&s.points.length>1)&&opened.details.rows.length>3,'seams and trims are described')
+const cutAway=c=>c.cut.reduce((n,v)=>n+(v>0?1:0),0)
+assert.notEqual(cutAway(C.buildGarment(body,{kind:'dress',neck:'v'})),cutAway(C.buildGarment(body,{kind:'dress',neck:'boat'})))
+// Lengths as worn: hem against a landmark, sleeve against the wrist, shoulder width.
+const lengths=C.fitLengths(posed.cloth,body)
+assert.deepEqual(lengths.map(r=>r.key),['hem','sleeve','shoulder'])
+assert.ok(lengths.every(r=>Number.isFinite(r.offset))&&typeof lengths[0].landmark==='string')
+// Layers: the shell wraps what is worn underneath and never cuts into the body.
+const under=C.buildGarment(body,{kind:'aline',flare:1,length:60}),shell=C.envelope([under],body,.5)
+assert.equal(C.envelope([],body),null)
+assert.ok(shell.n>10&&finite(Array.from(shell.rx))&&finite(Array.from(shell.rz)))
+let wider=0
+for(let i=0;i<shell.n;i++){const ring=body.torso.at(Math.min(body.torso.y1,Math.max(body.L.crotch,shell.y0+i*(shell.y1-shell.y0)/(shell.n-1))));if(shell.rx[i]>ring.rx+3)wider++}
+assert.ok(wider>3,'the shell is wider than the body where the skirt flares')
+const over=C.buildGarment(body,{kind:'coat'}),narrow=C.envelope([under],body,.5,over)
+assert.ok(Array.from(narrow.rx).every((v,i)=>v<=shell.rx[i]+1e-6)&&Array.from(narrow.rx).some((v,i)=>v<shell.rx[i]-.5),'a narrower outer garment presses the layers in')
+// Trouser legs stride with the legs: they stay out of the column and pad the legs instead.
+const slacks=C.buildGarment(body,{kind:'trousers'}),legs=C.envelope([slacks],body,.5)
+assert.ok(legs.y0>body.L.crotch-6&&legs.legPad>.5&&legs.legPad<=6&&!shell.legPad,'trousers pad the legs')
+const layered=C.createSim(over,body,C.FABRICS.wool,{shell});for(let f=0;f<6;f++)layered.step(1/60,4)
+assert.ok(finite(over.pos))
+// Self-collision finds contacts in a full skirt and can be switched off.
+const full=C.createSim(C.buildGarment(body,{kind:'circle'}),body,C.FABRICS.chiffon||C.FABRICS.wool)
+let touched=0;for(let f=0;f<90;f++){full.step(1/60,4);touched=Math.max(touched,full.contacts)}
+assert.ok(touched>0&&finite(full.cloth.pos),'folds of a full skirt touch each other')
+const plain=C.createSim(C.buildGarment(body,{kind:'circle'}),body,C.FABRICS.wool,{selfCollide:false});for(let f=0;f<20;f++)plain.step(1/60,4)
+assert.equal(plain.contacts,0)
 `,{assert,Float32Array,Uint32Array,Uint8Array,Int8Array,Int32Array})
 assert.ok(html.includes('drape-core.js'))
 assert.ok(fs.readFileSync('dist/scan-workbench.js','utf8').includes('drape-stage'))
 console.log('3D fitting core passed')
+
+// 3D fitting dictionaries: one script per language, each covering every label of the tool.
+{
+  const source=fs.readFileSync('src/scan/drape-studio.js','utf8'),codes=fs.readFileSync('src/data/languages.txt','utf8').trim().split('\n').map(line=>line.split('|')[0]).filter(code=>!['zh','en'].includes(code))
+  const keys=new Set()
+  for(const m of source.matchAll(/\btext\(\s*'(?:[^'\\]|\\.)*'\s*,\s*'((?:[^'\\]|\\.)*)'\s*(?:,\s*'((?:[^'\\]|\\.)*)'\s*)?\)/g))keys.add((m[2]||m[1]).replace(/\\'/g,"'"))
+  assert.ok(keys.size>60,'labels of the 3D tool are found in its source')
+  const site=fs.readFileSync('src/client/i18n.js','utf8'),files=fs.readdirSync('dist/drape-i18n').filter(name=>name.endsWith('.js'))
+  assert.equal(files.length,48)
+  assert.deepEqual(files.map(name=>name.slice(0,-3)).sort(),codes.slice().sort())
+  const english=new Set(['A-pose','T-pose'])
+  for(const code of codes){
+    const box={};vm.runInNewContext(fs.readFileSync('dist/drape-i18n/'+code+'.js','utf8'),box)
+    const words=box.DrapeWords[code]
+    assert.ok(Object.values(words).every(value=>typeof value==='string'&&value.trim()&&!/[<>&"\\`]/.test(value)),code)
+    for(const key of keys)assert.ok(words[key]||english.has(key)||site.includes("'"+key.replace(/'/g,"\\'")+"'"),code+' lacks '+key)
+  }
+  console.log('3D fitting dictionaries passed: '+codes.length+' languages, '+keys.size+' labels')
+}

@@ -114,7 +114,26 @@
     return { name, y0, y1, n, cx, cz, rx, rz, at }
   }
 
-  function makeBody(input) {
+  // Pose angles in degrees. `arm` lifts both arms away from the body, `swing`
+  // moves each arm forward (+) or back, `stride` does the same for each leg and
+  // `stance` spreads the legs. Index 0 is the wearer's right side (+x).
+  const DEFAULT_POSE = { arm: 14, swing: [0, 0], stride: [0, 0], stance: 0 }
+  const POSES = {
+    a: {}, relaxed: { arm: 7 }, open: { arm: 48 }, t: { arm: 82 },
+    stride: { arm: 9, swing: [-15, 15], stride: [15, -15] }, wide: { arm: 24, stance: 9 }
+  }
+  // One step cycle of walking on the spot; phase runs 0 … 1.
+  function walkPose(phase) {
+    const s = Math.sin(phase * TAU)
+    return { arm: 9, swing: [-16 * s, 16 * s], stride: [15 * s, -15 * s], stance: 0 }
+  }
+  function blendPose(a, b, t) {
+    const A = Object.assign({}, DEFAULT_POSE, a), B = Object.assign({}, DEFAULT_POSE, b), pair = k => [lerp(A[k][0], B[k][0], t), lerp(A[k][1], B[k][1], t)]
+    return { arm: lerp(A.arm, B.arm, t), swing: pair('swing'), stride: pair('stride'), stance: lerp(A.stance, B.stance, t) }
+  }
+
+  function makeBody(input, poseInput) {
+    const pose = Object.assign({}, DEFAULT_POSE, poseInput), RAD = Math.PI / 180
     const b = completeBody(input), H = b.height, L = {}
     for (const key in LEVEL) L[key] = LEVEL[key] * H
     const ring = (girth, aspect, cz = 0) => { const [rx, rz] = radiiFor(girth, aspect); return { cx: 0, cz, rx, rz } }
@@ -144,14 +163,24 @@
     ]
     const legLevels = [0, L.ankle, L.calf, L.knee, L.midThigh, L.crotch, L.crotch + H * .04]
     const legs = [column('legR', legLevels, legRings(1)), column('legL', legLevels, legRings(-1))]
-    // Arms hang in a slight A-pose; each is a chain of spheres joined by cones.
-    const angle = 14 * Math.PI / 180, rb = b.biceps / TAU, rw = b.wrist / TAU
-    const arm = side => {
-      const sx = b.shoulder / 2 - rb * .35, sy = L.shoulder - rb * .9, d = [side * Math.sin(angle), -Math.cos(angle), 0]
+    // A leg swings from the hip: its rings stay level and slide forward or sideways.
+    legs.forEach((leg, s) => {
+      const tz = Math.tan(pose.stride[s] * RAD), tx = Math.tan(pose.stance * RAD) * (s ? -1 : 1)
+      if (tz || tx) for (let i = 0; i < leg.n; i++) { const drop = Math.max(0, L.crotch - (leg.y0 + i * STEP)); leg.cz[i] += tz * drop; leg.cx[i] += tx * drop }
+    })
+    // Each arm is a chain of spheres joined by cones, hanging from the shoulder.
+    const rb = b.biceps / TAU, rw = b.wrist / TAU
+    const arm = (side, s) => {
+      const lift = pose.arm * RAD, swing = pose.swing[s] * RAD
+      const d = [side * Math.sin(lift), -Math.cos(lift) * Math.cos(swing), Math.cos(lift) * Math.sin(swing)]
+      // u points away from the body, v forward; both are square to the arm.
+      const vl = Math.sqrt(1 - d[2] * d[2]), v = [-d[2] * d[0] / vl, -d[2] * d[1] / vl, vl]
+      const u = [(v[1] * d[2] - v[2] * d[1]) * side, (v[2] * d[0] - v[0] * d[2]) * side, (v[0] * d[1] - v[1] * d[0]) * side]
+      const sx = b.shoulder / 2 - rb * .35, sy = L.shoulder - rb * .9
       const at = (t, r) => ({ x: side * sx + d[0] * t, y: sy + d[1] * t, z: d[2] * t, r })
-      return { side, dir: d, points: [at(0, rb * 1.08), at(b.arm * .3, rb), at(b.arm * .52, rb * .8), at(b.arm, rw), at(b.arm + H * .05, rw * 1.25), at(b.arm + H * .1, rw * .7)] }
+      return { side, dir: d, u, v, points: [at(0, rb * 1.08), at(b.arm * .3, rb), at(b.arm * .52, rb * .8), at(b.arm, rw), at(b.arm + H * .05, rw * 1.25), at(b.arm + H * .1, rw * .7)] }
     }
-    return { spec: b, H, L, torso, legs, arms: [arm(1), arm(-1)], head: { y: H * .936, rx: H * .044, ry: H * .066, rz: H * .052 } }
+    return { spec: b, pose, H, L, torso, legs, arms: [arm(1, 0), arm(-1, 1)], head: { y: H * .936, rx: H * .044, ry: H * .066, rz: H * .052 } }
   }
 
   // Girth of the body at a landmark, measured on the model itself.
@@ -214,14 +243,14 @@
       out.push(Object.assign({ name: leg.name + '-foot' }, ellipsoid([a.cx, body.H * .018, a.cz + body.H * .04], body.H * .026, body.H * .018, body.H * .075, 16, 8)))
     })
     body.arms.forEach(arm => {
-      const d = arm.dir, u = [arm.side * Math.cos(Math.asin(Math.abs(d[0]))), Math.abs(d[0]), 0]
+      const u = arm.u, v = arm.v
       const rings = []
       arm.points.forEach((p, i) => {
         const next = arm.points[i + 1]
-        rings.push({ c: [p.x, p.y, p.z], u, v: Z, ru: p.r, rv: p.r * (i >= 4 ? .55 : 1) })
+        rings.push({ c: [p.x, p.y, p.z], u, v, ru: p.r, rv: p.r * (i >= 4 ? .55 : 1) })
         if (next) for (let k = 1; k < 4; k++) {
           const t = k / 4
-          rings.push({ c: [lerp(p.x, next.x, t), lerp(p.y, next.y, t), lerp(p.z, next.z, t)], u, v: Z, ru: lerp(p.r, next.r, t), rv: lerp(p.r * (i >= 4 ? .55 : 1), next.r * (i >= 3 ? .55 : 1), t) })
+          rings.push({ c: [lerp(p.x, next.x, t), lerp(p.y, next.y, t), lerp(p.z, next.z, t)], u, v, ru: lerp(p.r, next.r, t), rv: lerp(p.r * (i >= 4 ? .55 : 1), next.r * (i >= 3 ? .55 : 1), t) })
         }
       })
       const top = arm.points[0]
@@ -275,23 +304,41 @@
       if (pinned[parent]) { anchor[child] = parent; reach[child] = gap(child, parent) }
       else if (anchor[parent] >= 0) { anchor[child] = anchor[parent]; reach[child] = reach[parent] + gap(child, parent) }
     }
+    const clone = index => {
+      const k = index * 3, copy = add([pos[k], pos[k + 1], pos[k + 2]], pinned[index], mask[index], uv[index * 2], uv[index * 2 + 1], side[index])
+      cut[copy] = cut[index]
+      return copy
+    }
     // rows: arrays of particle indices, all of the same length, forming a tube.
+    // opts.splits opens seams: { column, from } unpicks the cloth along one
+    // column of particles from row `from` to the hem. The column is doubled, so
+    // each edge of the opening keeps its own particles.
     function skin(name, rows, opts = {}) {
       const M = rows.length, N = rows[0].length, hide = opts.hide || (() => false)
+      const splits = (opts.splits || []).map(sp => ({ column: sp.column, from: Math.max(1, sp.from), twin: rows.map((row, r) => r >= Math.max(1, sp.from) ? clone(row[sp.column]) : -1) }))
+      const left = (r, i) => { for (const sp of splits) if (i === sp.column && r >= sp.from) return sp.twin[r]; return rows[r][i] }
+      const crosses = (r, i) => splits.some(sp => i === sp.column && r >= sp.from)
       for (let r = 0; r < M; r++) {
         for (let i = 0; i < N; i++) {
-          const n = (i + 1) % N, a = rows[r][i], b = rows[r][n]
-          edge(a, b, WEFT)
-          edge(a, rows[r][(i + 2) % N], BEND)
+          const n = (i + 1) % N, a = rows[r][i], a2 = left(r, i), b = rows[r][n]
+          edge(a2, b, WEFT)
+          if (!crosses(r, n)) edge(a2, rows[r][(i + 2) % N], BEND)
           if (r < M - 1) {
-            const c = rows[r + 1][i], d = rows[r + 1][n]
-            edge(a, c, WARP); edge(a, d, SHEAR); edge(b, c, SHEAR); tether(c, a)
-            if (r < M - 2) edge(a, rows[r + 2][i], BEND)
-            if (!hide(r, i)) { if (opts.flip) tris.push(a, c, b, b, c, d); else tris.push(a, b, c, b, d, c) }
+            const c = rows[r + 1][i], c2 = left(r + 1, i), d = rows[r + 1][n]
+            edge(a, c, WARP); tether(c, a)
+            if (c2 !== c) { edge(a2, c2, WARP); tether(c2, a2) }
+            edge(a2, d, SHEAR); edge(b, c2, SHEAR)
+            if (r < M - 2) {
+              edge(a, rows[r + 2][i], BEND)
+              const e2 = left(r + 2, i)
+              if (e2 !== rows[r + 2][i]) edge(a2, e2, BEND)
+            }
+            if (!hide(r, i)) { if (opts.flip) tris.push(a2, c2, b, b, c2, d); else tris.push(a2, b, c2, b, d, c2) }
           }
         }
       }
-      tubes.push({ name, rows, levels: opts.levels || [], label: opts.label || name, piece: opts.piece || 'tube', outer: opts.outer || 0, hidden: opts.hiddenCount || (() => 0) })
+      tubes.push({ name, rows, levels: opts.levels || [], label: opts.label || name, piece: opts.piece || 'tube', outer: opts.outer || 0, hidden: opts.hiddenCount || (() => 0), splits })
+      return tubes[tubes.length - 1]
     }
     function finish(meta) {
       const n = pinned.length, p = new Float32Array(pos), e = new Uint32Array(edges), rest = new Float32Array(e.length / 2)
@@ -313,19 +360,27 @@
         anchor: new Int32Array(anchor), reach: new Float32Array(reach)
       }, meta)
     }
-    return { add, skin, finish, tether, cut }
+    return { add, skin, finish, tether, cut, x: index => pos[index * 3], slide: (index, dx) => { pos[index * 3] += dx } }
   }
 
   // Arc positions of the N particles of a ring; the seam sits at centre back.
   const around = N => Array.from({ length: N }, (_, i) => i / N - .25)
 
+  // design: { kind, ease, length, flare } plus the optional details
+  //   adjust: girth changes in cm at { chest, waist, hips, hem }, and { sleeve,
+  //           cuff } for sleeve length and cuff girth (edits made on the pattern)
+  //   slit:   cm of the left side seam left open from the hem
+  //   neck:   'boat' | 'v' | 'round' for tops and dresses
+  //   front:  'closed' | 'open' for jackets and coats; buttons: how many
   function buildGarment(designBody, design) {
     const kind = GARMENTS[design.kind] ? design.kind : 'circle', spec = GARMENTS[kind]
     const body = designBody, L = body.L, H = body.H, b = body.spec
     const ease = design.ease ?? spec.ease, length = clamp(design.length ?? spec.length, spec.range[0], spec.range[1])
     const flare = clamp(design.flare ?? spec.flare, 0, 1)
+    const adjust = Object.assign({ chest: 0, waist: 0, hips: 0, hem: 0, sleeve: 0, cuff: 0 }, design.adjust)
+    const slit = Math.max(0, design.slit || 0)
     const E = ease / TAU, waistEase = 1.5 / TAU
-    const cloth = clothBuilder()
+    const cloth = clothBuilder(), seams = []
     const torsoAt = y => body.torso.at(clamp(y, L.crotch, body.torso.y1))
     // One horizontal row of particles on the ellipse `r`.
     const flatRow = (r, N, pin, mask, v) => {
@@ -333,24 +388,40 @@
       return ellipsePoints(r.rx, r.rz, around(N)).map(([x, z], i) => cloth.add([r.cx + x, r.y, r.cz + z], pin, mask, i / N * c, v))
     }
     const BODY = TORSO | LEG_R | LEG_L
+    // Cloth below the waist can brush against the hands and forearms.
+    const armsNear = level => level < L.waist - 2 ? ARM_R | ARM_L : 0
+    // Extra radius from pattern edits, blended between the levels that exist in this garment.
+    const extraAt = (level, hemLevel, points) => {
+      const pts = points.filter(p => p[0] > hemLevel + 1).concat([[hemLevel, adjust.hem]])
+      if (level >= pts[0][0]) return pts[0][1] / TAU
+      for (let i = 0; i < pts.length - 1; i++) if (level >= pts[i + 1][0]) return lerp(pts[i][1], pts[i + 1][1], (pts[i][0] - level) / (pts[i][0] - pts[i + 1][0])) / TAU
+      return adjust.hem / TAU
+    }
+    const column = (rows, i, from = 0, to = rows.length - 1) => { const out = []; for (let r = from; r <= to; r++) out.push(rows[r][i]); return out }
+    const rowAt = (levels, level) => { let best = 0; levels.forEach((v, r) => { if (Math.abs(v - level) < Math.abs(levels[best] - level)) best = r }); return best }
+    const slitFrom = (levels, hemLevel) => slit > 0 ? Math.max(1, levels.findIndex(v => v <= hemLevel + slit)) : 0
 
     if (['circle', 'semicircle', 'aline', 'pencil'].includes(kind)) {
       const waist = torsoAt(L.waist), N = kind === 'circle' ? 96 : 72, M = Math.max(8, Math.round(length / 2.4))
       const sin = kind === 'circle' ? 1 : kind === 'semicircle' ? .5 : kind === 'aline' ? .18 + flare * .4 : 0
-      const cos = Math.sqrt(1 - sin * sin), rows = [], levels = []
+      const cos = Math.sqrt(1 - sin * sin), rows = [], levels = [], sector = sin > .45, hemLevel = L.waist - length
       for (let r = 0; r <= M; r++) {
-        const s = r / M * length, y = L.waist - s * cos
+        const s = r / M * length, y = L.waist - s * cos, level = L.waist - s
         const fit = lerp(waistEase, E, smooth(s / (L.waist - L.hips)))
+        // A flared skirt is one cone, so only its waist can be let out or taken in.
+        const extra = sector ? adjust.waist / TAU : extraAt(level, hemLevel, [[L.waist, adjust.waist], [L.hips, adjust.hips]])
         let rx = waist.rx + waistEase + s * sin, rz = waist.rz + waistEase + s * sin, cz = waist.cz
         if (kind === 'pencil' || kind === 'aline') {
           // Follow the body down to the hip, then fall straight (or keep flaring).
           const hip = torsoAt(Math.max(L.hips, L.waist - s))
           rx = Math.max(rx, hip.rx + fit); rz = Math.max(rz, hip.rz + fit); cz = lerp(waist.cz, hip.cz, smooth(s / (L.waist - L.hips)))
         }
-        rows.push(flatRow({ y, cx: 0, cz, rx, rz }, N, r === 0, BODY, s)); levels.push(L.waist - s)
+        rows.push(flatRow({ y, cx: 0, cz, rx: rx + extra, rz: rz + extra }, N, r === 0, BODY | armsNear(level), s)); levels.push(level)
       }
-      cloth.skin('skirt', rows, { levels, label: 'skirt', piece: sin > .45 ? 'sector' : 'panel' })
-      return cloth.finish({ kind, ease, length, flare, top: 'waist' })
+      const from = sector ? 0 : slitFrom(levels, hemLevel)
+      cloth.skin('skirt', rows, { levels, label: 'skirt', piece: sector ? 'sector' : 'panel', splits: from ? [{ column: 3 * N / 4, from }] : [] })
+      seams.push({ kind: 'side', points: column(rows, N / 4) }, { kind: 'side', points: column(rows, 3 * N / 4, 0, from ? from : M) })
+      return cloth.finish({ kind, ease, length, flare, top: 'waist', seams, details: { zipper: column(rows, 0, 0, rowAt(levels, L.waist - 18)) } })
     }
 
     if (kind === 'trousers') {
@@ -358,7 +429,8 @@
       const MP = Math.max(5, Math.round(rise / 2.3)), rows = [], levels = []
       for (let r = 0; r <= MP; r++) {
         const y = L.waist - r / MP * rise, ring = torsoAt(y), fit = lerp(waistEase, E, smooth((L.waist - y) / (L.waist - L.hips)))
-        rows.push(flatRow({ y, cx: 0, cz: ring.cz, rx: ring.rx + fit, rz: ring.rz + fit }, N, r === 0, BODY, L.waist - y)); levels.push(y)
+        const extra = y > L.hips ? lerp(adjust.hips, adjust.waist, (y - L.hips) / (L.waist - L.hips)) / TAU : adjust.hips / TAU
+        rows.push(flatRow({ y, cx: 0, cz: ring.cz, rx: ring.rx + fit + extra, rz: ring.rz + fit + extra }, N, r === 0, BODY | armsNear(y), L.waist - y)); levels.push(y)
       }
       cloth.skin('pelvis', rows, { levels, label: 'pelvis', piece: 'pelvis' })
       // The crotch seam runs under the body from centre front to centre back.
@@ -370,9 +442,9 @@
         cloth.tether(seam[k - 1], k <= K / 2 ? seat[N / 2] : seat[0])
       }
       const hemY = Math.max(2.5, L.waist - length), legLength = crotchY - hemY, ML = Math.max(3, Math.round(legLength / 2.5))
-      const hemR = (21 + flare * 38) * (H / 168) / TAU * 2
+      const hemR = Math.max(3, (21 + flare * 38) * (H / 168) / TAU * 2 + adjust.hem / TAU)
       for (const sideSign of [1, -1]) {
-        const leg = body.legs[sideSign > 0 ? 0 : 1], mask = TORSO | (sideSign > 0 ? LEG_R : LEG_L)
+        const leg = body.legs[sideSign > 0 ? 0 : 1], mask = TORSO | (sideSign > 0 ? LEG_R : LEG_L) | ARM_R | ARM_L
         const top = sideSign > 0
           ? [...seat.slice(0, N / 2 + 1), ...seam]
           : [...seat.slice(N / 2), seat[0], ...seam.slice().reverse()]
@@ -380,7 +452,7 @@
         const thigh = leg.at(crotchY)
         for (let r = 1; r <= ML; r++) {
           const t = r / ML, y = crotchY - t * legLength, under = leg.at(y)
-          const rx = Math.max(under.rx + 1.2, lerp(thigh.rx + E * .8, hemR, t)), rz = Math.max(under.rz + 1.2, lerp(thigh.rz + E * .8, hemR, t))
+          const rx = Math.max(under.rx + 1.2, lerp(thigh.rx + E * .8 + adjust.hips / TAU * .5, hemR, t)), rz = Math.max(under.rz + 1.2, lerp(thigh.rz + E * .8 + adjust.hips / TAU * .5, hemR, t))
           const c = circumference(rx, rz)
           // The right leg runs back → outside → front → inside; the left leg mirrors it.
           const ringPts = ellipsePoints(rx, rz, Array.from({ length: NL }, (_, j) => j / NL - f / 2))
@@ -392,8 +464,11 @@
           legRows.push(row); legLevels.push(y)
         }
         cloth.skin(sideSign > 0 ? 'legR' : 'legL', legRows, { levels: legLevels, label: 'leg', piece: 'leg', outer: N / 2 })
+        seams.push({ kind: 'side', points: column(rows, sideSign > 0 ? N / 4 : 3 * N / 4).concat(column(legRows, N / 4, 1)) })
+        seams.push({ kind: 'inseam', points: column(legRows, N / 2 + K / 2) })
       }
-      return cloth.finish({ kind, ease, length, flare, top: 'waist' })
+      seams.push({ kind: 'crotch', points: column(rows, N / 2).concat(seam, column(rows, 0).reverse()) })
+      return cloth.finish({ kind, ease, length, flare, top: 'waist', seams, details: { zipper: column(rows, N / 2, 0, rowAt(levels, L.waist - 14)), buttons: [rows[0][N / 2]] } })
     }
 
     // Tops, dresses, jackets and coats hang from the neckline.
@@ -404,32 +479,74 @@
     for (let r = 0; r <= M; r++) {
       const y = topY - r / M * (topY - hemY), under = torsoAt(y)
       const fit = lerp(.5, E, smooth((topY - y) / (topY - L.armpit)))
+      const extra = extraAt(y, hemY, [[L.chest, adjust.chest], [L.waist, adjust.waist], [L.hips, adjust.hips]]) * smooth((topY - y) / (topY - L.armpit))
       let rx = under.rx + fit, rz = under.rz + fit, cz = under.cz
       if (y < L.chest && straight) { rx = Math.max(rx, chest.rx + E - (kind === 'jacket' ? smooth((L.chest - y) / (L.chest - L.waist)) * 1.5 : 0)); rz = Math.max(rz, chest.rz * .94 + E) }
       if (y < L.waist && (kind === 'dress' || kind === 'coat')) {
         const d = (L.waist - y) * (.06 + flare * .5), base = kind === 'coat' ? chest : waist
         rx = Math.max(rx, base.rx + E + d, y < L.hips ? hips.rx + E : 0); rz = Math.max(rz, base.rz + E + d, y < L.hips ? hips.rz + E : 0)
       } else if (y < L.hips) { rx = Math.max(rx, hips.rx + E); rz = Math.max(rz, hips.rz + E) }
-      rows.push(flatRow({ y, cx: 0, cz, rx, rz }, N, r === 0, BODY, topY - y)); levels.push(y)
+      rows.push(flatRow({ y, cx: 0, cz, rx: rx + extra, rz: rz + extra }, N, r === 0, BODY | armsNear(y), topY - y)); levels.push(y)
     }
-    // Sleeveless styles leave an armhole open on each side.
-    // The opening is an oval. Each particle carries `cut`, positive inside the
-    // opening, so a renderer can trim the cloth along a smooth edge.
+    // Openings are described by `cut`, a number per particle that is positive
+    // inside an opening, so a renderer can trim the cloth along a smooth edge.
+    // Sleeveless styles have an oval armhole on each side.
     const armTop = L.shoulder + 1, armBottom = L.armpit - 3.5, armMid = (armTop + armBottom) / 2, armHalf = (armTop - armBottom) / 2, armWide = N * .1
-    const cutAt = (r, i) => {
+    const armholeAt = (r, i) => {
+      if (sleeves) return -1
       const u = Math.min(Math.abs(i - N / 4), Math.abs(i - 3 * N / 4)) / armWide, v = (levels[r] - armMid) / armHalf
       return 1 - u * u - v * v
     }
-    if (!sleeves) rows.forEach((row, r) => row.forEach((index, i) => { cloth.cut[index] = cutAt(r, i) }))
-    const inArmhole = (r, i) => !sleeves && cutAt(r, i) > 0 && cutAt(r, i + 1) > 0 && cutAt(r + 1, i) > 0 && cutAt(r + 1, i + 1) > 0
+    // The neckline: a wide boat neck as cut, a V (always on jackets and coats,
+    // where it ends at the first button) or a round scoop.
+    const neck = sleeves ? 'v' : ['v', 'round'].includes(design.neck) ? design.neck : 'boat'
+    const breakY = kind === 'coat' ? lerp(L.chest, L.underbust, .6) : kind === 'jacket' ? lerp(L.underbust, L.waist, .45) : lerp(topY, L.chest, .8)
+    const neckWide = N * (sleeves ? .085 : .08), scoop = (topY - L.chest) * .6
+    const neckAt = (r, i) => {
+      const u = Math.abs(i - N / 2) / neckWide, down = topY - levels[r]
+      if (neck === 'v') return 1 - down / (topY - breakY) - u
+      if (neck === 'round') return 1 - u * u - (down / scoop) ** 2
+      return -1
+    }
+    const cutAt = (r, i) => Math.max(armholeAt(r, i), neckAt(r, i))
+    rows.forEach((row, r) => row.forEach((index, i) => { cloth.cut[index] = cutAt(r, i) }))
+    const removed = (r, i) => cutAt(r, i) > 0 && cutAt(r, i + 1) > 0 && cutAt(r + 1, i) > 0 && cutAt(r + 1, i + 1) > 0
     const armholeWidth = r => sleeves ? 0 : armWide * Math.sqrt(Math.max(0, 1 - ((levels[r] - armMid) / armHalf) ** 2))
-    cloth.skin('body', rows, { levels, hide: inArmhole, label: 'body', piece: 'panel', hiddenCount: armholeWidth })
+    const breakRow = rowAt(levels, breakY), open = sleeves && design.front === 'open'
+    const splits = []
+    if (open) splits.push({ column: N / 2, from: 1 })
+    const from = slitFrom(levels, hemY)
+    if (from && (kind === 'dress' || kind === 'coat')) splits.push({ column: 3 * N / 4, from })
+    const bodyTube = cloth.skin('body', rows, { levels, hide: removed, label: 'body', piece: 'panel', hiddenCount: armholeWidth, splits })
+    if (open) {
+      // An unbuttoned front is cut to fall open: below the neck each edge
+      // hangs a little to its own side, so the layer underneath shows.
+      const twin = bodyTube.splits[0].twin, W = 8, dir = Math.sign(cloth.x(rows[1][N / 2 + 2]) - cloth.x(rows[1][N / 2 - 2]))
+      for (let r = 1; r <= M; r++) {
+        const apart = 3.4 * smooth(r / 12)
+        for (let k = 0; k <= W; k++) {
+          const f = apart * (1 - k / (W + 1))
+          cloth.slide(rows[r][N / 2 - k], -dir * f)
+          cloth.slide(k ? rows[r][N / 2 + k] : twin[r], dir * f)
+        }
+      }
+    }
+    const underarm = rowAt(levels, sleeves ? L.armpit : armBottom)
+    seams.push({ kind: 'side', points: column(rows, N / 4, underarm) }, { kind: 'side', points: column(rows, 3 * N / 4, underarm, splits.some(sp => sp.column === 3 * N / 4) ? from : M) })
+    const details = { neck, breakRow, breakAt: (topY - breakY) / (topY - hemY) * M, neckWide, rows, levels }
     if (sleeves) {
-      const NS = 28, sleeveLength = b.arm * .97, MS = Math.round(sleeveLength / 2.6), rb = b.biceps / TAU, rw = b.wrist / TAU
+      // Buttons run from the break of the lapel towards the hip.
+      const count = clamp(Math.round(design.buttons ?? (kind === 'coat' ? 4 : 3)), 0, 8), last = Math.min(M - 2, rowAt(levels, Math.min(L.hips, breakY - 34)))
+      details.buttons = open ? [] : Array.from({ length: count }, (_, k) => rows[Math.round(lerp(breakRow + 1, Math.max(breakRow + 1, last), count > 1 ? k / (count - 1) : 0))][N / 2])
+      details.placket = column(rows, N / 2, breakRow)
+      details.lapel = true
+    } else details.zipper = column(rows, 0, 0, rowAt(levels, Math.max(hemY + 4, L.hips + 4)))
+    if (sleeves) {
+      const NS = 28, sleeveLength = Math.max(12, b.arm * .97 + adjust.sleeve), MS = Math.round(sleeveLength / 2.6), rb = b.biceps / TAU, rw = b.wrist / TAU
       // The sleeve head is a dome over the shoulder; below it the sleeve tapers to the cuff.
       const capR = rb * 1.08 + 1.4 + E * .3, cap = [28, 52, 74].map(deg => deg * Math.PI / 180)
       for (const arm of body.arms) {
-        const d = arm.dir, s0 = arm.points[0], u = [arm.side * Math.cos(Math.asin(Math.abs(d[0]))), Math.abs(d[0]), 0]
+        const d = arm.dir, s0 = arm.points[0], u = arm.u, w = arm.v
         const sleeveRows = [], mask = arm.side > 0 ? ARM_R : ARM_L
         let v = 0, last = null
         const ringAt = (along, radius, pin) => {
@@ -438,23 +555,26 @@
           const row = []
           for (let i = 0; i < NS; i++) {
             const a = i / NS * TAU, ca = Math.cos(a) * radius, sa = Math.sin(a) * radius
-            row.push(cloth.add([s0.x + d[0] * along + u[0] * ca, s0.y + d[1] * along + u[1] * ca, s0.z + d[2] * along + sa], pin, mask, i / NS * TAU * radius, v))
+            row.push(cloth.add([s0.x + d[0] * along + u[0] * ca + w[0] * sa, s0.y + d[1] * along + u[1] * ca + w[1] * sa, s0.z + d[2] * along + u[2] * ca + w[2] * sa], pin, mask, i / NS * TAU * radius, v))
           }
           sleeveRows.push(row)
         }
         cap.forEach((angle, k) => ringAt(-capR * Math.cos(angle), capR * Math.sin(angle), k === 0))
         for (let r = 0; r <= MS; r++) {
           const t = r / MS
-          ringAt(t * sleeveLength, lerp(Math.max(capR, rb + 1.7 + E * .35), rw + 1.7 + E * .25, smooth(t * 1.15)), false)
+          ringAt(t * sleeveLength, lerp(Math.max(capR, rb + 1.7 + E * .35), Math.max(rw + .6, rw + 1.7 + E * .25 + adjust.cuff / TAU), smooth(t * 1.15)), false)
         }
         cloth.skin(arm.side > 0 ? 'sleeveR' : 'sleeveL', sleeveRows, { flip: arm.side < 0, label: 'sleeve', piece: 'sleeve' })
+        seams.push({ kind: 'underarm', points: column(sleeveRows, NS / 2, cap.length) }, { kind: 'armhole', points: sleeveRows[cap.length].concat(sleeveRows[cap.length][0]) })
       }
     }
-    return cloth.finish({ kind, ease, length, flare, top: 'neck' })
+    return cloth.finish({ kind, ease, length, flare, top: 'neck', seams, details, shoulder: b.shoulder })
   }
 
   // ------------------------------------------------------------------ solver
-  function createSim(cloth, body, fabricInput) {
+  // options.shell: a column (see `envelope`) standing for the garments worn
+  // underneath; this cloth rests on it as it does on the body.
+  function createSim(cloth, body, fabricInput, options = {}) {
     const fabric = Object.assign({}, FABRICS.wool, fabricInput)
     const n = cloth.n, pos = cloth.pos, prev = new Float32Array(n * 3), vel = new Float32Array(n * 3)
     const contact = new Uint8Array(n), edges = cloth.edges, kinds = cloth.kinds, rest = cloth.rest
@@ -464,27 +584,46 @@
     const compliance = [stretchiness, stretchiness, stretchiness * (10 + 50 * (1 - fabric.bend)), Math.pow(10, -1.2 - 3.8 * fabric.bend) * Math.sqrt(fabric.gsm / 200)]
     const slack = 1.004 + fabric.stretch * .0012
     const margin = .15 + fabric.thickness, drag = 1.2 + 60 / fabric.gsm
-    const columns = [body.torso, body.legs[0], body.legs[1]], columnBit = [TORSO, LEG_R, LEG_L]
-    const arms = [body.arms[0], body.arms[1]], armBit = [ARM_R, ARM_L]
-    const sim = { cloth, fabric, time: 0, speed: 0, wind: 0, grab: null, passes: 2 }
+    const armBit = [ARM_R, ARM_L], ARMS = ARM_R | ARM_L
+    let columns, columnBit, columnPad, arms, armBox
+    const sim = { cloth, fabric, time: 0, speed: 0, wind: 0, grab: null, passes: 2, selfCollide: options.selfCollide !== false, shell: options.shell || null, contacts: 0 }
+    // The body may move (poses, walking) and the layers underneath may settle:
+    // both are swapped in here without disturbing the cloth.
+    sim.setBody = function (next, shell = sim.shell) {
+      body = next; sim.shell = shell
+      columns = [next.torso, next.legs[0], next.legs[1]]; columnBit = [TORSO, LEG_R, LEG_L]; columnPad = [margin, margin + (shell?.legPad || 0), margin + (shell?.legPad || 0)]
+      if (shell) { columns.push(shell); columnBit.push(TORSO); columnPad.push(fabric.thickness) }
+      arms = next.arms
+      armBox = arms.map(arm => {
+        const box = [Infinity, Infinity, Infinity, -Infinity, -Infinity, -Infinity]
+        for (let s = 0; s < 4; s++) {
+          const p = arm.points[s], r = p.r + margin
+          box[0] = Math.min(box[0], p.x - r); box[1] = Math.min(box[1], p.y - r); box[2] = Math.min(box[2], p.z - r)
+          box[3] = Math.max(box[3], p.x + r); box[4] = Math.max(box[4], p.y + r); box[5] = Math.max(box[5], p.z + r)
+        }
+        return box
+      })
+    }
+    sim.setBody(body)
 
     function collide(i) {
       const k = i * 3, m = mask[i]
       let hit = 0
-      for (let c = 0; c < 3; c++) {
+      for (let c = 0; c < columns.length; c++) {
         if (!(m & columnBit[c])) continue
         const col = columns[c], y = pos[k + 1]
         if (y < col.y0 || y > col.y1) continue
-        const f = (y - col.y0) / STEP, j = Math.min(col.n - 2, f | 0), t = f - j
+        const f = (y - col.y0) / STEP, j = Math.min(col.n - 2, f | 0), t = f - j, pad = columnPad[c]
         const cx = col.cx[j] + (col.cx[j + 1] - col.cx[j]) * t, cz = col.cz[j] + (col.cz[j + 1] - col.cz[j]) * t
-        const rx = col.rx[j] + (col.rx[j + 1] - col.rx[j]) * t + margin, rz = col.rz[j] + (col.rz[j + 1] - col.rz[j]) * t + margin
+        const rx = col.rx[j] + (col.rx[j + 1] - col.rx[j]) * t + pad, rz = col.rz[j] + (col.rz[j + 1] - col.rz[j]) * t + pad
         const dx = pos[k] - cx, dz = pos[k + 2] - cz, ax = dx / rx, az = dz / rz, q = ax * ax + az * az
         if (q < 1) {
           if (q < 1e-8) { pos[k + 2] = cz + rz } else {
             // Push out along the surface normal. Where the body slopes (shoulders,
             // under the bust, over the seat) part of the push is vertical, so cloth
             // rests on the body instead of sliding down it.
-            const slope = -(ax * ax * (col.rx[j + 1] - col.rx[j]) + az * az * (col.rz[j + 1] - col.rz[j])) / (q * STEP)
+            // A shell of other garments only pushes sideways: it is no ledge to rest on.
+            const slope = c > 2 ? 0 : -(ax * ax * (col.rx[j + 1] - col.rx[j]) + az * az * (col.rz[j + 1] - col.rz[j])) / (q * STEP)
             const tilt = slope > 2.5 ? 2.5 : slope < -2.5 ? -2.5 : slope, share = 1 / (1 + tilt * tilt), out = 1 / Math.sqrt(q) - 1
             pos[k] += dx * out * share; pos[k + 2] += dz * out * share
             pos[k + 1] += Math.sqrt(dx * dx + dz * dz) * out * tilt * share
@@ -492,8 +631,10 @@
           hit = 1
         }
       }
-      if (m & (ARM_R | ARM_L)) for (let c = 0; c < 2; c++) {
+      if (m & ARMS) for (let c = 0; c < 2; c++) {
         if (!(m & armBit[c])) continue
+        const box = armBox[c]
+        if (pos[k] < box[0] || pos[k] > box[3] || pos[k + 1] < box[1] || pos[k + 1] > box[4] || pos[k + 2] < box[2] || pos[k + 2] > box[5]) continue
         const pts = arms[c].points
         for (let s = 0; s < 3; s++) {
           const a = pts[s], b = pts[s + 1], ex = b.x - a.x, ey = b.y - a.y, ez = b.z - a.z
@@ -501,7 +642,14 @@
           t = t < 0 ? 0 : t > 1 ? 1 : t
           const qx = a.x + ex * t, qy = a.y + ey * t, qz = a.z + ez * t, r = a.r + (b.r - a.r) * t + margin
           const dx = pos[k] - qx, dy = pos[k + 1] - qy, dz = pos[k + 2] - qz, d2 = dx * dx + dy * dy + dz * dz
-          if (d2 < r * r && d2 > 1e-12) { const f = r / Math.sqrt(d2); pos[k] = qx + dx * f; pos[k + 1] = qy + dy * f; pos[k + 2] = qz + dz * f; hit = 1 }
+          if (d2 >= r * r || d2 < 1e-12) continue
+          hit = 1
+          // A sleeve wraps the arm. Any other cloth belongs between the arm and
+          // the body: on the far side of the arm it is eased back through a
+          // little at a time, so a full skirt ends up under the hand and not
+          // skewered on the forearm.
+          const inward = -arms[c].side * dx
+          if (m & TORSO && inward < 0) { pos[k] -= arms[c].side * Math.min(.1, r - Math.sqrt(d2)) } else { const f = r / Math.sqrt(d2); pos[k] = qx + dx * f; pos[k + 1] = qy + dy * f; pos[k + 2] = qz + dz * f }
         }
       }
       // Trouser legs press against each other at the centre line instead of crossing.
@@ -509,6 +657,63 @@
       if (side && pos[k] * side < .12) { pos[k] = .12 * side; hit = 1 }
       if (pos[k + 1] < .4) { pos[k + 1] = .4; hit = 1 }
       contact[i] = hit
+    }
+
+    // Cloth against cloth. Every particle is a small ball sized to the weave
+    // around it; balls that were far apart in the flat pattern may not overlap.
+    // Pairs are looked up once per step in a spatial hash and kept apart in
+    // every solver pass. This stops folds, flaps and sleeves from passing
+    // through each other, though a coarse mesh can still let a thin fold slip.
+    const radius = new Float32Array(n), design = cloth.design
+    {
+      const sum = new Float32Array(n), links = new Uint8Array(n)
+      for (let e = 0; e < rest.length; e++) {
+        if (kinds[e] > WARP) continue
+        const a = edges[2 * e], b = edges[2 * e + 1]
+        sum[a] += rest[e]; sum[b] += rest[e]; links[a]++; links[b]++
+      }
+      for (let i = 0; i < n; i++) radius[i] = clamp(links[i] ? .5 * sum[i] / links[i] : .6, .35, 1.3)
+    }
+    const CELL = 3.3, SLACK = 1.1
+    let tableSize = 1024; while (tableSize < 2 * n) tableSize *= 2
+    const tableMask = tableSize - 1
+    const cellStart = new Int32Array(tableSize + 1), cellEntries = new Int32Array(n), cellOf = new Int32Array(n)
+    let pairs = new Int32Array(8192), pairGap = new Float32Array(4096), pairCount = 0
+    const cellX = new Int32Array(n), cellY = new Int32Array(n), cellZ = new Int32Array(n)
+    let pairAge = 0
+    function findPairs() {
+      cellStart.fill(0)
+      for (let i = 0, k = 0; i < n; i++, k += 3) {
+        const x = Math.floor(pos[k] / CELL), y = Math.floor(pos[k + 1] / CELL), z = Math.floor(pos[k + 2] / CELL)
+        const h = (Math.imul(x, 92837111) ^ Math.imul(y, 689287499) ^ Math.imul(z, 283923481)) & tableMask
+        cellX[i] = x; cellY[i] = y; cellZ[i] = z; cellOf[i] = h; cellStart[h]++
+      }
+      let total = 0
+      for (let h = 0; h < tableSize; h++) { total += cellStart[h]; cellStart[h] = total }
+      cellStart[tableSize] = total
+      for (let i = 0; i < n; i++) cellEntries[--cellStart[cellOf[i]]] = i
+      pairCount = 0
+      for (let i = 0, k = 0; i < n; i++, k += 3) {
+        const x = pos[k], y = pos[k + 1], z = pos[k + 2], ri = radius[i], wi = weight[i]
+        const cx = cellX[i], cy = cellY[i], cz = cellZ[i]
+        for (let ox = -1; ox <= 1; ox++) for (let oy = -1; oy <= 1; oy++) for (let oz = -1; oz <= 1; oz++) {
+          const h = (Math.imul(cx + ox, 92837111) ^ Math.imul(cy + oy, 689287499) ^ Math.imul(cz + oz, 283923481)) & tableMask
+          for (let e = cellStart[h], end = cellStart[h + 1]; e < end; e++) {
+            const j = cellEntries[e]
+            if (j <= i || wi + weight[j] === 0) continue
+            const q = j * 3, dx = pos[q] - x, dy = pos[q + 1] - y, dz = pos[q + 2] - z, gap = ri + radius[j], reach = gap + SLACK
+            if (dx * dx + dy * dy + dz * dz > reach * reach) continue
+            // Neighbours in the pattern are held apart by their threads already.
+            const fx = design[q] - design[k], fy = design[q + 1] - design[k + 1], fz = design[q + 2] - design[k + 2]
+            if (fx * fx + fy * fy + fz * fz < 4 * gap * gap) continue
+            if (pairCount === pairGap.length) {
+              const more = new Int32Array(pairs.length * 2), gaps = new Float32Array(pairGap.length * 2)
+              more.set(pairs); gaps.set(pairGap); pairs = more; pairGap = gaps
+            }
+            pairs[2 * pairCount] = i; pairs[2 * pairCount + 1] = j; pairGap[pairCount++] = gap * .85
+          }
+        }
+      }
     }
 
     // A garment cut for another size may start inside this body. Ease every
@@ -526,6 +731,9 @@
       const soft = [compliance[0] * inv, compliance[1] * inv, compliance[2] * inv, compliance[3] * inv]
       const held = sim.grab ? sim.grab.index : -1, heldWeight = held >= 0 ? weight[held] : 0
       if (held >= 0) weight[held] = 0
+      // Pairs are refreshed every other step; SLACK covers the motion in between.
+      if (!sim.selfCollide) pairCount = 0; else if (pairAge++ % 2 === 0) findPairs()
+      sim.contacts = 0
       let fastest = 0
       for (let s = 0; s < substeps; s++) {
         sim.time += h
@@ -551,6 +759,15 @@
           const f = c / (wa + wb + soft[kind]) / len
           pos[ka] += dx * f * wa; pos[ka + 1] += dy * f * wa; pos[ka + 2] += dz * f * wa
           pos[kb] -= dx * f * wb; pos[kb + 1] -= dy * f * wb; pos[kb + 2] -= dz * f * wb
+        }
+        for (let p = 0; p < pairCount; p++) {
+          const a = pairs[2 * p], b = pairs[2 * p + 1], wa = weight[a], wb = weight[b], ka = a * 3, kb = b * 3, gap = pairGap[p]
+          const dx = pos[kb] - pos[ka], dy = pos[kb + 1] - pos[ka + 1], dz = pos[kb + 2] - pos[ka + 2], d2 = dx * dx + dy * dy + dz * dz
+          if (d2 >= gap * gap || d2 < 1e-10) continue
+          const d = Math.sqrt(d2), f = (gap - d) / d / (wa + wb)
+          pos[ka] -= dx * f * wa; pos[ka + 1] -= dy * f * wa; pos[ka + 2] -= dz * f * wa
+          pos[kb] += dx * f * wb; pos[kb + 1] += dy * f * wb; pos[kb + 2] += dz * f * wb
+          sim.contacts++
         }
         for (let i = 0, k = 0; i < n; i++, k += 3) {
           if (!weight[i]) continue
@@ -602,7 +819,7 @@
         }
         for (let c = 0; c < 2; c++) {
           const arm = arms[c]
-          if (!(m & armBit[c])) continue
+          if (!(m & armBit[c]) || m & TORSO) continue      // only sleeves are measured against the arms
           for (let s = 0; s < 3; s++) {
             const a = arm.points[s], b = arm.points[s + 1], ex = b.x - a.x, ey = b.y - a.y, ez = b.z - a.z
             const t = clamp(((pos[k] - a.x) * ex + (pos[k + 1] - a.y) * ey + (pos[k + 2] - a.z) * ez) / (ex * ex + ey * ey + ez * ez), 0, 1)
@@ -617,8 +834,10 @@
   }
 
   // -------------------------------------------------------------- fit report
-  // Compares the cut girth of the garment with the body at bust, waist and hips.
-  function fitReport(cloth, body, fabricInput) {
+  // Compares the cut girth of the garment with the body at bust, waist and
+  // hips. With `strain` (from sim.measure) each row also carries the stretch
+  // the simulation actually found in the cloth at that level.
+  function fitReport(cloth, body, fabricInput, strain) {
     const fabric = Object.assign({}, FABRICS.wool, fabricInput), out = []
     const tube = cloth.tubes.find(t => t.levels.length && ['skirt', 'pelvis', 'body'].includes(t.name))
     if (!tube) return out
@@ -629,10 +848,99 @@
       tube.levels.forEach((v, r) => { if (Math.abs(v - y) < Math.abs(tube.levels[best] - y)) best = r })
       const bodyGirthCm = bodyGirth(body, level), garment = tube.circ[best], ease = garment - bodyGirthCm
       const needed = ease < 0 ? -ease / garment * 100 : 0
+      let measured = null
+      if (strain) { let sum = 0; for (const i of tube.rows[best]) sum += strain[i]; measured = sum / tube.rows[best].length * 100 }
       const verdict = needed > fabric.stretch ? 'too-tight' : needed > 0 ? 'stretched' : ease < 2 ? 'close' : ease < 8 ? 'fitted' : ease < 16 ? 'relaxed' : 'loose'
-      out.push({ level, body: bodyGirthCm, garment, ease, stretch: needed, verdict })
+      out.push({ level, body: bodyGirthCm, garment, ease, stretch: needed, measured, verdict })
     }
     return out
+  }
+  // Lengths as worn, read from the draped cloth: where the hem ends against the
+  // nearest body landmark, how far the sleeve stops from the wrist and how the
+  // shoulder width of the cut compares with the wearer. Offsets are in cm;
+  // positive means above the landmark (hem), beyond the wrist or wider.
+  function fitLengths(cloth, body) {
+    const out = [], p = cloth.pos, L = body.L
+    const meanY = row => { let sum = 0; for (const i of row) sum += p[i * 3 + 1]; return sum / row.length }
+    const main = cloth.tubes.find(t => ['skirt', 'body'].includes(t.name)) || cloth.tubes.find(t => t.name === 'legR')
+    if (main) {
+      const hem = meanY(main.rows[main.rows.length - 1])
+      const marks = [['waist', L.waist], ['hips', L.hips], ['midThigh', L.midThigh], ['knee', L.knee], ['calf', L.calf], ['ankle', L.ankle], ['floor', 0]]
+      let near = marks[0]
+      for (const mark of marks) if (Math.abs(mark[1] - hem) < Math.abs(near[1] - hem)) near = mark
+      out.push({ key: 'hem', height: hem, landmark: near[0], offset: hem - near[1] })
+    }
+    const sleeve = cloth.tubes.find(t => t.name === 'sleeveR')
+    if (sleeve) {
+      const arm = body.arms[0], wrist = arm.points[3], cuff = sleeve.rows[sleeve.rows.length - 1]
+      let along = 0
+      for (const i of cuff) along += (p[i * 3] - wrist.x) * arm.dir[0] + (p[i * 3 + 1] - wrist.y) * arm.dir[1] + (p[i * 3 + 2] - wrist.z) * arm.dir[2]
+      out.push({ key: 'sleeve', landmark: 'wrist', offset: along / cuff.length })
+    }
+    if (cloth.shoulder) out.push({ key: 'shoulder', landmark: 'shoulder', offset: cloth.shoulder - body.spec.shoulder })
+    return out
+  }
+
+  // ------------------------------------------------------------------ layers
+  // A column that wraps the garments worn underneath: at every height an
+  // ellipse as wide and as deep as their cloth, never smaller than the body,
+  // plus `pad` cm. An outer garment rests on it, so a coat hangs over a skirt
+  // instead of through it. `outer` is the garment that will be worn over it:
+  // where that is cut narrower than the layers below, it presses them in.
+  // `legPad` is the extra room to leave around each leg for trousers.
+  function envelope(cloths, body, pad = .4, outer) {
+    // Trouser legs follow the legs, which stride; they are not part of the
+    // column. The legs are padded by the room the trousers take instead.
+    const LEGS = LEG_R | LEG_L, crotch = body.L.crotch
+    const onLeg = (c, i) => c.pos[i * 3 + 1] < crotch && (c.mask[i] & LEGS) !== LEGS && (c.mask[i] & LEGS) !== 0
+    let lo = Infinity, hi = -Infinity, room = 0, count = 0
+    for (const c of cloths) for (let i = 0; i < c.n; i++) {
+      if (!(c.mask[i] & TORSO)) continue
+      const x = c.pos[i * 3], y = c.pos[i * 3 + 1], z = c.pos[i * 3 + 2]
+      if (onLeg(c, i)) {
+        const ring = body.legs[c.mask[i] & LEG_R ? 0 : 1].at(y), q = Math.sqrt(((x - ring.cx) / ring.rx) ** 2 + ((z - ring.cz) / ring.rz) ** 2)
+        room += Math.max(0, q - 1) * (ring.rx + ring.rz) / 2; count++
+        continue
+      }
+      if (y < lo) lo = y
+      if (y > hi) hi = y
+    }
+    const legPad = count ? Math.min(6, room / count * 1.3 + pad) : 0
+    if (!(hi > lo)) return legPad ? { name: 'shell', y0: 0, y1: -1, n: 2, cx: new Float32Array(2), cz: new Float32Array(2), rx: new Float32Array(2), rz: new Float32Array(2), legPad } : null
+    const y0 = Math.max(0, lo - 1), y1 = hi + 1, n = Math.ceil((y1 - y0) / STEP) + 1, SPREAD = 1.6
+    const cx = new Float32Array(n), cz = new Float32Array(n), rx = new Float32Array(n), rz = new Float32Array(n)
+    const scale = new Float32Array(n), used = new Uint8Array(n)
+    for (let j = 0; j < n; j++) {
+      const ring = body.torso.at(clamp(y0 + j * STEP, body.L.crotch, body.torso.y1))
+      cx[j] = ring.cx; cz[j] = ring.cz; rx[j] = ring.rx; rz[j] = ring.rz
+    }
+    const each = visit => {
+      for (const c of cloths) for (let i = 0; i < c.n; i++) {
+        if (!(c.mask[i] & TORSO) || onLeg(c, i)) continue
+        const x = c.pos[i * 3], y = c.pos[i * 3 + 1], z = c.pos[i * 3 + 2]
+        const from = Math.max(0, Math.ceil((y - SPREAD - y0) / STEP)), to = Math.min(n - 1, Math.floor((y + SPREAD - y0) / STEP))
+        for (let j = from; j <= to; j++) visit(j, Math.abs(x - cx[j]), Math.abs(z - cz[j]))
+      }
+    }
+    // First the width and depth of the cloth, then how far its corners stick out of that ellipse.
+    each((j, dx, dz) => { used[j] = 1; if (dx > rx[j]) rx[j] = dx; if (dz > rz[j]) rz[j] = dz })
+    each((j, dx, dz) => { const q = (dx / rx[j]) ** 2 + (dz / rz[j]) ** 2; if (q > scale[j]) scale[j] = q })
+    const tube = outer && outer.tubes.find(t => t.levels.length && ['skirt', 'body'].includes(t.name))
+    let last = 0
+    for (let j = 0; j < n; j++) {
+      // Heights without cloth (between the legs of trousers, say) keep the shape above them.
+      if (!used[j]) { rx[j] = rx[last]; rz[j] = rz[last]; continue }
+      const k = Math.min(1.25, Math.max(1, Math.sqrt(scale[j])))
+      rx[j] = rx[j] * k + pad; rz[j] = rz[j] * k + pad; last = j
+      if (tube) {
+        const y = y0 + j * STEP, ring = body.torso.at(clamp(y, body.L.crotch, body.torso.y1))
+        let row = 0
+        tube.levels.forEach((v, r) => { if (Math.abs(v - y) < Math.abs(tube.levels[row] - y)) row = r })
+        const room = tube.circ[row] * 1.02 / circumference(rx[j], rz[j])
+        if (room < 1) { rx[j] = Math.max(ring.rx + pad, rx[j] * room); rz[j] = Math.max(ring.rz + pad, rz[j] * room) }
+      }
+    }
+    return { name: 'shell', y0, y1, n, cx, cz, rx, rz, legPad }
   }
 
   // ------------------------------------------------------------ flat pattern
@@ -666,11 +974,11 @@
         pelvis.rows.forEach((row, r) => {
           if (r === pelvis.rows.length - 1) return
           const w = pelvis.circ[r] / 4, x0 = -legWidth / 2 + (seat - w) / 2
-          bands.push({ y: rise[r], x0, x1: x0 + w, strain: front ? rowStrain(row, N >> 2, N >> 1) : rowStrain(row, 0, N >> 2) })
+          bands.push({ y: rise[r], x0, x1: x0 + w, level: pelvis.levels[r], strain: front ? rowStrain(row, N >> 2, N >> 1) : rowStrain(row, 0, N >> 2) })
         })
         leg.rows.forEach((row, r) => {
           const w = leg.circ[Math.max(1, r)] / 2
-          bands.push({ y: rise[rise.length - 1] + fall[r], x0: -w / 2, x1: w / 2, strain: front ? rowStrain(row, leg.outer >> 1, inseam) : rowStrain(row, inseam, NL + (leg.outer >> 1)) })
+          bands.push({ y: rise[rise.length - 1] + fall[r], x0: -w / 2, x1: w / 2, level: leg.levels[r], strain: front ? rowStrain(row, leg.outer >> 1, inseam) : rowStrain(row, inseam, NL + (leg.outer >> 1)) })
         })
         panel(front ? 'trouser-front' : 'trouser-back', 2, bands)
       }
@@ -679,11 +987,11 @@
     for (const tube of cloth.tubes) {
       if (tube.name === 'sleeveL') continue
       const rows = tube.rows, N = rows[0].length, M = rows.length, slant = slantOf(rows), circ = tube.circ, span = slant[M - 1]
-      const make = (name, count, widthOf, from, to) => panel(name, count, rows.map((row, r) => ({ y: slant[r], x0: -widthOf(r) / 2, x1: widthOf(r) / 2, strain: rowStrain(row, from, to) })))
+      const make = (name, count, widthOf, from, to) => panel(name, count, rows.map((row, r) => ({ y: slant[r], x0: -widthOf(r) / 2, x1: widthOf(r) / 2, level: tube.levels[r], strain: rowStrain(row, from, to) })))
       if (tube.piece === 'sector') {
         // A flared skirt opens flat into a ring sector; two panels make the skirt.
         const angle = (circ[M - 1] - circ[0]) / span / 2, r0 = circ[0] / 2 / angle, r1 = r0 + span
-        pieces.push({ name: 'skirt-panel', count: 2, kind: 'sector', angle, r0, r1, bands: rows.map((row, r) => ({ y: slant[r], strain: rowStrain(row, 0, N) })), width: 2 * r1 * Math.sin(angle / 2), height: r1 - r0 * Math.cos(angle / 2) })
+        pieces.push({ name: 'skirt-panel', count: 2, kind: 'sector', angle, r0, r1, bands: rows.map((row, r) => ({ y: slant[r], level: tube.levels[r], strain: rowStrain(row, 0, N) })), width: 2 * r1 * Math.sin(angle / 2), height: r1 - r0 * Math.cos(angle / 2) })
       } else if (tube.piece === 'sleeve') {
         make('sleeve', 2, r => circ[r], 0, N)
       } else {
@@ -711,9 +1019,9 @@
   }
 
   const api = {
-    DEFAULT_BODY, LIMITS, LEVEL, SIZES, GARMENTS, FABRICS,
-    circumference, radiiFor, ellipsePoints, completeBody, sizedBody, makeBody, bodyGirth, bodyMeshes,
-    buildGarment, createSim, fitReport, patternPieces, exportOBJ
+    DEFAULT_BODY, DEFAULT_POSE, POSES, LIMITS, LEVEL, SIZES, GARMENTS, FABRICS,
+    circumference, radiiFor, ellipsePoints, completeBody, sizedBody, makeBody, walkPose, blendPose, bodyGirth, bodyMeshes,
+    buildGarment, createSim, envelope, fitReport, fitLengths, patternPieces, exportOBJ
   }
   root.DrapeCore = api
 })(typeof globalThis !== 'undefined' ? globalThis : this)

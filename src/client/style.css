@@ -2499,6 +2499,72 @@ article small {
     border-color: var(--wine)
 }
 
+/* While the 3D room is open the page heading steps back, so the stage is on the first screen. */
+body.tool-3d main>small,
+body.tool-3d main>h1+p {
+    display: none
+}
+
+body.tool-3d main>h1 {
+    margin: 0 0 6px;
+    font-size: clamp(22px, 3vw, 30px)
+}
+
+.drape-layers {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    padding: 14px 18px 0
+}
+
+.drape .drape-layers button {
+    display: grid;
+    gap: 2px;
+    padding: 7px 6px;
+    overflow: hidden;
+    line-height: 1.25;
+    text-align: start;
+    text-overflow: ellipsis
+}
+
+.drape-layers small {
+    font-size: 10px;
+    letter-spacing: .04em;
+    opacity: .7
+}
+
+.drape .drape-tabs button {
+    overflow: hidden;
+    font-size: 12px;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.drape-file {
+    display: inline-block;
+    justify-self: start;
+    padding: 6px 12px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #fff;
+    font-size: 13px;
+    cursor: pointer
+}
+
+.drape-card canvas {
+    touch-action: none
+}
+
+.drape-fit small {
+    margin-inline-start: 6px;
+    color: #806e5f;
+    white-space: nowrap
+}
+
+.drape #drape-unedit {
+    justify-self: start
+}
+
 @media(max-width:900px) {
 
     .drape-main,

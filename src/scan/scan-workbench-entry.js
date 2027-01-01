@@ -594,8 +594,8 @@ function mount() {
 
 // Switches between the photo workbench and the 3D fitting room. The 3D room
 // is only built the first time it is shown, so its canvas has a real size.
-let drape = null
-function showTool(tool, useProfile) {
+let drape = null, drapeReady = null
+async function showTool(tool, useProfile) {
   const scanHost = document.querySelector('#scan-app'), drapeHost = document.querySelector('#drape-app')
   if (!scanHost || !drapeHost) return
   const three = tool === '3d'
@@ -604,8 +604,14 @@ function showTool(tool, useProfile) {
     const on = (tab.dataset.tool === '3d') === three
     tab.classList.toggle('on', on); tab.setAttribute('aria-selected', on)
   })
+  // The 3D room fills the screen, so the page heading steps back while it is open.
+  document.body.classList.toggle('tool-3d', three)
+  const heading = document.querySelector('main > h1'), tab = document.querySelector('[data-tool="3d"]')
+  if (heading && tab) { heading.dataset.title ||= heading.textContent; heading.textContent = three ? tab.textContent : heading.dataset.title }
   if (!three) return
-  if (!drape) drape = mountDrape(drapeHost, { state })
+  // The first visit loads the words of the current language, then builds the room.
+  drapeReady ||= mountDrape(drapeHost, { state })
+  drape = await drapeReady
   drape?.offerScan()
   if (useProfile) drape?.useScan()
 }

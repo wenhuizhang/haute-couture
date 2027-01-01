@@ -1,0 +1,156 @@
+# fr
+Stature|Tour de poitrine|Sous-poitrine|Bas|Haut|Veste ou manteau|Bras baissés|Bras levés|Foulée|Jambes écartées
+Uni|Rayures|Carreaux|Pois|Pied-de-poule|Image|Panneau de jupe|Devant de jupe|Dos de jupe|Devant|Dos|Manche|Devant de pantalon|Dos de pantalon
+Trop serré|À étirer|Près du corps|Ajusté|Ample|Très ample|Mi-cuisse|Genou|Mollet|Cheville|Poignet|Ourlet
+Mannequin|Vêtement|Affichage|Redraper|Face|Profil|Dos|Plateau tournant|Vent|Marche|Pause|Simuler|Simulation…|Stabilisé|En pause|Aucun|Corps
+Mesures photo|Pose|Modèle|Taille|Sur mesure|Évasement|Fente|Encolure|Encolure bateau|Col en V|Encolure ronde|Fermeture devant|Boutonné|Ouvert|Boutons|Fermeture éclair
+Rétablir le patron|Grammage|Rigidité|Élasticité|Imprimé|Couleur du motif|Taille du motif|Enregistrer le coloris|Carte des tensions|Carte d’aisance|Maillage|Afficher le mannequin|Afficher les coutures|Auto-collision du tissu
+Jupe cercle|Jupe demi-cercle|Jupe trapèze|Jupe crayon|Haut ajusté|Robe|Pantalon|Veste|Manteau
+Satin de soie|Laine peignée|Tweed|Lin|Velours|Organza|Denim|Cuir|Jersey
+Faites glisser le fond pour tourner · tirez sur le tissu · Ctrl + molette pour zoomer
+Faites glisser les points pour modifier le patron ; le vêtement 3D suit.
+Tout est calculé dans ce navigateur ; rien n’est envoyé.
+Simple approximation : faites une toile avant de couper le tissu.
+# es
+Estatura|Pecho|Bajo pecho|Parte inferior|Parte superior|Prenda exterior|Brazos abajo|Brazos levantados|Zancada|Piernas separadas
+Liso|Rayas|Cuadros|Lunares|Pata de gallo|Imagen|Paño de falda|Delantero de falda|Espalda de falda|Delantero|Espalda|Manga|Delantero de pantalón|Trasero de pantalón
+Demasiado ajustado|Necesita ceder|Ceñido|Entallado|Holgado|Muy holgado|Medio muslo|Rodilla|Pantorrilla|Tobillo|Muñeca|Bajo
+Maniquí|Prenda|Vista|Volver a drapear|Frente|Perfil|Espalda|Plataforma giratoria|Viento|Caminar|Pausa|Simular|Simulando…|Estable|En pausa|Ninguna|Cuerpo
+Medidas de la foto|Postura|Modelo|Talla|A medida|Vuelo|Abertura|Escote|Escote barco|Escote en V|Escote redondo|Cierre delantero|Abotonado|Abierto|Botones|Cremallera
+Restablecer patrón|Gramaje|Rigidez|Elasticidad|Estampado|Color del estampado|Tamaño del estampado|Guardar combinación|Mapa de tensión|Mapa de ajuste|Malla|Mostrar maniquí|Mostrar costuras|Autocolisión de la tela
+Falda de capa|Falda de media capa|Falda evasé|Falda lápiz|Top entallado|Vestido|Pantalón|Chaqueta|Abrigo
+Satén de seda|Lana peinada|Tweed|Lino|Terciopelo|Organza|Denim|Cuero|Punto jersey
+Arrastra el fondo para girar · arrastra la tela para tirar de ella · Ctrl + rueda para ampliar
+Arrastra los puntos para editar el patrón; la prenda 3D lo sigue.
+Todo se calcula en este navegador; no se sube nada.
+Es una aproximación: haz una toile antes de cortar la tela.
+# de
+Körpergröße|Brustumfang|Unterbrust|Unterteil|Oberteil|Jacke oder Mantel|Arme unten|Arme angehoben|Schritt|Breiter Stand
+Uni|Streifen|Karo|Punkte|Hahnentritt|Bild|Rockbahn|Rock vorn|Rock hinten|Vorderteil|Rückenteil|Ärmel|Vorderhose|Hinterhose
+Zu eng|Braucht Dehnung|Anliegend|Tailliert|Locker|Sehr weit|Oberschenkelmitte|Knie|Wade|Knöchel|Handgelenk|Saum
+Figur|Kleidung|Anzeige|Neu drapieren|Vorn|Seite|Hinten|Drehteller|Wind|Gehen|Pause|Simulieren|Simulation läuft…|Ruhig|Pausiert|Keins|Körper
+Fotomaße|Pose|Modell|Größe|Nach Maß|Weite|Schlitz|Ausschnitt|U-Boot-Ausschnitt|V-Ausschnitt|Rundhals|Verschluss vorn|Geknöpft|Offen|Knöpfe|Reißverschluss
+Schnitt zurücksetzen|Gewicht|Steifigkeit|Dehnung|Druck|Druckfarbe|Mustergröße|Farbvariante speichern|Dehnungskarte|Passformkarte|Netz|Figur anzeigen|Nähte anzeigen|Selbstkollision des Stoffs
+Tellerrock|Halbtellerrock|A-Linien-Rock|Bleistiftrock|Tailliertes Oberteil|Kleid|Hose|Jacke|Mantel
+Seidensatin|Kammgarn|Tweed|Leinen|Samt|Organza|Denim|Leder|Jersey
+Hintergrund ziehen zum Drehen · Stoff ziehen zum Zupfen · Strg + Mausrad zum Zoomen
+Punkte ziehen, um den Schnitt zu ändern; das 3D-Kleidungsstück folgt.
+Alles wird in diesem Browser berechnet; nichts wird hochgeladen.
+Nur eine Näherung: vor dem Zuschnitt ein Probeteil nähen.
+# it
+Statura|Seno|Sottoseno|Sotto|Sopra|Capospalla|Braccia giù|Braccia alzate|Passo|Gambe divaricate
+Tinta unita|Righe|Quadri|Pois|Pied-de-poule|Immagine|Telo gonna|Davanti gonna|Dietro gonna|Davanti|Dietro|Manica|Davanti pantalone|Dietro pantalone
+Troppo stretto|Deve cedere|Aderente|Sfiancato|Comodo|Molto ampio|Metà coscia|Ginocchio|Polpaccio|Caviglia|Polso|Orlo
+Manichino|Capo|Vista|Ridrappeggia|Fronte|Lato|Retro|Piatto girevole|Vento|Cammina|Pausa|Simula|Simulazione…|Stabile|In pausa|Nessuno|Corpo
+Misure da foto|Posa|Modello|Taglia|Su misura|Svasatura|Spacco|Scollo|Scollo a barca|Scollo a V|Girocollo|Apertura davanti|Abbottonato|Aperto|Bottoni|Cerniera
+Ripristina cartamodello|Grammatura|Rigidità|Elasticità|Stampa|Colore della stampa|Dimensione del motivo|Salva variante colore|Mappa delle tensioni|Mappa di vestibilità|Maglia|Mostra manichino|Mostra cuciture|Autocollisione del tessuto
+Gonna a ruota|Gonna a mezza ruota|Gonna a trapezio|Gonna a tubino|Top aderente|Abito|Pantaloni|Giacca|Cappotto
+Raso di seta|Lana pettinata|Tweed|Lino|Velluto|Organza|Denim|Pelle|Jersey
+Trascina lo sfondo per ruotare · trascina il tessuto per tirarlo · Ctrl + rotella per lo zoom
+Trascina i punti per modificare il cartamodello; il capo 3D lo segue.
+Tutto è calcolato in questo browser; nulla viene caricato.
+È un’approssimazione: fai una tela di prova prima di tagliare il tessuto.
+# pt
+Altura|Busto|Abaixo do busto|Parte de baixo|Parte de cima|Agasalho|Braços para baixo|Braços levantados|Passada|Pernas afastadas
+Liso|Riscas|Xadrez|Bolinhas|Pied-de-poule|Imagem|Pano da saia|Frente da saia|Costas da saia|Frente|Costas|Manga|Frente da calça|Costas da calça
+Apertado demais|Precisa esticar|Justo|Ajustado|Folgado|Muito folgado|Meio da coxa|Joelho|Panturrilha|Tornozelo|Pulso|Bainha
+Manequim|Peça|Exibição|Drapear de novo|Frente|Lado|Costas|Plataforma giratória|Vento|Andar|Pausa|Simular|A simular…|Estável|Em pausa|Nenhuma|Corpo
+Medidas da foto|Pose|Modelo|Tamanho|Sob medida|Roda|Fenda|Decote|Decote canoa|Decote em V|Decote redondo|Abertura frontal|Abotoado|Aberto|Botões|Fecho de correr
+Repor o molde|Gramagem|Rigidez|Elasticidade|Estampa|Cor da estampa|Tamanho da estampa|Guardar variante de cor|Mapa de tensão|Mapa de ajuste|Malha|Mostrar manequim|Mostrar costuras|Autocolisão do tecido
+Saia godê|Saia meio godê|Saia evasê|Saia lápis|Top justo|Vestido|Calças|Casaco|Sobretudo
+Cetim de seda|Lã penteada|Tweed|Linho|Veludo|Organza|Ganga|Couro|Malha jersey
+Arraste o fundo para rodar · arraste o tecido para o puxar · Ctrl + roda para ampliar
+Arraste os pontos para editar o molde; a peça 3D acompanha.
+Tudo é calculado neste navegador; nada é enviado.
+É uma aproximação: faça uma prova em pano cru antes de cortar o tecido.
+# nl
+Lichaamslengte|Borstomvang|Onderborst|Onderstuk|Bovenstuk|Jas|Armen omlaag|Armen omhoog|Stap|Brede stand
+Effen|Strepen|Ruiten|Stippen|Pied-de-poule|Afbeelding|Rokbaan|Voorpand rok|Achterpand rok|Voorpand|Achterpand|Mouw|Voorbroek|Achterbroek
+Te strak|Moet rekken|Nauwsluitend|Getailleerd|Ruim|Zeer ruim|Midden dij|Knie|Kuit|Enkel|Pols|Zoom
+Paspop|Kledingstuk|Weergave|Opnieuw draperen|Voorkant|Zijkant|Achterkant|Draaiplateau|Wind|Lopen|Pauze|Simuleren|Simuleren…|Tot rust|Gepauzeerd|Geen|Lichaam
+Fotomaten|Houding|Model|Maat|Op maat|Wijdte|Split|Halslijn|Boothals|V-hals|Ronde hals|Voorsluiting|Dichtgeknoopt|Open|Knopen|Rits
+Patroon herstellen|Gewicht|Stijfheid|Rek|Print|Printkleur|Printgrootte|Kleurvariant opslaan|Rekkaart|Pasvormkaart|Raster|Paspop tonen|Naden tonen|Zelfbotsing van de stof
+Cirkelrok|Halve cirkelrok|A-lijn rok|Kokerrok|Aansluitend topje|Jurk|Broek|Jasje|Mantel
+Zijdesatijn|Kamgaren|Tweed|Linnen|Fluweel|Organza|Denim|Leer|Jersey
+Sleep de achtergrond om te draaien · sleep de stof om eraan te trekken · Ctrl + wiel om te zoomen
+Sleep de punten om het patroon aan te passen; het 3D-kledingstuk volgt.
+Alles wordt in deze browser berekend; er wordt niets geüpload.
+Een benadering: maak eerst een proefmodel voordat je de stof knipt.
+# sv
+Kroppslängd|Byst|Underbyst|Underdel|Överdel|Ytterplagg|Armar ned|Armar upp|Steg|Bred ställning
+Enfärgad|Ränder|Rutor|Prickar|Hundtand|Bild|Kjolvåd|Kjol fram|Kjol bak|Framstycke|Bakstycke|Ärm|Byxa fram|Byxa bak
+För trång|Måste töjas|Tätt|Figurnära|Ledig|Mycket vid|Mitt på låret|Knä|Vad|Ankel|Handled|Fåll
+Docka|Plagg|Visning|Drapera om|Fram|Sida|Bak|Vridskiva|Vind|Gå|Paus|Simulera|Simulerar…|Stilla|Pausad|Inget|Kropp
+Fotomått|Pose|Modell|Storlek|Måttsytt|Vidd|Sprund|Halsringning|Båtringning|V-ringning|Rund hals|Öppning fram|Knäppt|Öppen|Knappar|Blixtlås
+Återställ mönster|Vikt|Styvhet|Stretch|Tryck|Tryckfärg|Mönsterstorlek|Spara färgställning|Töjningskarta|Passformskarta|Nät|Visa docka|Visa sömmar|Tygets självkollision
+Helcirkelkjol|Halvcirkelkjol|A-linjekjol|Pennkjol|Figurnära topp|Klänning|Byxor|Jacka|Kappa
+Sidensatin|Kamgarn|Tweed|Linne|Sammet|Organza|Denim|Läder|Jersey
+Dra i bakgrunden för att rotera · dra i tyget för att rycka i det · Ctrl + hjul för att zooma
+Dra i punkterna för att ändra mönstret; 3D-plagget följer med.
+Allt beräknas i den här webbläsaren; inget laddas upp.
+En uppskattning: sy en toile innan du klipper i tyget.
+# da
+Højde|Bryst|Underbryst|Underdel|Overdel|Overtøj|Arme nede|Arme løftet|Skridt|Bred stilling
+Ensfarvet|Striber|Tern|Prikker|Hanefjed|Billede|Nederdelsbane|Nederdel for|Nederdel bag|Forstykke|Rygstykke|Ærme|Bukser for|Bukser bag
+For stram|Skal strækkes|Tæt|Figurnær|Løs|Meget vid|Midt på låret|Knæ|Læg|Ankel|Håndled|Søm
+Mannequin|Tøj|Visning|Draper igen|Forfra|Fra siden|Bagfra|Drejeskive|Vind|Gå|Pause|Simulér|Simulerer…|Faldet til ro|På pause|Ingen|Krop
+Fotomål|Positur|Model|Størrelse|Efter mål|Vidde|Slids|Halsudskæring|Bådudskæring|V-hals|Rund hals|Lukning foran|Knappet|Åben|Knapper|Lynlås
+Nulstil mønster|Vægt|Stivhed|Stræk|Tryk|Trykfarve|Mønsterstørrelse|Gem farvevariant|Strækkort|Pasformskort|Net|Vis mannequin|Vis sømme|Stoffets selvkollision
+Helcirkelnederdel|Halvcirkelnederdel|A-nederdel|Pencilnederdel|Figurnær top|Kjole|Bukser|Jakke|Frakke
+Silkesatin|Kamgarn|Tweed|Hør|Fløjl|Organza|Denim|Læder|Jersey
+Træk i baggrunden for at dreje · træk i stoffet for at hive i det · Ctrl + hjul for at zoome
+Træk i punkterne for at ændre mønstret; 3D-tøjet følger med.
+Alt beregnes i denne browser; intet uploades.
+En tilnærmelse: sy en prøvemodel, før du klipper i stoffet.
+# no
+Høyde|Byste|Underbyste|Underdel|Overdel|Yttertøy|Armer ned|Armer løftet|Steg|Bred stilling
+Ensfarget|Striper|Ruter|Prikker|Hanefot|Bilde|Skjørtebane|Skjørt foran|Skjørt bak|Forstykke|Bakstykke|Erme|Bukse foran|Bukse bak
+For trang|Må strekkes|Tett|Figurnær|Ledig|Svært vid|Midt på låret|Kne|Legg|Ankel|Håndledd|Fald
+Mannekeng|Plagg|Visning|Draper på nytt|Forfra|Fra siden|Bakfra|Dreieskive|Vind|Gå|Pause|Simuler|Simulerer…|Falt til ro|Satt på pause|Ingen|Kropp
+Fotomål|Positur|Modell|Størrelse|Etter mål|Vidde|Splitt|Halsutringning|Båthals|V-hals|Rund hals|Lukking foran|Kneppet|Åpen|Knapper|Glidelås
+Tilbakestill mønster|Vekt|Stivhet|Strekk|Trykk|Trykkfarge|Mønsterstørrelse|Lagre fargevariant|Strekkart|Passformkart|Nett|Vis mannekeng|Vis sømmer|Stoffets selvkollisjon
+Helsirkelskjørt|Halvsirkelskjørt|A-linjeskjørt|Blyantskjørt|Figurnær topp|Kjole|Bukse|Jakke|Kåpe
+Silkesateng|Kamgarn|Tweed|Lin|Fløyel|Organza|Denim|Lær|Jersey
+Dra i bakgrunnen for å rotere · dra i stoffet for å nappe i det · Ctrl + hjul for å zoome
+Dra i punktene for å endre mønsteret; 3D-plagget følger med.
+Alt beregnes i denne nettleseren; ingenting lastes opp.
+En tilnærming: sy en prøvemodell før du klipper i stoffet.
+# ca
+Alçada|Pit|Sota pit|Part de baix|Part de dalt|Peça exterior|Braços avall|Braços aixecats|Gambada|Cames separades
+Llis|Ratlles|Quadres|Pics|Pota de gall|Imatge|Pany de faldilla|Davant de faldilla|Darrere de faldilla|Davant|Esquena|Màniga|Davant de pantaló|Darrere de pantaló
+Massa estret|Ha de cedir|Cenyit|Entallat|Folgat|Molt folgat|Mitja cuixa|Genoll|Panxell|Turmell|Canell|Vora
+Maniquí|Peça|Vista|Torna a drapar|Davant|Perfil|Darrere|Plataforma giratòria|Vent|Caminar|Pausa|Simula|Simulant…|Estable|En pausa|Cap|Cos
+Mides de la foto|Postura|Model|Talla|A mida|Vol|Obertura|Escot|Escot barca|Escot en V|Escot rodó|Tancament davanter|Cordat|Obert|Botons|Cremallera
+Restableix el patró|Gramatge|Rigidesa|Elasticitat|Estampat|Color de l’estampat|Mida de l’estampat|Desa la combinació|Mapa de tensió|Mapa d’ajust|Malla|Mostra el maniquí|Mostra les costures|Autocol·lisió de la tela
+Faldilla de capa|Faldilla de mitja capa|Faldilla evasé|Faldilla de tub|Top entallat|Vestit|Pantalons|Jaqueta|Abric
+Setí de seda|Llana pentinada|Tweed|Lli|Vellut|Organza|Denim|Cuir|Punt jersei
+Arrossega el fons per girar · arrossega la tela per estirar-la · Ctrl + roda per ampliar
+Arrossega els punts per editar el patró; la peça 3D el segueix.
+Tot es calcula en aquest navegador; no es puja res.
+És una aproximació: fes una prova amb glassa abans de tallar la tela.
+# af
+Liggaamslengte|Borsmaat|Onderbors|Onderstuk|Bostuk|Baadjie of jas|Arms af|Arms gelig|Tree|Wye stand
+Effe|Strepe|Ruite|Kolle|Hondetand|Beeld|Rompbaan|Romp voor|Romp agter|Voorpand|Rugpand|Mou|Broek voor|Broek agter
+Te styf|Moet rek|Nousluitend|Gepas|Los|Baie los|Middel-dy|Knie|Kuit|Enkel|Pols|Soom
+Pop|Kledingstuk|Vertoon|Drapeer weer|Voorkant|Sykant|Agterkant|Draaitafel|Wind|Loop|Pouse|Simuleer|Simuleer tans…|Tot rus|Gepouseer|Geen|Liggaam
+Fotomate|Houding|Styl|Grootte|Op maat|Wydte|Split|Halslyn|Boothals|V-hals|Ronde hals|Vooropening|Toegeknoop|Oop|Knope|Ritssluiter
+Stel patroon terug|Gewig|Styfheid|Rek|Drukpatroon|Drukkleur|Patroongrootte|Stoor kleurvariant|Rekkaart|Paskaart|Rooster|Wys pop|Wys nate|Selfbotsing van die stof
+Volsirkelromp|Halfsirkelromp|A-lyn-romp|Potloodromp|Nousluitende toppie|Rok|Broek|Baadjie|Jas
+Sysatyn|Kamwol|Tweed|Linne|Fluweel|Organza|Denim|Leer|Jersey
+Sleep die agtergrond om te draai · sleep die stof om daaraan te trek · Ctrl + wiel om te zoem
+Sleep die kolle om die patroon te wysig; die 3D-kledingstuk volg.
+Alles word in hierdie blaaier bereken; niks word opgelaai nie.
+Slegs ’n benadering: maak eers ’n proefstuk voor jy die stof sny.
+# ro
+Înălțime|Bust|Sub bust|Partea de jos|Partea de sus|Haină|Brațe jos|Brațe ridicate|Pas|Picioare depărtate
+Uni|Dungi|Carouri|Buline|Pepit|Imagine|Clin de fustă|Față fustă|Spate fustă|Față|Spate|Mânecă|Față pantalon|Spate pantalon
+Prea strâmt|Trebuie să se întindă|Mulat|Ajustat|Lejer|Foarte larg|Mijlocul coapsei|Genunchi|Gambă|Gleznă|Încheietură|Tiv
+Manechin|Îmbrăcăminte|Afișare|Drapează din nou|Față|Profil|Spate|Platou rotativ|Vânt|Mers|Pauză|Simulează|Se simulează…|Stabil|În pauză|Niciuna|Corp
+Măsuri din fotografie|Poziție|Model|Mărime|Pe măsură|Evazare|Șliț|Decolteu|Decolteu barcă|Decolteu în V|Decolteu rotund|Închidere în față|Încheiat|Deschis|Nasturi|Fermoar
+Resetează tiparul|Gramaj|Rigiditate|Elasticitate|Imprimeu|Culoarea imprimeului|Mărimea imprimeului|Salvează varianta de culoare|Harta tensiunilor|Harta potrivirii|Plasă|Arată manechinul|Arată cusăturile|Autocoliziunea țesăturii
+Fustă cloș|Fustă semicloș|Fustă evazată|Fustă creion|Top mulat|Rochie|Pantaloni|Jachetă|Palton
+Satin de mătase|Lână pieptănată|Tweed|In|Catifea|Organza|Denim|Piele|Jerseu
+Trage de fundal pentru a roti · trage de țesătură pentru a o întinde · Ctrl + rotiță pentru zoom
+Trage punctele pentru a modifica tiparul; haina 3D îl urmează.
+Totul se calculează în acest browser; nimic nu se încarcă.
+Doar o aproximare: coase o probă din pânză înainte de a tăia materialul.

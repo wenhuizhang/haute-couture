@@ -71,6 +71,7 @@ function vocab() {
         'Shoulder / waist / hip　': [L[32], L[21], L[22]].join(' / ') + '　', 'Photo analysis stays in this browser. Skip it to enter measurements directly. Changing language clears the photo.': L[33],
         'Compare two houses. Designers span different eras. Palettes, audiences and ratings are editorial readings.': getWord(17, L[4] + '　01 ⇄ 02'),
         'Inner / outer radius': getWord(22, 'r / R'), 'Opening / hem': getWord(23, '2θr / 2θR'),
+        'Shoulders': L[32], 'Photo measuring & patterns': L[3] + ' · ' + L[29], '3D virtual fitting': '3D · ' + L[31], 'Tools': L[6],
         'Each panel': L[29] + ' × 2', 'Methods & sources': L[5] + ' · ISO 8559-1'
     }
     if (tech) {

@@ -1,0 +1,195 @@
+# ru
+Рост|Обхват груди|Под грудью|Низ|Верх|Верхняя одежда|Руки вниз|Руки подняты|Шаг|Ноги врозь
+Однотонный|Полоска|Клетка|Горошек|Гусиная лапка|Картинка|Клин юбки|Перед юбки|Спинка юбки|Перед|Спинка|Рукав|Перед брюк|Спинка брюк
+Слишком тесно|Нужна растяжка|Вплотную|По фигуре|Свободно|Очень свободно|Середина бедра|Колено|Икра|Щиколотка|Запястье|Низ изделия
+Манекен|Одежда|Вид|Уложить заново|Спереди|Сбоку|Сзади|Поворотный круг|Ветер|Ходьба|Пауза|Симуляция|Идёт симуляция…|Ткань улеглась|На паузе|Нет|Тело
+Мерки по фото|Поза|Фасон|Размер|По меркам|Расклешение|Разрез|Вырез|Вырез лодочка|V-образный вырез|Круглый вырез|Застёжка спереди|Застёгнуто|Распахнуто|Пуговицы|Молния
+Сбросить выкройку|Плотность|Жёсткость|Растяжимость|Принт|Цвет принта|Размер рисунка|Сохранить расцветку|Карта натяжения|Карта прилегания|Сетка|Показать манекен|Показать швы|Самопересечение ткани
+Юбка-солнце|Юбка-полусолнце|Юбка-трапеция|Юбка-карандаш|Приталенный топ|Платье|Брюки|Жакет|Пальто
+Шёлковый атлас|Костюмная шерсть|Твид|Лён|Бархат|Органза|Деним|Кожа|Трикотаж джерси
+Тяните фон, чтобы вращать · тяните ткань, чтобы её потянуть · Ctrl + колесо для масштаба
+Тяните точки, чтобы изменить выкройку; 3D-модель обновится.
+Все расчёты выполняются в этом браузере; ничего не загружается.
+Это приближение: перед раскроем сшейте макет.
+# uk
+Зріст|Обхват грудей|Під грудьми|Низ|Верх|Верхній одяг|Руки вниз|Руки підняті|Крок|Ноги нарізно
+Однотонний|Смужка|Клітинка|Горошок|Гусяча лапка|Зображення|Клин спідниці|Перед спідниці|Спинка спідниці|Перед|Спинка|Рукав|Перед штанів|Спинка штанів
+Занадто тісно|Потрібне розтягнення|Впритул|По фігурі|Вільно|Дуже вільно|Середина стегна|Коліно|Литка|Щиколотка|Зап’ясток|Низ виробу
+Манекен|Одяг|Вигляд|Укласти знову|Спереду|Збоку|Ззаду|Поворотне коло|Вітер|Хода|Пауза|Симуляція|Триває симуляція…|Тканина вляглася|На паузі|Немає|Тіло
+Мірки з фото|Поза|Фасон|Розмір|За мірками|Розкльошення|Розріз|Виріз|Виріз човник|V-подібний виріз|Круглий виріз|Застібка спереду|Застебнуто|Розстебнуто|Ґудзики|Блискавка
+Скинути викрійку|Щільність|Жорсткість|Розтяжність|Принт|Колір принта|Розмір візерунка|Зберегти кольорову гаму|Карта натягу|Карта прилягання|Сітка|Показати манекен|Показати шви|Самоперетин тканини
+Спідниця-сонце|Спідниця-півсонце|Спідниця-трапеція|Спідниця-олівець|Приталений топ|Сукня|Штани|Жакет|Пальто
+Шовковий атлас|Костюмна вовна|Твід|Льон|Оксамит|Органза|Денім|Шкіра|Трикотаж джерсі
+Тягніть тло, щоб обертати · тягніть тканину, щоб її потягнути · Ctrl + коліщатко для масштабу
+Тягніть точки, щоб змінити викрійку; 3D-модель оновиться.
+Усі розрахунки виконуються в цьому браузері; нічого не завантажується.
+Це наближення: перед розкроєм пошийте макет.
+# pl
+Wzrost|Obwód biustu|Pod biustem|Dół|Góra|Okrycie wierzchnie|Ręce w dół|Ręce uniesione|Krok|Szeroki rozkrok
+Gładki|Paski|Krata|Grochy|Pepitka|Obraz|Klin spódnicy|Przód spódnicy|Tył spódnicy|Przód|Tył|Rękaw|Przód spodni|Tył spodni
+Za ciasne|Wymaga rozciągnięcia|Przylegające|Dopasowane|Luźne|Bardzo luźne|Połowa uda|Kolano|Łydka|Kostka|Nadgarstek|Dół
+Manekin|Ubranie|Widok|Ułóż ponownie|Przód|Bok|Tył|Obrotnica|Wiatr|Chód|Pauza|Symuluj|Symulacja…|Ułożone|Wstrzymano|Brak|Ciało
+Wymiary ze zdjęcia|Poza|Fason|Rozmiar|Na miarę|Rozkloszowanie|Rozcięcie|Dekolt|Dekolt łódka|Dekolt w serek|Dekolt okrągły|Zapięcie z przodu|Zapięte|Rozpięte|Guziki|Zamek błyskawiczny
+Przywróć wykrój|Gramatura|Sztywność|Rozciągliwość|Nadruk|Kolor nadruku|Rozmiar wzoru|Zapisz wariant koloru|Mapa naprężeń|Mapa dopasowania|Siatka|Pokaż manekin|Pokaż szwy|Kolizje tkaniny ze sobą
+Spódnica z koła|Spódnica z półkola|Spódnica trapezowa|Spódnica ołówkowa|Dopasowany top|Sukienka|Spodnie|Żakiet|Płaszcz
+Satyna jedwabna|Wełna czesankowa|Tweed|Len|Aksamit|Organza|Dżins|Skóra|Dżersej
+Przeciągnij tło, aby obracać · przeciągnij tkaninę, aby ją pociągnąć · Ctrl + kółko, aby powiększyć
+Przeciągnij punkty, aby zmienić wykrój; model 3D podąża za zmianą.
+Wszystko jest obliczane w tej przeglądarce; nic nie jest wysyłane.
+To przybliżenie: przed krojeniem tkaniny uszyj próbny model.
+# cs
+Výška|Obvod hrudi|Pod prsy|Spodní díl|Horní díl|Svrchní oděv|Ruce dole|Ruce zvednuté|Krok|Široký postoj
+Jednobarevný|Pruhy|Kostky|Puntíky|Pepito|Obrázek|Díl sukně|Přední díl sukně|Zadní díl sukně|Přední díl|Zadní díl|Rukáv|Přední díl kalhot|Zadní díl kalhot
+Příliš těsné|Musí se natáhnout|Přiléhavé|Vypasované|Volné|Velmi volné|Polovina stehna|Koleno|Lýtko|Kotník|Zápěstí|Spodní lem
+Figurína|Oděv|Zobrazení|Znovu nařasit|Zepředu|Z boku|Zezadu|Točna|Vítr|Chůze|Pauza|Simulovat|Simuluje se…|Ustáleno|Pozastaveno|Žádný|Tělo
+Míry z fotografie|Póza|Střih|Velikost|Na míru|Rozšíření|Rozparek|Výstřih|Lodičkový výstřih|Výstřih do V|Kulatý výstřih|Zapínání vpředu|Zapnuto|Rozepnuto|Knoflíky|Zip
+Obnovit střih|Gramáž|Tuhost|Pružnost|Potisk|Barva potisku|Velikost vzoru|Uložit barevnou variantu|Mapa napětí|Mapa přiléhavosti|Síť|Zobrazit figurínu|Zobrazit švy|Kolize látky se sebou
+Kolová sukně|Půlkolová sukně|Áčková sukně|Pouzdrová sukně|Přiléhavý top|Šaty|Kalhoty|Sako|Kabát
+Hedvábný satén|Česaná vlna|Tvíd|Len|Samet|Organza|Džínovina|Kůže|Žerzej
+Tažením pozadí otáčíte · tažením látky za ni zatáhnete · Ctrl + kolečko přibližuje
+Tažením bodů upravíte střih; 3D oděv se přizpůsobí.
+Vše se počítá v tomto prohlížeči; nic se nenahrává.
+Jen přiblížení: před stříháním látky ušijte zkušební model.
+# sk
+Výška|Obvod hrudníka|Pod prsiami|Spodný diel|Horný diel|Vrchné oblečenie|Ruky dole|Ruky zdvihnuté|Krok|Široký postoj
+Jednofarebný|Pruhy|Kocky|Bodky|Pepito|Obrázok|Diel sukne|Predný diel sukne|Zadný diel sukne|Predný diel|Zadný diel|Rukáv|Predný diel nohavíc|Zadný diel nohavíc
+Príliš tesné|Musí sa natiahnuť|Priliehavé|Vypasované|Voľné|Veľmi voľné|Polovica stehna|Koleno|Lýtko|Členok|Zápästie|Spodný lem
+Figurína|Odev|Zobrazenie|Znova nariasiť|Spredu|Zboku|Zozadu|Točňa|Vietor|Chôdza|Pauza|Simulovať|Simuluje sa…|Ustálené|Pozastavené|Žiadny|Telo
+Miery z fotografie|Póza|Strih|Veľkosť|Na mieru|Rozšírenie|Rázporok|Výstrih|Lodičkový výstrih|Výstrih do V|Okrúhly výstrih|Zapínanie vpredu|Zapnuté|Rozopnuté|Gombíky|Zips
+Obnoviť strih|Gramáž|Tuhosť|Pružnosť|Potlač|Farba potlače|Veľkosť vzoru|Uložiť farebný variant|Mapa napätia|Mapa priliehavosti|Sieť|Zobraziť figurínu|Zobraziť švy|Kolízie látky so sebou
+Kruhová sukňa|Polkruhová sukňa|Áčková sukňa|Puzdrová sukňa|Priliehavý top|Šaty|Nohavice|Sako|Kabát
+Hodvábny satén|Česaná vlna|Tvíd|Ľan|Zamat|Organza|Džínsovina|Koža|Džersej
+Ťahaním pozadia otáčate · ťahaním látky za ňu potiahnete · Ctrl + koliesko približuje
+Ťahaním bodov upravíte strih; 3D odev sa prispôsobí.
+Všetko sa počíta v tomto prehliadači; nič sa nenahráva.
+Len priblíženie: pred strihaním látky ušite skúšobný model.
+# bg
+Ръст|Гръдна обиколка|Под бюста|Долна част|Горна част|Връхна дреха|Ръце надолу|Вдигнати ръце|Крачка|Разкрачен стоеж
+Едноцветен|Райе|Каре|Точки|Пепит|Изображение|Клин на пола|Предница на пола|Гръб на пола|Предница|Гръб|Ръкав|Предница на панталон|Гръб на панталон
+Твърде тясно|Нужно е разтягане|Плътно|По тялото|Свободно|Много свободно|Средата на бедрото|Коляно|Прасец|Глезен|Китка|Подгъв
+Манекен|Дреха|Изглед|Драпирай отново|Отпред|Отстрани|Отзад|Въртяща се платформа|Вятър|Ходене|Пауза|Симулирай|Симулира се…|Улегнало|На пауза|Няма|Тяло
+Мерки от снимката|Поза|Модел|Размер|По мярка|Разкрояване|Цепка|Деколте|Деколте лодка|Остро деколте|Кръгло деколте|Закопчаване отпред|Закопчано|Разкопчано|Копчета|Цип
+Възстанови кройката|Грамаж|Твърдост|Еластичност|Щампа|Цвят на щампата|Размер на мотива|Запази цветовата комбинация|Карта на опъна|Карта на прилягането|Мрежа|Покажи манекена|Покажи шевовете|Самопресичане на плата
+Пола слънце|Пола полуслънце|Пола трапец|Пола молив|Вталена блуза|Рокля|Панталон|Сако|Палто
+Копринен сатен|Камгарна вълна|Туид|Лен|Кадифе|Органза|Деним|Кожа|Жарсе
+Влачете фона, за да въртите · влачете плата, за да го дръпнете · Ctrl + колелце за мащаб
+Влачете точките, за да промените кройката; 3D дрехата се обновява.
+Всичко се изчислява в този браузър; нищо не се качва.
+Това е приближение: ушийте пробен модел, преди да режете плата.
+# hr
+Visina|Opseg prsa|Ispod prsa|Donji dio|Gornji dio|Gornja odjeća|Ruke dolje|Podignute ruke|Korak|Široki stav
+Jednobojno|Pruge|Karo|Točkice|Pepito|Slika|Klin suknje|Prednji dio suknje|Stražnji dio suknje|Prednji dio|Stražnji dio|Rukav|Prednji dio hlača|Stražnji dio hlača
+Pretijesno|Mora se rastegnuti|Pripijeno|Uz tijelo|Ležerno|Vrlo široko|Sredina bedra|Koljeno|List|Gležanj|Zapešće|Donji rub
+Lutka|Odjeća|Prikaz|Ponovno drapiraj|Sprijeda|Sa strane|Straga|Okretna ploča|Vjetar|Hod|Pauza|Simuliraj|Simulacija…|Smireno|Pauzirano|Ništa|Tijelo
+Mjere s fotografije|Poza|Model|Veličina|Po mjeri|Širina|Prorez|Izrez|Lađica izrez|V-izrez|Okrugli izrez|Kopčanje sprijeda|Zakopčano|Otkopčano|Gumbi|Patentni zatvarač
+Vrati kroj|Gramatura|Krutost|Rastezljivost|Uzorak|Boja uzorka|Veličina uzorka|Spremi varijantu boje|Karta naprezanja|Karta pristajanja|Mreža|Prikaži lutku|Prikaži šavove|Sudaranje tkanine sa sobom
+Suknja puni krug|Suknja polukrug|Suknja A-kroja|Pencil suknja|Pripijeni top|Haljina|Hlače|Sako|Kaput
+Svileni saten|Češljana vuna|Tvid|Lan|Baršun|Organza|Traper|Koža|Džersej
+Povucite pozadinu za okretanje · povucite tkaninu da je zategnete · Ctrl + kotačić za zumiranje
+Povucite točke za izmjenu kroja; 3D odjeća prati promjenu.
+Sve se računa u ovom pregledniku; ništa se ne šalje.
+Ovo je približan prikaz: sašijte probni model prije rezanja tkanine.
+# sr
+Висина|Обим груди|Испод груди|Доњи део|Горњи део|Горња одећа|Руке доле|Подигнуте руке|Корак|Широк став
+Једнобојно|Пруге|Каро|Тачкице|Пепито|Слика|Клин сукње|Предњи део сукње|Задњи део сукње|Предњи део|Задњи део|Рукав|Предњи део панталона|Задњи део панталона
+Претесно|Мора да се растегне|Припијено|Уз тело|Лежерно|Веома широко|Средина бутине|Колено|Лист|Чланак|Ручни зглоб|Доњи руб
+Лутка|Одећа|Приказ|Поново драпирај|Спреда|Са стране|Позади|Окретна плоча|Ветар|Ход|Пауза|Симулирај|Симулација…|Смирено|Паузирано|Ништа|Тело
+Мере са фотографије|Поза|Модел|Величина|По мери|Ширина|Шлиц|Изрез|Чамац изрез|V-изрез|Округли изрез|Копчање спреда|Закопчано|Откопчано|Дугмад|Рајсфершлус
+Врати крој|Грамажа|Крутост|Растегљивост|Дезен|Боја дезена|Величина дезена|Сачувај варијанту боје|Мапа напрезања|Мапа пристајања|Мрежа|Прикажи лутку|Прикажи шавове|Сударање тканине са собом
+Сукња пун круг|Сукња полукруг|Сукња А-кроја|Пенсил сукња|Припијени топ|Хаљина|Панталоне|Сако|Капут
+Свилени сатен|Чешљана вуна|Твид|Лан|Сомот|Органза|Тексас|Кожа|Џерсеј
+Превуците позадину за окретање · превуците тканину да је затегнете · Ctrl + точкић за зумирање
+Превуците тачке да измените крој; 3D одећа прати промену.
+Све се рачуна у овом прегледачу; ништа се не шаље.
+Ово је приближан приказ: сашијте пробни модел пре сечења тканине.
+# sl
+Višina|Obseg prsi|Pod prsmi|Spodnji del|Zgornji del|Vrhnje oblačilo|Roke dol|Dvignjene roke|Korak|Širok razkorak
+Enobarvno|Črte|Karo|Pike|Pepita|Slika|Pola krila|Sprednji del krila|Zadnji del krila|Sprednji del|Zadnji del|Rokav|Sprednji del hlač|Zadnji del hlač
+Pretesno|Mora se raztegniti|Oprijeto|Ob telesu|Ohlapno|Zelo široko|Sredina stegna|Koleno|Meča|Gleženj|Zapestje|Spodnji rob
+Lutka|Oblačilo|Prikaz|Znova drapiraj|Spredaj|Od strani|Zadaj|Vrtljiva plošča|Veter|Hoja|Premor|Simuliraj|Simulacija…|Umirjeno|Zaustavljeno|Brez|Telo
+Mere s fotografije|Poza|Model|Velikost|Po meri|Širina|Razporek|Izrez|Čolnast izrez|V-izrez|Okrogel izrez|Zapenjanje spredaj|Zapeto|Odpeto|Gumbi|Zadrga
+Ponastavi kroj|Gramatura|Togost|Raztegljivost|Potisk|Barva potiska|Velikost vzorca|Shrani barvno različico|Karta napetosti|Karta prileganja|Mreža|Pokaži lutko|Pokaži šive|Trki tkanine same s seboj
+Krilo polni krog|Krilo polkrog|Krilo A-kroja|Svinčnik krilo|Oprijet top|Obleka|Hlače|Suknjič|Plašč
+Svilen saten|Česana volna|Tvid|Lan|Žamet|Organza|Džins|Usnje|Džersi
+Povlecite ozadje za vrtenje · povlecite tkanino, da jo napnete · Ctrl + kolešček za povečavo
+Povlecite točke za spremembo kroja; 3D oblačilo sledi.
+Vse se izračuna v tem brskalniku; nič se ne nalaga.
+To je približek: pred rezanjem blaga sešijte poskusni model.
+# lt
+Ūgis|Krūtinės apimtis|Po krūtine|Apatinė dalis|Viršutinė dalis|Viršutinis drabužis|Rankos žemyn|Pakeltos rankos|Žingsnis|Plati stovėsena
+Vienspalvis|Dryžiai|Languotas|Taškeliai|Pepita|Paveikslėlis|Sijono detalė|Sijono priekis|Sijono nugara|Priekis|Nugara|Rankovė|Kelnių priekis|Kelnių nugara
+Per ankšta|Reikia tempti|Prigludę|Pritaikyta|Laisva|Labai laisva|Šlaunies vidurys|Kelis|Blauzda|Čiurna|Riešas|Apačia
+Manekenas|Drabužis|Rodymas|Drapiruoti iš naujo|Iš priekio|Iš šono|Iš nugaros|Sukamasis diskas|Vėjas|Eiti|Pauzė|Simuliuoti|Simuliuojama…|Nusistovėjo|Pristabdyta|Nėra|Kūnas
+Matmenys iš nuotraukos|Poza|Modelis|Dydis|Pagal matmenis|Platėjimas|Skeltukas|Iškirptė|Valtelės iškirptė|V formos iškirptė|Apvali iškirptė|Priekinis užsegimas|Užsegta|Atsegta|Sagos|Užtrauktukas
+Atkurti lekalą|Svoris|Standumas|Tamprumas|Raštas|Rašto spalva|Rašto dydis|Išsaugoti spalvų derinį|Įtempimo žemėlapis|Prigludimo žemėlapis|Tinklelis|Rodyti manekeną|Rodyti siūles|Audinio susidūrimas su savimi
+Pilno apskritimo sijonas|Pusapskritimio sijonas|A formos sijonas|Pieštuko formos sijonas|Prigludusi palaidinė|Suknelė|Kelnės|Švarkas|Paltas
+Šilko atlasas|Šukuotinė vilna|Tvidas|Linas|Aksomas|Organza|Džinsas|Oda|Džersis
+Tempkite foną, kad suktumėte · tempkite audinį, kad jį patrauktumėte · Ctrl + ratukas masteliui keisti
+Tempkite taškus, kad pakeistumėte lekalą; 3D drabužis prisitaiko.
+Viskas skaičiuojama šioje naršyklėje; niekas neįkeliama.
+Tai apytikslis vaizdas: prieš kirpdami audinį pasiūkite bandomąjį modelį.
+# lv
+Augums|Krūšu apkārtmērs|Zem krūtīm|Apakšdaļa|Augšdaļa|Virsdrēbes|Rokas lejā|Paceltas rokas|Solis|Plata stāja
+Vienkrāsains|Svītras|Rūtis|Punktiņi|Pepita|Attēls|Svārku detaļa|Svārku priekša|Svārku mugura|Priekša|Mugura|Piedurkne|Bikšu priekša|Bikšu mugura
+Par šauru|Jāstiepj|Cieši|Pieguļošs|Brīvs|Ļoti brīvs|Augšstilba vidus|Celis|Ikri|Potīte|Plaukstas locītava|Apakšmala
+Manekens|Apģērbs|Skats|Drapēt no jauna|No priekšas|No sāna|No aizmugures|Grozāmais disks|Vējš|Iet|Pauze|Simulēt|Notiek simulācija…|Nostabilizējies|Apturēts|Nav|Ķermenis
+Mēri no fotoattēla|Poza|Modelis|Izmērs|Pēc mēriem|Paplašinājums|Šķēlums|Kakla izgriezums|Laiviņas izgriezums|V veida izgriezums|Apaļš izgriezums|Priekšējā aizdare|Aizpogāts|Atvērts|Pogas|Rāvējslēdzējs
+Atjaunot piegrieztni|Svars|Stingrums|Elastība|Apdruka|Apdrukas krāsa|Raksta izmērs|Saglabāt krāsu variantu|Spriegojuma karte|Piegulēšanas karte|Tīkls|Rādīt manekenu|Rādīt šuves|Auduma sadursme ar sevi
+Pilna apļa svārki|Pusapļa svārki|A silueta svārki|Zīmuļsvārki|Pieguļošs tops|Kleita|Bikses|Žakete|Mētelis
+Zīda atlass|Ķemmdzijas vilna|Tvīds|Lins|Samts|Organza|Džinss|Āda|Džersijs
+Velciet fonu, lai grieztu · velciet audumu, lai to pavilktu · Ctrl + ritenītis tālummaiņai
+Velciet punktus, lai mainītu piegrieztni; 3D apģērbs pielāgojas.
+Viss tiek aprēķināts šajā pārlūkā; nekas netiek augšupielādēts.
+Tas ir tuvinājums: pirms auduma griešanas uzšujiet izmēģinājuma modeli.
+# et
+Kehapikkus|Rinnaümbermõõt|Rinnaalune|Alaosa|Ülaosa|Üleriided|Käed all|Käed tõstetud|Samm|Lai harkseis
+Ühevärviline|Triibud|Ruudud|Täpid|Kanavarvas|Pilt|Seelikusiil|Seeliku esitükk|Seeliku tagatükk|Esitükk|Tagatükk|Varrukas|Pükste esitükk|Pükste tagatükk
+Liiga kitsas|Peab venima|Liibuv|Kehasse töödeldud|Avar|Väga avar|Reie keskkoht|Põlv|Säär|Pahkluu|Ranne|Allserv
+Mannekeen|Rõivas|Kuva|Drapeeri uuesti|Eest|Küljelt|Tagant|Pöördalus|Tuul|Kõnd|Paus|Simuleeri|Simuleerimine…|Rahunenud|Peatatud|Puudub|Keha
+Fotolt võetud mõõdud|Poos|Mudel|Suurus|Mõõdu järgi|Laienemine|Lõhik|Kaelus|Paatkaelus|V-kaelus|Ümar kaelus|Eeskinnis|Kinni nööbitud|Lahti|Nööbid|Tõmblukk
+Taasta lõige|Kaal|Jäikus|Venivus|Muster|Mustri värv|Mustri suurus|Salvesta värvivariant|Pingekaart|Istuvuskaart|Võrk|Näita mannekeeni|Näita õmblusi|Kanga põrkumine iseendaga
+Täiskloššseelik|Poolkloššseelik|A-lõikeline seelik|Pliiatsseelik|Liibuv topp|Kleit|Püksid|Jakk|Mantel
+Siidsatiin|Kammvillane|Tviid|Linane|Samet|Organza|Teksariie|Nahk|Džersee
+Pööramiseks lohista tausta · sikutamiseks lohista kangast · Ctrl + rullik suumib
+Lõike muutmiseks lohista punkte; 3D-rõivas järgib muudatust.
+Kõik arvutatakse selles brauseris; midagi ei laadita üles.
+See on ligikaudne: enne kanga lõikamist õmble proovimudel.
+# fi
+Vartalon pituus|Rinnanympärys|Rinnanalus|Alaosa|Yläosa|Päällysvaate|Kädet alhaalla|Kädet koholla|Askel|Leveä haara-asento
+Yksivärinen|Raidat|Ruudut|Pilkut|Kukonaskel|Kuva|Hameen kaista|Hameen etukappale|Hameen takakappale|Etukappale|Takakappale|Hiha|Housujen etukappale|Housujen takakappale
+Liian tiukka|Vaatii joustoa|Ihonmyötäinen|Istuva|Väljä|Hyvin väljä|Reiden keskikohta|Polvi|Pohje|Nilkka|Ranne|Helma
+Mallinukke|Vaate|Näkymä|Laskosta uudelleen|Edestä|Sivulta|Takaa|Kääntöalusta|Tuuli|Kävely|Tauko|Simuloi|Simuloidaan…|Asettunut|Tauolla|Ei mitään|Vartalo
+Valokuvan mitat|Asento|Malli|Koko|Mittatilaus|Levennys|Halkio|Pääntie|Venepääntie|V-pääntie|Pyöreä pääntie|Etukiinnitys|Napitettu|Auki|Napit|Vetoketju
+Palauta kaava|Paino|Jäykkyys|Jousto|Kuosi|Kuosin väri|Kuosin koko|Tallenna värivaihtoehto|Venymäkartta|Istuvuuskartta|Verkko|Näytä mallinukke|Näytä saumat|Kankaan törmäys itseensä
+Täyskellohame|Puolikellohame|A-linjainen hame|Kynähame|Istuva toppi|Mekko|Housut|Jakku|Takki
+Silkkisatiini|Kampavilla|Tweed|Pellava|Sametti|Organza|Denimi|Nahka|Jersey
+Pyöritä vetämällä taustaa · nyi vetämällä kangasta · Ctrl + rulla zoomaa
+Muokkaa kaavaa vetämällä pisteitä; 3D-vaate seuraa.
+Kaikki lasketaan tässä selaimessa; mitään ei ladata palvelimelle.
+Arvio: ompele sovitusmalli ennen kankaan leikkaamista.
+# hu
+Testmagasság|Mellbőség|Mell alatt|Alsó|Felső|Felsőruházat|Karok lent|Karok felemelve|Lépés|Széles terpesz
+Egyszínű|Csíkos|Kockás|Pöttyös|Tyúklábmintás|Kép|Szoknyarész|Szoknya eleje|Szoknya háta|Eleje|Háta|Ujj|Nadrág eleje|Nadrág háta
+Túl szűk|Nyúlnia kell|Testhez simuló|Karcsúsított|Laza|Nagyon bő|Combközép|Térd|Vádli|Boka|Csukló|Alja
+Próbababa|Ruhadarab|Megjelenítés|Újraredőzés|Elölről|Oldalról|Hátulról|Forgótányér|Szél|Séta|Szünet|Szimuláció|Szimuláció folyamatban…|Megnyugodott|Szüneteltetve|Nincs|Test
+Fotós méretek|Póz|Fazon|Méret|Méretre szabott|Bővülés|Hasíték|Nyakkivágás|Csónaknyak|V-nyak|Kerek nyak|Elöl záródás|Begombolva|Nyitva|Gombok|Cipzár
+Szabásminta visszaállítása|Súly|Merevség|Rugalmasság|Minta|Minta színe|Minta mérete|Színváltozat mentése|Feszülési térkép|Illeszkedési térkép|Háló|Próbababa megjelenítése|Varratok megjelenítése|Az anyag önütközése
+Körszoknya|Félkörszoknya|A-vonalú szoknya|Ceruzaszoknya|Testhez álló felső|Ruha|Nadrág|Blézer|Kabát
+Selyemszatén|Fésűs gyapjú|Tweed|Len|Bársony|Organza|Farmer|Bőr|Dzsörzé
+A háttér húzásával forgathat · az anyag húzásával megránthatja · Ctrl + görgő a nagyításhoz
+A pontok húzásával módosíthatja a szabásmintát; a 3D ruha követi.
+Minden számítás ebben a böngészőben történik; semmi sem töltődik fel.
+Ez közelítés: az anyag kiszabása előtt varrjon próbadarabot.
+# el
+Ύψος|Στήθος|Κάτω από το στήθος|Κάτω μέρος|Πάνω μέρος|Πανωφόρι|Χέρια κάτω|Χέρια σηκωμένα|Διασκελισμός|Ανοιχτή στάση
+Μονόχρωμο|Ρίγες|Καρό|Πουά|Πιε-ντε-πουλ|Εικόνα|Φύλλο φούστας|Μπροστινό φούστας|Πίσω φούστας|Μπροστινό|Πλάτη|Μανίκι|Μπροστινό παντελονιού|Πίσω παντελονιού
+Πολύ στενό|Θέλει τέντωμα|Εφαρμοστό|Μεσάτο|Άνετο|Πολύ φαρδύ|Μέση μηρού|Γόνατο|Γάμπα|Αστράγαλος|Καρπός|Ποδόγυρος
+Κούκλα|Ρούχο|Προβολή|Νέο ντραπάρισμα|Μπροστά|Πλάι|Πίσω|Περιστρεφόμενη βάση|Άνεμος|Βάδισμα|Παύση|Προσομοίωση|Προσομοίωση…|Ηρέμησε|Σε παύση|Κανένα|Σώμα
+Μετρήσεις από φωτογραφία|Στάση|Σχέδιο|Μέγεθος|Στα μέτρα σας|Άνοιγμα|Σκίσιμο|Λαιμόκοψη|Λαιμόκοψη χαμόγελο|Λαιμόκοψη V|Στρογγυλή λαιμόκοψη|Κούμπωμα μπροστά|Κουμπωμένο|Ανοιχτό|Κουμπιά|Φερμουάρ
+Επαναφορά πατρόν|Βάρος|Ακαμψία|Ελαστικότητα|Τύπωμα|Χρώμα τυπώματος|Μέγεθος μοτίβου|Αποθήκευση χρωματισμού|Χάρτης τάσεων|Χάρτης εφαρμογής|Πλέγμα|Εμφάνιση κούκλας|Εμφάνιση ραφών|Αυτοσύγκρουση υφάσματος
+Φούστα κλος|Φούστα μισό κλος|Φούστα άλφα|Φούστα πένσιλ|Εφαρμοστό τοπ|Φόρεμα|Παντελόνι|Σακάκι|Παλτό
+Μεταξωτό σατέν|Πενιέ μαλλί|Τουίντ|Λινό|Βελούδο|Οργάντζα|Ντένιμ|Δέρμα|Ζέρσεϊ
+Σύρετε το φόντο για περιστροφή · σύρετε το ύφασμα για να το τραβήξετε · Ctrl + ροδέλα για ζουμ
+Σύρετε τις τελείες για να αλλάξετε το πατρόν· το τρισδιάστατο ρούχο ακολουθεί.
+Όλα υπολογίζονται σε αυτό το πρόγραμμα περιήγησης· τίποτα δεν αποστέλλεται.
+Είναι προσέγγιση: ράψτε ένα δοκιμαστικό πριν κόψετε το ύφασμα.
