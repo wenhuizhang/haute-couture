@@ -3,8 +3,8 @@ let E = lang !== 'zh', T = tr, D = translatedAtlas()
 globalThis.FormStyleRuntime = { lang, T, D }
 const pages = ['index', 'studio', 'shapes', 'notes', 'textures', 'colors', 'houses']
 const names = T(
-    ['首页', '试衣工作间', '身型', '制版', 'TEXTURES', '颜色', '品牌比较'],
-    ['Home', 'Fitting room', 'Body shapes', 'Pattern', 'TEXTURES', 'Color', 'Houses']
+    ['首页', '试衣工作间', '身型', '制版', '布料材质', '颜色', '品牌比较'],
+    ['Home', 'Fitting room', 'Body shapes', 'Pattern', 'Fabrics', 'Color', 'Houses']
 )
 const page = Math.max(0, pages.indexOf(location.pathname.split('/').pop().split('.')[0]))
 function url(p, i = '') { return pages[p] + '.html?lang=' + lang + (i !== '' ? '&i=' + i : '') }
@@ -149,17 +149,17 @@ if (page === 3) {
 }
 if (page === 4) {
     const textiles = [
-        ['silk', '01', T('真丝缎', 'Silk satin'), T('流动 · 光泽', 'Fluid · Lustrous'), T('适合斜裁、垂褶和贴体礼服；针迹与水痕会明显。', 'For bias cuts, drape and close evening shapes; needle marks and water spots remain visible.'), 'light'],
-        ['wool', '02', T('精纺羊毛', 'Worsted wool'), T('回弹 · 塑形', 'Resilient · Shapeable'), T('蒸汽定型稳定，适合西装、裤装与结构连衣裙。', 'Responds cleanly to steam shaping for tailoring, trousers and structured dresses.'), 'tailoring'],
-        ['tweed', '03', T('花呢', 'Tweed'), T('肌理 · 体积', 'Texture · Volume'), T('松散织纹需要粘衬或里布稳定，边缘可作为设计语言。', 'Open weaves benefit from support and lining; fringed edges can become a design detail.'), 'tailoring'],
-        ['linen', '04', T('亚麻', 'Linen'), T('透气 · 折痕', 'Breathable · Creased'), T('轮廓清爽且会形成生活化折痕，裁前应充分预缩。', 'Crisp with expressive wear creases; pre-shrink thoroughly before cutting.'), 'natural'],
-        ['velvet', '05', T('丝绒', 'Velvet'), T('方向 · 深色', 'Nap · Depth'), T('所有裁片必须同向排料，熨烫时避免压平绒面。', 'Cut every piece in one nap direction and avoid crushing the pile while pressing.'), 'luxury'],
-        ['organza', '06', T('欧根纱', 'Organza'), T('透明 · 支撑', 'Sheer · Supportive'), T('用轻量结构制造体积，缝份与内部结构会被看见。', 'Builds volume with little weight; seam allowances and inner structure remain visible.'), 'light'],
-        ['denim', '07', T('丹宁', 'Denim'), T('耐磨 · 成型', 'Durable · Moulding'), T('布重决定版型松量；厚料需减少交叠层数并测试针号。', 'Weight determines ease; reduce bulky intersections and test needle size.'), 'utility'],
-        ['leather', '08', T('皮革', 'Leather'), T('记忆 · 无回针', 'Memory · No undo'), T('针孔不可恢复，纸样需在裁剪前完成全部修正。', 'Needle holes are permanent, so perfect the pattern before cutting.'), 'luxury']
+        ['silk', '01', T('真丝缎', 'Silk satin'), T('高光泽 · 高垂坠', 'High lustre · Fluid drape'), T('表面光滑、悬垂性强，适合斜裁礼服和垂褶设计。针孔、水痕较明显，裁剪时需使用细针。', 'A smooth, fluid fabric for bias-cut gowns and draped designs. Needle marks and water spots show easily, so use a fine needle.'), 'light'],
+        ['wool', '02', T('精纺羊毛', 'Worsted wool'), T('挺括 · 回弹性好', 'Crisp · Resilient'), T('纱线细密、表面平整，蒸汽整烫后容易塑形，常用于西装、裤装和结构型连衣裙。', 'Finely spun with a smooth face. It responds well to steam shaping and is widely used for suits, trousers and structured dresses.'), 'tailoring'],
+        ['tweed', '03', T('粗花呢', 'Tweed'), T('纹理明显 · 结构感强', 'Textured · Structured'), T('织纹较松、厚度较高，通常需要粘合衬或里布稳定。毛边也可保留为装饰。', 'A thicker, often open weave that usually needs interfacing or lining for stability. Fringed edges can be used decoratively.'), 'tailoring'],
+        ['linen', '04', T('亚麻布', 'Linen'), T('透气 · 易产生折痕', 'Breathable · Creases easily'), T('吸湿透气、轮廓清爽，穿着后会形成自然折痕。裁剪前应先水洗或蒸汽预缩。', 'Breathable and crisp with natural wear creases. Wash or steam-shrink the fabric before cutting.'), 'natural'],
+        ['velvet', '05', T('丝绒', 'Velvet'), T('有绒毛方向 · 光泽深邃', 'Directional pile · Rich depth'), T('绒毛方向会改变颜色深浅，所有裁片必须同向排料；整烫时使用针板，避免压平绒面。', 'The pile changes the apparent color, so every piece must face the same direction. Use a needle board to avoid crushing it while pressing.'), 'luxury'],
+        ['organza', '06', T('欧根纱', 'Organza'), T('透明 · 轻薄挺括', 'Sheer · Light and crisp'), T('重量轻但支撑力强，适合蓬松袖、裙撑和透明叠层。缝份可见，内部处理必须整洁。', 'Lightweight but crisp, making it useful for full sleeves, underskirts and sheer layers. Visible seam allowances require clean finishing.'), 'light'],
+        ['denim', '07', T('牛仔布（丹宁）', 'Denim'), T('耐磨 · 随穿着塑形', 'Durable · Moulds with wear'), T('斜纹结构结实，克重越高越挺。厚料应减少多层交叠，并根据克重选择牛仔针。', 'A durable twill that becomes firmer as fabric weight increases. Reduce bulky intersections and choose a denim needle to match the weight.'), 'utility'],
+        ['leather', '08', T('皮革', 'Leather'), T('有记忆性 · 针孔不可逆', 'Shape memory · Permanent holes'), T('不会像布料一样自行恢复，针孔也无法消失。纸样和缝线位置必须在正式裁剪前确认。', 'Unlike woven cloth, leather does not recover from needle holes. Confirm the pattern and seam placement before cutting.'), 'luxury']
     ]
-    main.innerHTML = title('04  /  MATERIAL LIBRARY', 'TEXTURES', T('先理解垂坠、回弹、厚度和表面，再让纸样与面料互相成就。', 'Read drape, recovery, weight and surface before matching cloth to pattern.')) +
-        '<div class="material-filter" role="group" aria-label="' + T('筛选材质', 'Filter materials') + '"><button class="on" data-filter="all">' + T('全部', 'All') + '</button><button data-filter="light">' + T('轻盈', 'Light') + '</button><button data-filter="tailoring">' + T('剪裁', 'Tailoring') + '</button><button data-filter="natural">' + T('天然', 'Natural') + '</button><button data-filter="luxury">' + T('奢华', 'Luxury') + '</button><button data-filter="utility">' + T('实用', 'Utility') + '</button></div>' +
+    main.innerHTML = title('04  /  FABRIC MATERIALS', T('布料材质', 'Fabrics & materials'), T('了解垂坠性、回弹性、克重和表面结构，再为纸样选择合适的布料。', 'Understand drape, recovery, weight and surface structure before matching fabric to a pattern.')) +
+        '<div class="material-filter" role="group" aria-label="' + T('筛选布料', 'Filter fabrics') + '"><button class="on" data-filter="all">' + T('全部', 'All') + '</button><button data-filter="light">' + T('轻薄面料', 'Lightweight') + '</button><button data-filter="tailoring">' + T('西装面料', 'Tailoring') + '</button><button data-filter="natural">' + T('天然纤维', 'Natural fibre') + '</button><button data-filter="luxury">' + T('特殊质感', 'Special surfaces') + '</button><button data-filter="utility">' + T('耐用面料', 'Utility') + '</button></div>' +
         '<section class="texture-grid">' + textiles.map(([texture, no, name, trait, note, group]) => '<article data-group="' + group + '"><div class="texture-sample texture-' + texture + '"><span>' + no + '</span></div><small>' + trait + '</small><h2>' + name + '</h2><p>' + note + '</p></article>').join('') + '</section>'
     document.querySelectorAll('.material-filter button').forEach(button => button.onclick = () => {
         document.querySelectorAll('.material-filter button').forEach(item => item.classList.toggle('on', item === button))

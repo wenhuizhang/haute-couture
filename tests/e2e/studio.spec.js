@@ -72,7 +72,7 @@ test('comparison notes wrap inside their own cells', async ({ page }) => {
 test('atelier navigation follows the six-step order', async ({ page }) => {
   await page.goto('/index.html?lang=zh')
   await expect(page.locator('header nav a')).toHaveText([
-    '试衣工作间', '身型', '制版', 'TEXTURES', '颜色', '品牌比较'
+    '试衣工作间', '身型', '制版', '布料材质', '颜色', '品牌比较'
   ])
   await expect(page.locator('.atelier-path a')).toHaveCount(6)
   await page.goto('/textures.html?lang=zh')
