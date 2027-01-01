@@ -7,19 +7,20 @@
 }
 
 body {
-    --wine: #64172c;
-    --line: #d8cbb9;
-    --cream: #faf7ef;
-    --ink-muted: #806e5f;
-    --surface: #fff;
+    --wine: #68182d;
+    --line: #cfc5b8;
+    --cream: #f5f2eb;
+    --ink-muted: #766e67;
+    --surface: #fcfbf8;
     --radius-card: 12px;
     --radius-pill: 999px;
     --shadow-panel: 0 18px 48px #27151924, 0 2px 8px #2715190f;
     --focus-ring: 0 0 0 3px #64172c22;
-    color: #29231f;
+    color: #201d1b;
     background: var(--cream);
     margin: 0;
-    font: 16px/1.8 Arial, "PingFang SC", sans-serif
+    font: 15px/1.75 "Helvetica Neue", Arial, "PingFang SC", sans-serif;
+    letter-spacing: .012em
 }
 
 .visually-hidden {
@@ -85,7 +86,7 @@ body {
 header,
 footer,
 main {
-    width: min(90%, 1320px);
+    width: min(92%, 1440px);
     margin: auto
 }
 
@@ -123,14 +124,15 @@ h2,
 h3,
 b,
 small {
-    font-family: Georgia, "Songti SC", "Noto Serif CJK SC", serif;
+    font-family: Didot, "Bodoni 72", "Times New Roman", "Songti SC", serif;
     color: var(--wine);
     font-weight: 400
 }
 
 .logo {
-    font-size: clamp(22px, 2.3vw, 38px);
-    letter-spacing: 1px;
+    font-size: clamp(20px, 2vw, 31px);
+    letter-spacing: .13em;
+    text-transform: uppercase;
     white-space: nowrap
 }
 
@@ -166,12 +168,14 @@ h3 {
 }
 
 h1 {
-    font-size: clamp(40px, 5vw, 82px)
+    font-size: clamp(48px, 6.4vw, 104px);
+    letter-spacing: -.045em
 }
 
 h2 {
     font-size: clamp(29px, 3.3vw, 50px);
-    margin: 54px 0 28px
+    margin: 68px 0 30px;
+    letter-spacing: -.025em
 }
 
 h3 {
@@ -1082,6 +1086,249 @@ header nav a.on::after {
     .color-preview span {
         padding: 6px;
         writing-mode: vertical-rl
+    }
+}
+
+/* Couture editorial direction */
+body::before {
+    content: "";
+    display: block;
+    height: 4px;
+    background: #171312
+}
+
+header {
+    position: relative;
+    z-index: 20;
+    background: #f5f2ebec;
+    backdrop-filter: blur(14px)
+}
+
+header nav a {
+    font-size: 11px;
+    letter-spacing: .09em
+}
+
+.cta {
+    position: relative;
+    border-color: var(--wine);
+    letter-spacing: .035em;
+    transition: color .2s ease, background .2s ease, transform .2s ease
+}
+
+.cta:hover {
+    color: var(--wine);
+    background: transparent;
+    box-shadow: none;
+    transform: translateY(-2px)
+}
+
+body[data-page="index"] main {
+    width: min(94%, 1520px);
+    padding-top: 22px
+}
+
+body[data-page="index"] .hero {
+    position: relative;
+    grid-template-columns: minmax(0, .92fr) minmax(360px, 1.08fr);
+    min-height: min(72vh, 780px);
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid #bcb1a4;
+    background: #ebe3d8
+}
+
+body[data-page="index"] .hero>div:first-child {
+    position: relative;
+    z-index: 2;
+    padding: clamp(36px, 6vw, 90px)
+}
+
+body[data-page="index"] .hero>div:first-child::before {
+    content: "HAUTE COUTURE · DIGITAL ATELIER";
+    display: block;
+    width: max-content;
+    margin-bottom: clamp(40px, 8vh, 90px);
+    color: #5c554f;
+    font: 10px/1.2 "Helvetica Neue", Arial, sans-serif;
+    letter-spacing: .24em
+}
+
+body[data-page="index"] .hero h1 {
+    max-width: 7.5em;
+    margin-block: 16px 24px;
+    font-size: clamp(54px, 6.8vw, 112px);
+    line-height: .97
+}
+
+body[data-page="index"] .hero h1+p {
+    max-width: 17em;
+    font: clamp(22px, 2.2vw, 36px)/1.45 Didot, "Bodoni 72", "Songti SC", serif;
+    color: #68432f
+}
+
+body[data-page="index"] .hero .trio {
+    position: relative;
+    align-self: stretch;
+    min-height: 590px;
+    padding: 5% 2% 0;
+    overflow: hidden;
+    background:
+        linear-gradient(90deg, #0000, #fff3),
+        repeating-linear-gradient(90deg, #cdbdaf 0 1px, transparent 1px 25%),
+        linear-gradient(145deg, #d8c9bc, #ae9181)
+}
+
+body[data-page="index"] .hero .trio::before {
+    content: "COLLECTION 01";
+    position: absolute;
+    z-index: 2;
+    top: 24px;
+    right: 24px;
+    color: #fff;
+    font-size: 9px;
+    letter-spacing: .22em;
+    writing-mode: vertical-rl
+}
+
+body[data-page="index"] .trio .person {
+    align-self: end;
+    filter: saturate(.7) contrast(1.06);
+    transition: transform .45s cubic-bezier(.2, .8, .2, 1)
+}
+
+body[data-page="index"] .trio:hover .person:first-child {
+    transform: translateX(-3%)
+}
+
+body[data-page="index"] .trio:hover .person:last-child {
+    transform: translateX(3%)
+}
+
+body[data-page="index"] .atelier-path {
+    margin-top: 16px;
+    border: 0;
+    background: #171312;
+    color: #f4efe6
+}
+
+body[data-page="index"] .atelier-path a {
+    min-height: 132px;
+    border-color: #f4efe626
+}
+
+body[data-page="index"] .atelier-path a:hover {
+    color: #fff;
+    background: var(--wine)
+}
+
+body[data-page="index"] .atelier-path b,
+body[data-page="index"] .atelier-path small,
+body[data-page="index"] .atelier-path span {
+    color: inherit
+}
+
+body[data-page="index"]>main>h2 {
+    display: flex;
+    align-items: baseline;
+    gap: 20px
+}
+
+body[data-page="index"]>main>h2::before {
+    content: "THE FIT ARCHIVE";
+    flex: 1;
+    padding-bottom: 9px;
+    border-bottom: 1px solid #1d1917;
+    color: #6b625c;
+    font: 9px/1.2 "Helvetica Neue", Arial, sans-serif;
+    letter-spacing: .2em
+}
+
+body[data-page="index"] .grid {
+    gap: 1px;
+    padding: 1px;
+    background: #bcb1a4
+}
+
+body[data-page="index"] .grid a {
+    position: relative;
+    padding: clamp(20px, 2.4vw, 38px);
+    overflow: hidden;
+    border: 0;
+    background: var(--surface);
+    transition: background .25s ease
+}
+
+body[data-page="index"] .grid a:hover {
+    color: inherit;
+    background: #e8ddd0;
+    box-shadow: none
+}
+
+body[data-page="index"] .grid .person {
+    transition: transform .4s ease, filter .4s ease
+}
+
+body[data-page="index"] .grid a:hover .person {
+    transform: scale(1.025);
+    filter: contrast(1.08)
+}
+
+body:not([data-page="index"]) main>small:first-child {
+    display: inline-block;
+    margin-top: 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--wine)
+}
+
+body:not([data-page="index"]) main>h1 {
+    max-width: 11em
+}
+
+footer {
+    margin-top: 90px;
+    padding-block: 30px;
+    border-bottom: 0;
+    color: #f3eee6;
+    background: #171312;
+    box-shadow: 0 0 0 100vmax #171312;
+    clip-path: inset(0 -100vmax)
+}
+
+@media(max-width:850px) {
+    body[data-page="index"] .hero {
+        grid-template-columns: 1fr
+    }
+
+    body[data-page="index"] .hero>div:first-child {
+        padding: 38px 28px 46px
+    }
+
+    body[data-page="index"] .hero>div:first-child::before {
+        margin-bottom: 46px
+    }
+
+    body[data-page="index"] .hero .trio {
+        min-height: 460px
+    }
+}
+
+@media(max-width:600px) {
+    body[data-page="index"] .atelier-path {
+        grid-template-columns: 1fr 1fr
+    }
+
+    body[data-page="index"] .atelier-path a {
+        min-height: 104px
+    }
+
+    body[data-page="index"]>main>h2 {
+        display: block
+    }
+
+    body[data-page="index"]>main>h2::before {
+        display: block;
+        margin-bottom: 18px
     }
 }
 

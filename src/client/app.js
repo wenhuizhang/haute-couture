@@ -7,6 +7,7 @@ const names = T(
     ['Home', 'Fitting room', 'Body shapes', 'Pattern', 'Fabrics', 'Color', 'Houses']
 )
 const page = Math.max(0, pages.indexOf(location.pathname.split('/').pop().split('.')[0]))
+document.body.dataset.page = pages[page]
 function url(p, i = '') { return pages[p] + '.html?lang=' + lang + (i !== '' ? '&i=' + i : '') }
 function person(i) { return '<div class="person" role="img" aria-label="' + D[i][0] + '" style="background-image:url(' + (i < 4 ? 'a' : 'b') + '.png);background-position:' + ([0, 32.5, 66.67, 100, 0, 33.33, 66.67, 100][i]) + '% center"></div>' }
 function swatches(s) { return '<div class="sw">' + s.split(' ').map(c => '<i style="background:#' + c + '"></i><small>#' + c + '</small>').join('') + '</div>' }
