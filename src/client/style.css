@@ -2656,3 +2656,290 @@ body.tool-3d main>h1 {
         display: none
     }
 }
+
+/* Design pass: more editorial, less utilitarian. */
+body {
+    background:
+        radial-gradient(circle at 12% 0, #fff9 0 12rem, transparent 25rem),
+        radial-gradient(circle at 88% 12%, #d7b6a433 0 10rem, transparent 26rem),
+        linear-gradient(135deg, #f6f0e7 0%, #efe5d8 42%, #f8f5ee 100%)
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: .42;
+    background:
+        linear-gradient(90deg, #0000 0 calc(25% - .5px), #7b6c6030 calc(25% - .5px) 25%, #0000 25% calc(50% - .5px), #7b6c6028 calc(50% - .5px) 50%, #0000 50% calc(75% - .5px), #7b6c6028 calc(75% - .5px) 75%, #0000 75%),
+        repeating-linear-gradient(0deg, #0000 0 13px, #fff5 13px 14px)
+}
+
+header,
+footer,
+main {
+    width: min(94%, 1540px)
+}
+
+.logo {
+    position: relative
+}
+
+.logo::after {
+    content: "MADE TO MEASURE · DIGITAL";
+    display: block;
+    margin-top: -3px;
+    color: #9b7b62;
+    font: 8px/1.2 "Helvetica Neue", Arial, sans-serif;
+    letter-spacing: .2em
+}
+
+body[data-page="index"] .hero {
+    border: 0;
+    background:
+        linear-gradient(118deg, #f6efe5 0 41%, transparent 41.2%),
+        radial-gradient(circle at 81% 18%, #fff7 0 7rem, transparent 17rem),
+        linear-gradient(142deg, #2b2220 0%, #8b6b60 48%, #d9c5b3 100%);
+    box-shadow: 0 34px 80px #23161928, inset 0 0 0 1px #fff7
+}
+
+body[data-page="index"] .hero::after {
+    content: "";
+    position: absolute;
+    inset: 24px;
+    border: 1px solid #fff8;
+    pointer-events: none;
+    mix-blend-mode: soft-light
+}
+
+body[data-page="index"] .hero>div:first-child {
+    display: flex;
+    flex-direction: column;
+    justify-content: center
+}
+
+body[data-page="index"] .hero h1 {
+    text-wrap: balance;
+    filter: drop-shadow(0 1px 0 #fff7)
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 22px;
+    margin-top: 16px
+}
+
+.hero-actions .cta {
+    margin: 0
+}
+
+body[data-page="index"] .hero .trio {
+    isolation: isolate;
+    background:
+        linear-gradient(100deg, #0008, #0000 38%),
+        radial-gradient(ellipse at 58% 84%, #fff6 0 16rem, transparent 28rem),
+        repeating-linear-gradient(90deg, #f8ecdc30 0 1px, transparent 1px 6.8rem),
+        linear-gradient(150deg, #61403a, #d8bda8 72%)
+}
+
+body[data-page="index"] .hero .trio::after {
+    content: "";
+    position: absolute;
+    inset: auto 6% 7% 6%;
+    height: 18%;
+    border-radius: 50%;
+    background: radial-gradient(ellipse, #2b171627, transparent 68%);
+    filter: blur(12px);
+    z-index: -1
+}
+
+.runway-label {
+    position: absolute;
+    right: clamp(18px, 3vw, 44px);
+    bottom: clamp(18px, 3vw, 42px);
+    z-index: 3;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 6px 10px;
+    align-items: center;
+    padding: 12px 14px;
+    color: #fff;
+    border: 1px solid #fff8;
+    background: #17131280;
+    backdrop-filter: blur(6px)
+}
+
+.runway-label b {
+    color: inherit;
+    font-size: 28px;
+    line-height: 1
+}
+
+.runway-label span {
+    font-size: 10px;
+    letter-spacing: .16em;
+    text-transform: uppercase
+}
+
+.atelier-manifesto {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    margin: 16px 0 0;
+    background: #171312;
+    box-shadow: 0 18px 55px #2316191c
+}
+
+.atelier-manifesto article {
+    min-height: 180px;
+    padding: clamp(18px, 3vw, 34px);
+    background: linear-gradient(145deg, #fffaf2, #eadccc)
+}
+
+.atelier-manifesto article:nth-child(2) {
+    background: #171312;
+    color: #f6efe5
+}
+
+.atelier-manifesto article:nth-child(2) h3,
+.atelier-manifesto article:nth-child(2) small {
+    color: #f6efe5
+}
+
+.atelier-manifesto h3 {
+    margin-top: 28px;
+    font-size: clamp(28px, 3vw, 48px)
+}
+
+.atelier-manifesto p {
+    margin-bottom: 0;
+    color: inherit
+}
+
+body[data-page="index"] .atelier-path {
+    margin-top: 1px
+}
+
+body[data-page="index"] .grid a::before {
+    content: "";
+    position: absolute;
+    inset: 14px;
+    border: 1px solid #68182d00;
+    transition: inset .25s ease, border-color .25s ease;
+    pointer-events: none
+}
+
+body[data-page="index"] .grid a:hover::before {
+    inset: 9px;
+    border-color: #68182d55
+}
+
+body[data-page="index"] .grid b {
+    display: block;
+    padding-top: 10px;
+    border-top: 1px solid #ded1c4
+}
+
+body[data-page="colors"] .color-lab {
+    position: relative;
+    overflow: hidden;
+    grid-template-columns: minmax(240px, .48fr) minmax(420px, 1fr);
+    gap: 28px;
+    border: 0;
+    background:
+        radial-gradient(circle at 18% 16%, #fff7 0 9rem, transparent 21rem),
+        linear-gradient(135deg, #211917 0%, #5d2638 34%, #f2e6d8 34.2%, #f2e6d8 100%);
+    box-shadow: 0 34px 90px #27151929, inset 0 0 0 1px #fff7
+}
+
+.color-control {
+    position: relative;
+    z-index: 1;
+    padding: clamp(18px, 2vw, 28px);
+    color: #f8efe8;
+    background: #1713128c;
+    border: 1px solid #ffffff38
+}
+
+.color-control h2,
+.color-control small {
+    color: #fff
+}
+
+.color-control p {
+    margin-top: 18px;
+    color: #f4dfd2
+}
+
+body[data-page="colors"] .color-preview {
+    position: relative;
+    z-index: 1;
+    min-height: 210px;
+    border: 1px solid #fff8;
+    box-shadow: 0 16px 38px #17131220
+}
+
+body[data-page="colors"] .color-stage {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid #cbb8a7
+}
+
+body[data-page="colors"] .color-stage canvas {
+    filter: drop-shadow(0 18px 28px #1713122b)
+}
+
+body[data-page="colors"] .palette-gallery article {
+    position: relative;
+    padding: 20px;
+    border: 1px solid #d6c8b8;
+    background: #fffaf4b8;
+    box-shadow: 0 14px 42px #23161912
+}
+
+body[data-page="colors"] .palette-gallery article::before {
+    content: "";
+    position: absolute;
+    inset: 10px;
+    border: 1px solid #68182d1a;
+    pointer-events: none
+}
+
+@media(max-width:850px) {
+    .atelier-manifesto {
+        grid-template-columns: 1fr
+    }
+
+    body[data-page="colors"] .color-lab {
+        grid-template-columns: 1fr;
+        background: linear-gradient(160deg, #4e2032, #f2e6d8 48%)
+    }
+}
+
+@media(max-width:600px) {
+    .hero-actions {
+        display: grid;
+        align-items: stretch
+    }
+
+    .runway-label {
+        left: 18px;
+        right: auto
+    }
+
+    .logo::after {
+        display: none
+    }
+
+    .atelier-manifesto article {
+        min-height: 140px
+    }
+
+    body[data-page="colors"] .palette-gallery article {
+        padding: 16px
+    }
+}
