@@ -58,3 +58,13 @@ test('workbench remains usable on a narrow viewport', async ({ page }) => {
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
   expect(overflow).toBeLessThanOrEqual(2)
 })
+
+test('comparison notes wrap inside their own cells', async ({ page }) => {
+  await page.goto('/houses.html?lang=zh&pair=0%2C3%2C19&n=3')
+  const cells = page.locator('.compare-text-row').nth(2).locator('td')
+  await expect(cells).toHaveCount(3)
+  for (const cell of await cells.all()) {
+    expect(await cell.evaluate(el => getComputedStyle(el).whiteSpace)).toBe('normal')
+    expect(await cell.evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBe(true)
+  }
+})

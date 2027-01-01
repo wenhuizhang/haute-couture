@@ -1346,7 +1346,10 @@ article small {
     padding: 13px 14px;
     border-bottom: 1px solid #ebe4d8;
     vertical-align: top;
-    text-align: start
+    text-align: start;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: normal
 }
 
 .compare-table td+td,
