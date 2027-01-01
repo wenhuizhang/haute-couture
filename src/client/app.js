@@ -9,10 +9,10 @@ function swatches(s) { return '<div class="sw">' + s.split(' ').map(c => '<i sty
 function grid() { return '<div class="grid">' + D.map((r, i) => '<a href="' + url(1, i) + '">' + person(i) + '<b>0' + (i + 1) + '　' + r[0] + ' ↗</b><p>' + r[2] + '</p></a>').join('') + '</div>' }
 function title(k, h, p) { return '<small>' + k + '</small><h1>' + h + '</h1><p>' + p + '</p>' }
 let id = Number(params.get('i')); if (!D[id]) id = 0
-document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : lang; document.title = names[page] + ' — FORM / STYLE'
-$('header').innerHTML = '<a class="logo" href="' + url(0) + '">FORM <em>/</em> STYLE</a><nav>' + names.map((n, i) => '<a class="' + (i === page ? 'on' : '') + '" href="' + url(i) + '">' + n + '</a>').join('') + '</nav>'
+document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : lang; document.title = names[page] + ' — Haute Couture'
+$('header').innerHTML = '<a class="logo" href="' + url(0) + '">Haute Couture</a><nav>' + names.map((n, i) => '<a class="' + (i === page ? 'on' : '') + '" href="' + url(i) + '">' + n + '</a>').join('') + '</nav>'
 setupLanguages()
-$('footer').innerHTML = 'FORM / STYLE　　 ' + T('私人订制　·　只买对的，不买贵的', 'Bespoke   /   Buy for fit, not price.') + '　　<a href="' + url(3) + '">' + T('方法与来源', 'Methods & sources') + ' ↗</a>'
+$('footer').innerHTML = 'Haute Couture　　 ' + T('私人订制　·　只买对的，不买贵的', 'Bespoke   /   Buy for fit, not price.') + '　　<a href="' + url(3) + '">' + T('方法与来源', 'Methods & sources') + ' ↗</a>'
 if (!page) {
     main.innerHTML = '<section class="hero"><div>' + title('N° 01　 /　 ATELIER DE COUPE', T('本地多视图量体', 'Local multi-view fitting'), T('照片不上传，尺寸可确认，纸样可打印。', 'No photo upload. Confirm measurements. Print patterns.')) + '<p>' + T('用 3–6 张正侧背照片、实测身高和 A4 标定，在浏览器内生成近似 3D、估算尺寸、设计建议和五类基础纸样。', 'Use 3–6 front, side and back photos, measured height and A4 calibration to create an approximate 3D body, estimated measurements, design advice and five categories of base patterns in your browser.') + '</p><a class="cta" href="' + url(4) + '">' + T('开始本地量体', 'Start local fitting') + '　↗</a>　<a href="' + url(2) + '">' + T('对比 20 个品牌', 'Compare 20 houses') + ' →</a></div><div class="trio">' + [0, 3, 6].map(person).join('') + '</div></section><h2>' + T('八种身形，八个制版问题', 'Eight silhouettes, eight fitting questions') + '</h2>' + grid()
 }

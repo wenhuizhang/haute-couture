@@ -1,8 +1,8 @@
 {
-  "name": "form-style-atelier",
+  "name": "haute-couture",
   "version": "1.0.0",
   "private": true,
-  "description": "Multilingual tailoring atlas, brand comparator, and in-browser fitting studio (FORM / STYLE).",
+  "description": "Multilingual tailoring atlas, brand comparator, and in-browser fitting studio (Haute Couture).",
   "homepage": "https://wenhuizhang.github.io/haute-couture/",
   "type": "module",
   "scripts": {

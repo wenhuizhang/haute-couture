@@ -1,6 +1,6 @@
 # haute-couture
 
-# FORM / STYLE — 私人订制
+# Haute Couture — 私人订制
 
 **正式访问地址（无自定义 DNS，仅用 GitHub Pages 项目页）：**  
 https://wenhuizhang.github.io/haute-couture/

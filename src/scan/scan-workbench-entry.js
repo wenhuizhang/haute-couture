@@ -412,7 +412,7 @@ function customPatternSvg(profile, kind, length, ease, seamAllowance) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}cm" height="${H}cm" viewBox="0 0 ${W} ${H}">
     <style>path{fill:#fbf3e7;stroke:#651c30;stroke-width:.12}text{font:2px sans-serif;fill:#551627}.guide{stroke:#a8917d;stroke-dasharray:.8 .6;fill:none}</style>
     ${pieces.map(p => `<g transform="translate(${p.x} ${p.y})"><path d="${p.path}"/><path class="guide" d="${p.path}" transform="translate(${sa} ${sa})"/><text x="2" y="${Math.min(p.h - 2, 8)}">${esc(p.label)} · SA ${sa} cm</text><path class="guide" d="M${p.w / 2} 5V${p.h - 5}"/></g>`).join('')}
-    <rect x="4" y="${H - 7}" width="5" height="5" fill="none" stroke="#651c30" stroke-width=".1"/><text x="11" y="${H - 3}">5 cm · FORM / STYLE · BETA</text>
+    <rect x="4" y="${H - 7}" width="5" height="5" fill="none" stroke="#651c30" stroke-width=".1"/><text x="11" y="${H - 3}">5 cm · HAUTE COUTURE · BETA</text>
   </svg>`
 }
 
@@ -437,7 +437,7 @@ function openTiledPrint(svg, paper = 'a4') {
   const win = window.open('', '_blank')
   if (!win) return
   win.opener = null
-  win.document.write(`<!doctype html><meta charset="utf-8"><title>FORM / STYLE · Print</title>
+  win.document.write(`<!doctype html><meta charset="utf-8"><title>Haute Couture · Print</title>
     <style>@page{size:${page.css};margin:10mm}*{box-sizing:border-box}body{margin:0;background:#ddd}.page{position:relative;width:${page.w}cm;height:${page.h}cm;margin:8mm auto;background:white;break-after:page;overflow:hidden}.page svg{display:block}.page small{position:absolute;right:2mm;bottom:1mm;font:8pt sans-serif}@media print{body{background:white}.page{margin:0}}</style>
     ${pages.join('')}`)
   win.document.close()
@@ -477,14 +477,14 @@ async function generatePattern() {
         <li>${exceedsFabric ? '⚠ ' : '✓ '}${widthMessage}</li>
         <li>${text('请按 100% 打印并核对 5 cm 方框；裁剪正料前先制作坯布样衣。', 'Print at 100% and verify the 5 cm square; make a toile before cutting final cloth.')}</li>
       </ul></div>
-      <a class="cta" download="form-style-${kind}.svg" href="${state.patternUrl}">${text('下载 1:1 SVG', 'Download 1:1 SVG')} ↓</a>
+      <a class="cta" download="haute-couture-${kind}.svg" href="${state.patternUrl}">${text('下载 1:1 SVG', 'Download 1:1 SVG')} ↓</a>
       <select id="print-paper" aria-label="${text('纸张', 'Paper')}"><option value="a4">A4</option><option value="letter">Letter</option></select>
       <button type="button" id="print-tiled">${text('分页打印', 'Tiled print')}</button>
       <button type="button" id="download-json">${text('下载量体 JSON', 'Download measurements JSON')}</button>`
     document.querySelector('#print-tiled').onclick = () => openTiledPrint(state.patternSvg, document.querySelector('#print-paper').value)
     document.querySelector('#download-json').onclick = () => {
       const url = URL.createObjectURL(new Blob([JSON.stringify(state.profile, null, 2)], { type: 'application/json' }))
-      const a = document.createElement('a'); a.href = url; a.download = 'form-style-measurements.json'; a.click()
+      const a = document.createElement('a'); a.href = url; a.download = 'haute-couture-measurements.json'; a.click()
       setTimeout(() => URL.revokeObjectURL(url), 1000)
     }
   } catch (error) {
