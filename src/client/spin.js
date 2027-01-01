@@ -1,10 +1,15 @@
-// Turntable effect for pictures: figures, posters and fabric swatches.
-// Hover with a mouse: the pointer grows into a ring and the picture turns in 3D.
+// Turning pictures.
+// Figures (.person) are real turntables: each is a sprite of 8 views, 45° apart,
+// so turning shows the front, both sides and the back of the garment.
+// Posters and fabric swatches are flat sheets and simply turn in 3D space.
+//
+// Hover with a mouse: the pointer grows into a ring and the picture turns.
 // Click: the picture holds its angle. Click again: it carries on turning.
 // Touch: the first tap starts the turn, later taps hold and resume it.
 (() => {
     const SELECTOR = '.person, main img, .texture-sample'
-    const DEGREES_PER_SECOND = 80
+    const VIEWS = 8, STEP = 360 / VIEWS
+    const FIGURE_SPEED = 100, SHEET_SPEED = 80   // degrees per second
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
     const states = new WeakMap(), active = new Set()
@@ -12,13 +17,14 @@
 
     const stateOf = el => {
         let state = states.get(el)
-        if (!state) states.set(el, state = { el, angle: 0, frozen: false, touch: false })
+        if (!state) states.set(el, state = { el, angle: 0, frozen: false, touch: false, figure: el.classList.contains('person'), view: 0, ghost: null })
         return state
     }
     const spinning = state => !state.frozen && (state === current || state.touch)
+    const viewPosition = view => (view / (VIEWS - 1) * 100) + '% center'
 
     // Layout box in page coordinates. Unlike getBoundingClientRect this ignores the
-    // 3D transform, so the hit area stays put while the picture turns edge-on.
+    // 3D transform, so the hit area stays put while a sheet turns edge-on.
     function inside(el, x, y) {
         let left = 0, top = 0
         for (let node = el; node; node = node.offsetParent) {
@@ -29,15 +35,31 @@
         return x >= left && x <= left + el.offsetWidth && y >= top && y <= top + el.offsetHeight
     }
 
+    // Shows one view of a figure; the previous view fades out over it.
+    function showView(state, view) {
+        if (view === state.view) return
+        const { el } = state
+        if (!state.ghost) {
+            state.ghost = el.appendChild(document.createElement('i'))
+            state.ghost.setAttribute('aria-hidden', 'true')
+        }
+        state.ghost.style.backgroundPosition = viewPosition(state.view)
+        state.ghost.getAnimations().forEach(animation => animation.cancel())
+        state.ghost.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 170, easing: 'linear' })
+        state.view = view
+        el.style.backgroundPosition = view ? viewPosition(view) : ''
+    }
+
     function paint(state) {
         const { el } = state, rest = !state.frozen && !spinning(state) && state.angle === 0
+        if (state.figure) showView(state, ((Math.round(state.angle / STEP) % VIEWS) + VIEWS) % VIEWS)
+        else el.style.transform = rest ? '' : 'perspective(900px) rotateY(' + state.angle.toFixed(2) + 'deg)'
         if (rest) {
-            el.style.transform = ''
-            delete el.dataset.spin
+            delete el.dataset.spin; delete el.dataset.view
             active.delete(state)
         } else {
-            el.style.transform = 'perspective(900px) rotateY(' + state.angle.toFixed(2) + 'deg)'
             el.dataset.spin = state.frozen ? 'frozen' : spinning(state) ? 'spinning' : 'returning'
+            if (state.figure) el.dataset.view = state.view
         }
     }
 
@@ -47,11 +69,15 @@
         for (const state of active) {
             if (!state.el.isConnected) { active.delete(state); if (current === state) leave(); continue }
             if (spinning(state)) {
-                state.angle += DEGREES_PER_SECOND * dt; busy = true
+                state.angle += (state.figure ? FIGURE_SPEED : SHEET_SPEED) * dt; busy = true
             } else if (!state.frozen) {
-                // Ease back to the nearest front-facing angle.
+                // Back to the front, the short way round.
                 const gap = Math.round(state.angle / 360) * 360 - state.angle
-                if (Math.abs(gap) < .3) state.angle = 0
+                if (state.figure) {
+                    const move = FIGURE_SPEED * 4 * dt
+                    if (Math.abs(gap) <= move) state.angle = 0
+                    else { state.angle += Math.sign(gap) * move; busy = true }
+                } else if (Math.abs(gap) < .3) state.angle = 0
                 else { state.angle += gap * (1 - Math.exp(-dt * 7)); busy = true }
             }
             paint(state)

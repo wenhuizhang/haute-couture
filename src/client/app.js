@@ -9,7 +9,8 @@ const names = T(
 const page = Math.max(0, pages.indexOf(location.pathname.split('/').pop().split('.')[0]))
 document.body.dataset.page = pages[page]
 function url(p, i = '') { return pages[p] + '.html?lang=' + lang + (i !== '' ? '&i=' + i : '') }
-function person(i) { return '<div class="person" role="img" aria-label="' + D[i][0] + '" style="background-image:url(' + (i < 4 ? 'a' : 'b') + '.png);background-position:' + ([0, 32.5, 66.67, 100, 0, 33.33, 66.67, 100][i]) + '% center"></div>' }
+// One figure. Its sprite holds 8 views, 45° apart; spin.js steps through them.
+function person(i) { return '<div class="person" role="img" aria-label="' + D[i][0] + '" style="background-image:url(turn-' + i + '.webp)"></div>' }
 function swatches(s) { return '<div class="sw">' + s.split(' ').map(c => '<i style="background:#' + c + '"></i><small>#' + c + '</small>').join('') + '</div>' }
 function grid() { return '<div class="grid">' + D.map((r, i) => '<a href="' + url(2, i) + '">' + person(i) + '<b>0' + (i + 1) + '　' + r[0] + ' ↗</b><p>' + r[2] + '</p></a>').join('') + '</div>' }
 function title(k, h, p) { return '<small>' + k + '</small><h1>' + h + '</h1><p>' + p + '</p>' }

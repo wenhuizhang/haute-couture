@@ -237,11 +237,26 @@ select {
     justify-content: center
 }
 
+/* A figure is a sprite of 8 views in a row (front first); see spin.js. */
 .person {
-    background-size: 400% 100%;
+    position: relative;
+    background-size: 800% 100%;
+    background-position: 0 center;
+    background-repeat: no-repeat;
     aspect-ratio: 3/8;
     mix-blend-mode: multiply;
     width: 100%
+}
+
+/* The previous view, faded out over the new one while the figure turns. */
+.person > i {
+    position: absolute;
+    inset: 0;
+    background-image: inherit;
+    background-size: inherit;
+    background-repeat: no-repeat;
+    opacity: 0;
+    pointer-events: none
 }
 
 .trio .person {
@@ -1324,7 +1339,7 @@ footer {
     }
 }
 
-/* Turntable pictures (spin.js): the transform is driven per frame from script. */
+/* Turning pictures (spin.js): views and transforms are driven from script. */
 [data-spin] {
     transition: none !important;
     will-change: transform

@@ -63,7 +63,8 @@ fs.writeFileSync(path.join(dist, 'languages.js'), generateLanguagesJs())
 fs.writeFileSync(path.join(dist, 'technical.js'), generateTechnicalJs())
 
 copyDir(path.join(root, 'src/client'), dist)
-copyDir(path.join(root, 'assets/images'), dist, (n) => n.endsWith('.png'))
+// b.png is only a source for scripts/turntable.mjs; the pages use the turn-N.webp sprites.
+copyDir(path.join(root, 'assets/images'), dist, (n) => (n.endsWith('.png') && n !== 'b.png') || n.endsWith('.webp'))
 copyTree(path.join(root, 'assets/models'), path.join(dist, 'models'))
 copyDir(
   path.join(root, 'node_modules/@mediapipe/tasks-vision/wasm'),

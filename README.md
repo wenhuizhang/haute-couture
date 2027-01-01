@@ -42,7 +42,9 @@ Build dependencies are installed with `npm install`; Python 3 is used only for t
 | `src/scan/` | Bundled local MediaPipe, Three.js and FreeSewing workbench |
 | `assets/models/` | Self-hosted pose model; MediaPipe WASM is copied from npm |
 | `src/template.html` | Shared HTML shell for all pages |
-| `assets/images/` | Illustrations and Chinese posters (copied into `dist/` on build) |
+| `assets/images/` | Illustrations, Chinese posters and the `turn-N.webp` turntable sprites (copied into `dist/` on build) |
+| `assets/turnaround/` | Source sheets showing each figure from the side and back |
+| `scripts/turntable.mjs` | Cuts and aligns the sheets into 8-view sprites; run by hand after changing a sheet |
 | `scripts/build.mjs` | Assembles `dist/content.js`, `dist/languages.js`, HTML, and assets |
 | `dist/` | **Build output**（`npm run build`，仅本地或 CI；GitHub Actions 发布） |
 | `test.cjs` | Regression tests run against `dist/` |
@@ -68,7 +70,8 @@ The pattern interface provides circle/A-line/pencil skirts, a bodice block, basi
 - `dist/studio.js` — studio entry plus backwards-compatible geometry functions
 - `dist/fig.js` — schematic alteration diagrams
 - `dist/app.js`, `dist/style.css` — layout and navigation
-- `dist/spin.js` — 3D turntable for figures, posters and fabric swatches (hover turns, click holds or resumes)
+- `dist/spin.js` — turntable: figures show front, sides and back from an 8-view sprite; posters and swatches turn as flat sheets (hover turns, click holds or resumes)
+- `dist/turn-0.webp` … `turn-7.webp` — the eight figures, each from 8 directions 45° apart
 
 Independent educational project. No affiliation with featured houses.
 
