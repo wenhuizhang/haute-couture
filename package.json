@@ -8,10 +8,28 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "test": "node test.cjs",
+    "test:e2e": "npm run build && playwright test",
     "start": "python3 -m http.server 8080 --directory dist",
     "check": "npm run build && npm test"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=24"
+  },
+  "dependencies": {
+    "@freesewing/bella": "^5.0.0",
+    "@freesewing/config": "^5.0.0",
+    "@freesewing/core": "^5.0.0",
+    "@freesewing/library": "^5.0.0",
+    "@freesewing/penelope": "^5.0.0",
+    "@freesewing/plugin-transform": "^5.0.0",
+    "@freesewing/sandy": "^5.0.0",
+    "@freesewing/titan": "^5.0.0",
+    "@mediapipe/tasks-vision": "^1.5.0",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.58.1",
+    "esbuild": "^0.27.2",
+    "pngjs": "^7.0.0"
   }
 }

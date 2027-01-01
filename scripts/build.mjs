@@ -6,6 +6,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { build as bundle } from 'esbuild'
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..')
 const dist = path.join(root, 'dist')
@@ -45,6 +46,15 @@ function copyDir(srcDir, destDir, filter = () => true) {
   }
 }
 
+function copyTree(srcDir, destDir) {
+  fs.mkdirSync(destDir, { recursive: true })
+  for (const entry of fs.readdirSync(srcDir, { withFileTypes: true })) {
+    const src = path.join(srcDir, entry.name), dest = path.join(destDir, entry.name)
+    entry.isDirectory() ? copyTree(src, dest) : fs.copyFileSync(src, dest)
+  }
+}
+
+fs.rmSync(dist, { recursive: true, force: true })
 fs.mkdirSync(dist, { recursive: true })
 
 fs.writeFileSync(path.join(dist, 'content.js'), generateContentJs())
@@ -53,6 +63,23 @@ fs.writeFileSync(path.join(dist, 'technical.js'), generateTechnicalJs())
 
 copyDir(path.join(root, 'src/client'), dist)
 copyDir(path.join(root, 'assets/images'), dist, (n) => n.endsWith('.png'))
+copyTree(path.join(root, 'assets/models'), path.join(dist, 'models'))
+copyDir(
+  path.join(root, 'node_modules/@mediapipe/tasks-vision/wasm'),
+  path.join(dist, 'models/mediapipe/wasm'),
+  name => name.startsWith('vision_wasm_')
+)
+
+await bundle({
+  entryPoints: [path.join(root, 'src/scan/scan-workbench-entry.js')],
+  outfile: path.join(dist, 'scan-workbench.js'),
+  bundle: true,
+  format: 'iife',
+  platform: 'browser',
+  target: ['es2020'],
+  loader: { '.json': 'json' },
+  define: { 'process.env.NODE_ENV': '"production"' }
+})
 
 const html = read('src/template.html')
 for (const page of ['index', 'shapes', 'houses', 'notes', 'studio']) {

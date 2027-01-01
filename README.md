@@ -16,7 +16,7 @@ npm test         # geometry, content, and 50-locale checks
 npm start        # http://localhost:8080
 ```
 
-No runtime dependencies beyond Node 18+ (build and tests) and Python 3 (local static server). No analytics, external fonts, API keys, or photo uploads. All page links are relative.
+Build dependencies are installed with `npm install`; Python 3 is used only for the local static server. The deployed app has no backend, analytics, external fonts, API keys, or photo upload endpoint. MediaPipe, Three.js, FreeSewing, WASM and model assets are bundled and served from the same GitHub Pages origin.
 
 ## Deploy (GitHub Pages · 方案一)
 
@@ -38,6 +38,9 @@ No runtime dependencies beyond Node 18+ (build and tests) and Python 3 (local st
 |------|------|
 | `src/data/` | Editorial source data (atlas, houses, languages, technical copy) |
 | `src/client/` | Application logic and styles (`app.js`, `studio.js`, `i18n.js`, …) |
+| `src/client/scan-core.js` | Pure silhouette, calibration, measurement and classification functions |
+| `src/scan/` | Bundled local MediaPipe, Three.js and FreeSewing workbench |
+| `assets/models/` | Self-hosted pose model; MediaPipe WASM is copied from npm |
 | `src/template.html` | Shared HTML shell for all pages |
 | `assets/images/` | Illustrations and Chinese posters (copied into `dist/` on build) |
 | `scripts/build.mjs` | Assembles `dist/content.js`, `dist/languages.js`, HTML, and assets |
@@ -48,17 +51,21 @@ Edit copy in `src/data/`, UI in `src/client/`, then `npm run check` before commi
 
 ## Studio
 
-Use a single full-length frontal JPEG, PNG or WebP under 20 MB on a plain contrasting backdrop. A row-by-row background difference heuristic proposes three lines. Drag endpoints to refine the lines. Five relative outlines are suggested; petite, tall and full-curve profiles can be selected separately. No biometric identification, height or circumference inference. Clothing, light and posture affect results. Classification thresholds are editorial heuristics without population validation. A language switch clears the photo and transfers form values through sessionStorage for one reload.
+The local workbench accepts 3–6 full-length JPEG, PNG or WebP photos: front, right side and back are required; left and 45° views are optional. Enter measured height and include A4 paper at the same depth as the body. MediaPipe checks framing and pose; a worker extracts silhouettes, combines front width and side depth, and estimates measurements with confidence ranges. A Three.js parametric avatar visualises the result. Photos stay in memory, EXIF is discarded by Canvas decoding, and nothing is uploaded or persisted.
 
-输入实测值后绘制松紧腰半圆裙或全圆裙。裙口为腰臀围较大者加穿脱松量。两片净样加腰头，无缝份。打印验证五厘米方框，试做坯布样衣后再裁正式面料。  
-The opening equals max(waist, hip) plus pull-on ease. Two 90 or 180 degree sectors give radius opening / π or opening / (2π). SVG at physical scale, no allowances. Check 5 cm calibration square and fit a toile before cutting. Other garments have adjustment diagrams only. Poster originals are Chinese; corresponding editorial entries are bilingual.
+这是 **Beta 估算工具，不是专业人体扫描仪**。衣物、镜头、姿势和标定会造成数厘米误差。胸、腰、臀、肩宽和后腰节长必须由用户确认，所有纸样都应先制作坯布样衣。
+
+The pattern interface provides circle/A-line/pencil skirts, a bodice block, basic dress, trouser block, unlined jacket and basic coat. FreeSewing powers the circle skirt, pencil skirt, bodice and trouser adapters; additional base blocks use local geometry. Output includes 1:1 SVG, A4/Letter tiled printing and measurement JSON.
 
 ## Generated bundles
 
 - `dist/content.js` — profiles, houses, notes (from `src/data/*.json` / `*.txt`)
 - `dist/languages.js` — fifty UI locales
 - `dist/technical.js` — extended translations (six locales)
-- `dist/studio.js` — silhouette estimation, skirt SVG
+- `dist/scan-workbench.js` — bundled local vision, 3D and pattern workbench
+- `dist/scan-core.js`, `dist/scan-worker.js` — local measurement engine and worker
+- `dist/models/` — same-origin MediaPipe WASM and pose model
+- `dist/studio.js` — studio entry plus backwards-compatible geometry functions
 - `dist/fig.js` — schematic alteration diagrams
 - `dist/app.js`, `dist/style.css` — layout and navigation
 

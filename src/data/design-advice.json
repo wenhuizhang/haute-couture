@@ -1,0 +1,34 @@
+{
+  "petite": {
+    "zh": ["提高视觉腰线，减少过长分割。", "短外套、及膝裙和同色纵向线条。", "先校正背长，再决定总衣长。"],
+    "en": ["Raise the visual waist and avoid overlong sections.", "Short jackets, knee-length skirts and tonal vertical lines.", "Correct back-waist length before overall length."]
+  },
+  "pear": {
+    "zh": ["先按臀围选版，再把腰臀差分配给省道和侧缝。", "肩部结构、A 字裙和顺直裤线可平衡比例。", "试衣时检查裙裤是否从臀部向上窜。"],
+    "en": ["Fit the hips first, then distribute waist suppression.", "Structured shoulders, A-line skirts and straight trousers balance proportions.", "Check whether skirts or trousers ride upward from the hips."]
+  },
+  "apple": {
+    "zh": ["先保证腹部围度，再补足前衣长。", "柔软直线外套、开襟和低对比纵向分割。", "检查扣位放射纹和前摆上翘。"],
+    "en": ["Secure abdominal ease before adding front length.", "Soft straight jackets, open fronts and low-contrast vertical seams.", "Check button drag lines and a rising front hem."]
+  },
+  "hourglass": {
+    "zh": ["用公主线或省道分配胸腰差，避免只收侧缝。", "强调自然腰位，裙摆留足步幅。", "胸点、腰线和里布松量需要单独复核。"],
+    "en": ["Use princess seams or darts rather than side seams alone.", "Keep the natural waist and enough hem sweep.", "Verify bust apex, waistline and lining ease separately."]
+  },
+  "straight": {
+    "zh": ["用结构和层次建立轮廓，不必过度收腰。", "直身西装、腰带内搭和材质对比。", "抬臂检查后背活动量。"],
+    "en": ["Build shape through structure and layers without excessive suppression.", "Straight tailoring, an inner belt and textile contrast.", "Raise the arms to verify back ease."]
+  },
+  "broad-shoulder": {
+    "zh": ["降低袖山或采用落肩，裤裙下摆增加对应宽度。", "避免肩端过硬的厚垫肩。", "环抱动作检查后背和袖窿。"],
+    "en": ["Lower the sleeve cap or use a dropped shoulder and add lower-body width.", "Avoid rigid heavy shoulder pads.", "Use a self-hug test for back and armhole ease."]
+  },
+  "tall": {
+    "zh": ["分别调整背长、袖长和腰下长度，不要只放大整版。", "长大衣、分段配色和较大细节比例。", "确认口袋、开衩和腰带高度。"],
+    "en": ["Adjust torso, sleeve and below-waist lengths separately.", "Long coats, segmented colour and larger-scale details.", "Confirm pocket, vent and belt heights."]
+  },
+  "full-curves": {
+    "zh": ["按上胸围选肩颈框架，再做胸部增量。", "稳定交叠量、支撑领边和有垂感的弹力面料。", "坐下和前倾检查领口覆盖。"],
+    "en": ["Choose the shoulder frame from high bust, then add full-bust volume.", "Stable overlap, supported necklines and draping stretch cloth.", "Sit and lean forward to verify coverage."]
+  }
+}
