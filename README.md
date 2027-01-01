@@ -68,6 +68,7 @@ The pattern interface provides circle/A-line/pencil skirts, a bodice block, basi
 - `dist/studio.js` — studio entry plus backwards-compatible geometry functions
 - `dist/fig.js` — schematic alteration diagrams
 - `dist/app.js`, `dist/style.css` — layout and navigation
+- `dist/spin.js` — 3D turntable for figures, posters and fabric swatches (hover turns, click holds or resumes)
 
 Independent educational project. No affiliation with featured houses.
 

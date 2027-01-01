@@ -1195,16 +1195,7 @@ body[data-page="index"] .hero .trio::before {
 
 body[data-page="index"] .trio .person {
     align-self: end;
-    filter: saturate(.7) contrast(1.06);
-    transition: transform .45s cubic-bezier(.2, .8, .2, 1)
-}
-
-body[data-page="index"] .trio:hover .person:first-child {
-    transform: translateX(-3%)
-}
-
-body[data-page="index"] .trio:hover .person:last-child {
-    transform: translateX(3%)
+    filter: saturate(.7) contrast(1.06)
 }
 
 body[data-page="index"] .atelier-path {
@@ -1268,11 +1259,10 @@ body[data-page="index"] .grid a:hover {
 }
 
 body[data-page="index"] .grid .person {
-    transition: transform .4s ease, filter .4s ease
+    transition: filter .4s ease
 }
 
 body[data-page="index"] .grid a:hover .person {
-    transform: scale(1.025);
     filter: contrast(1.08)
 }
 
@@ -1332,6 +1322,80 @@ footer {
         display: block;
         margin-bottom: 18px
     }
+}
+
+/* Turntable pictures (spin.js): the transform is driven per frame from script. */
+[data-spin] {
+    transition: none !important;
+    will-change: transform
+}
+
+.poster {
+    margin: 0
+}
+
+.poster img {
+    display: block
+}
+
+.poster a {
+    display: inline-block;
+    margin-top: 10px;
+    font-size: 12px;
+    letter-spacing: .06em;
+    color: var(--wine)
+}
+
+html.spin-hover,
+html.spin-hover * {
+    cursor: none !important
+}
+
+.spin-cursor {
+    position: fixed;
+    z-index: 400;
+    left: 0;
+    top: 0;
+    display: grid;
+    place-items: center;
+    width: 76px;
+    height: 76px;
+    margin: -38px 0 0 -38px;
+    border: 1px solid #fff9;
+    border-radius: 50%;
+    color: #fff;
+    background: #68182dd9;
+    box-shadow: 0 10px 30px #1713123d;
+    pointer-events: none;
+    opacity: 0;
+    transform: scale(.18);
+    transition: transform .28s cubic-bezier(.2, .8, .2, 1), opacity .2s ease, background .2s ease
+}
+
+.spin-cursor.on {
+    opacity: 1;
+    transform: scale(1)
+}
+
+/* Two bars while turning (click holds), a triangle while held (click resumes). */
+.spin-cursor::before {
+    content: "";
+    width: 5px;
+    height: 16px;
+    border-inline: 5px solid currentColor
+}
+
+.spin-cursor[data-state="frozen"] {
+    background: #171312d9
+}
+
+.spin-cursor[data-state="frozen"]::before {
+    width: 0;
+    height: 0;
+    margin-left: 4px;
+    border-style: solid;
+    border-width: 9px 0 9px 15px;
+    border-color: transparent transparent transparent currentColor
 }
 
 /* Local multi-view fitting workbench */
