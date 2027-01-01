@@ -528,10 +528,12 @@ meter {
 }
 
 .lang-title {
-    text-transform: uppercase
+    text-transform: uppercase;
+    white-space: nowrap
 }
 
 .lang-meta {
+    white-space: nowrap;
     margin-inline-start: auto;
     margin-inline-end: 6px;
     font-size: 10px;

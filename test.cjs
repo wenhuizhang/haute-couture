@@ -38,7 +38,11 @@ assert.equal(codes.length,50)
 for(const code of codes){
  vm.runInNewContext(dict+`
  assert.equal(lang,code)
- if(extra){assert.equal(L.length,35);assert.ok(L.every(Boolean));assert.equal(tr('','Waist'),L[21]);assert.equal(translatedAtlas()[7][0],L[17])}
+ if(extra){assert.equal(L.length,36);assert.ok(L.every(Boolean));assert.equal(tr('','Waist'),L[21]);assert.equal(translatedAtlas()[7][0],L[17])
+  // Every navigation label and the home hero must come from the local dictionary, never fall back to English.
+  const nav=['Fitting room','Body shapes','Pattern','Fabrics','Color','Houses']
+  assert.deepEqual(tr('',nav),[L[6],L[3],L[5],L[30],L[35],L[4]])
+  for(const s of ['Design from the body','Enter fitting room','Fabrics & materials','Color atelier'])assert.notEqual(tr('',s),s)}
  if(tech){assert.equal(tech.length,32);assert.equal(book.length,34);assert.equal(look.length,52);assert.ok(tech.every(Boolean))}
  `,{assert,code,URLSearchParams,location:{search:'?lang='+code},document:{documentElement:{}}})
 }
@@ -50,5 +54,7 @@ assert.ok(fs.existsSync('dist/models/mediapipe/wasm/vision_wasm_internal.wasm'))
 const html=fs.readFileSync('dist/studio.html','utf8')
 assert.ok(html.includes("worker-src 'self' blob:"))
 assert.ok(html.includes('scan-workbench.js'))
+assert.match(html,/href="style\.css\?v=[0-9a-f]{10}"/)
+assert.match(html,/src="app\.js\?v=[0-9a-f]{10}"/)
 for(const token of ['Circle Skirt','Pencil Skirt','Body Block','Trouser Block'])assert.ok(fs.readFileSync('dist/scan-workbench.js','utf8').includes(token))
 console.log('Local model, CSP, worker and pattern bundle passed')

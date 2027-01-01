@@ -13,6 +13,9 @@ function person(i) { return '<div class="person" role="img" aria-label="' + D[i]
 function swatches(s) { return '<div class="sw">' + s.split(' ').map(c => '<i style="background:#' + c + '"></i><small>#' + c + '</small>').join('') + '</div>' }
 function grid() { return '<div class="grid">' + D.map((r, i) => '<a href="' + url(2, i) + '">' + person(i) + '<b>0' + (i + 1) + '　' + r[0] + ' ↗</b><p>' + r[2] + '</p></a>').join('') + '</div>' }
 function title(k, h, p) { return '<small>' + k + '</small><h1>' + h + '</h1><p>' + p + '</p>' }
+// Editorial copy on the fabric and colour pages. Strings without a local
+// dictionary entry are registered for the optional "translate details" bar.
+function P(zh, en) { const shown = T(zh, en); if (extra && shown === en) pageText.push(en); return shown }
 let id = Number(params.get('i')); if (!D[id]) id = 0
 document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : lang; document.title = (page ? names[page] + ' — ' : '') + 'Haute Couture'
 $('header').innerHTML = '<a class="logo" href="' + url(0) + '">Haute Couture</a><nav>' + names.slice(1).map((n, i) => '<a class="' + (i + 1 === page ? 'on' : '') + '" href="' + url(i + 1) + '">' + n + '</a>').join('') + '</nav>'
@@ -150,16 +153,16 @@ if (page === 3) {
 }
 if (page === 4) {
     const textiles = [
-        ['silk', '01', T('真丝缎', 'Silk satin'), T('高光泽 · 高垂坠', 'High lustre · Fluid drape'), T('表面光滑、悬垂性强，适合斜裁礼服和垂褶设计。针孔、水痕较明显，裁剪时需使用细针。', 'A smooth, fluid fabric for bias-cut gowns and draped designs. Needle marks and water spots show easily, so use a fine needle.'), 'light'],
-        ['wool', '02', T('精纺羊毛', 'Worsted wool'), T('挺括 · 回弹性好', 'Crisp · Resilient'), T('纱线细密、表面平整，蒸汽整烫后容易塑形，常用于西装、裤装和结构型连衣裙。', 'Finely spun with a smooth face. It responds well to steam shaping and is widely used for suits, trousers and structured dresses.'), 'tailoring'],
-        ['tweed', '03', T('粗花呢', 'Tweed'), T('纹理明显 · 结构感强', 'Textured · Structured'), T('织纹较松、厚度较高，通常需要粘合衬或里布稳定。毛边也可保留为装饰。', 'A thicker, often open weave that usually needs interfacing or lining for stability. Fringed edges can be used decoratively.'), 'tailoring'],
-        ['linen', '04', T('亚麻布', 'Linen'), T('透气 · 易产生折痕', 'Breathable · Creases easily'), T('吸湿透气、轮廓清爽，穿着后会形成自然折痕。裁剪前应先水洗或蒸汽预缩。', 'Breathable and crisp with natural wear creases. Wash or steam-shrink the fabric before cutting.'), 'natural'],
-        ['velvet', '05', T('丝绒', 'Velvet'), T('有绒毛方向 · 光泽深邃', 'Directional pile · Rich depth'), T('绒毛方向会改变颜色深浅，所有裁片必须同向排料；整烫时使用针板，避免压平绒面。', 'The pile changes the apparent color, so every piece must face the same direction. Use a needle board to avoid crushing it while pressing.'), 'luxury'],
-        ['organza', '06', T('欧根纱', 'Organza'), T('透明 · 轻薄挺括', 'Sheer · Light and crisp'), T('重量轻但支撑力强，适合蓬松袖、裙撑和透明叠层。缝份可见，内部处理必须整洁。', 'Lightweight but crisp, making it useful for full sleeves, underskirts and sheer layers. Visible seam allowances require clean finishing.'), 'light'],
-        ['denim', '07', T('牛仔布（丹宁）', 'Denim'), T('耐磨 · 随穿着塑形', 'Durable · Moulds with wear'), T('斜纹结构结实，克重越高越挺。厚料应减少多层交叠，并根据克重选择牛仔针。', 'A durable twill that becomes firmer as fabric weight increases. Reduce bulky intersections and choose a denim needle to match the weight.'), 'utility'],
-        ['leather', '08', T('皮革', 'Leather'), T('有记忆性 · 针孔不可逆', 'Shape memory · Permanent holes'), T('不会像布料一样自行恢复，针孔也无法消失。纸样和缝线位置必须在正式裁剪前确认。', 'Unlike woven cloth, leather does not recover from needle holes. Confirm the pattern and seam placement before cutting.'), 'luxury']
+        ['silk', '01', P('真丝缎', 'Silk satin'), P('高光泽 · 高垂坠', 'High lustre · Fluid drape'), P('表面光滑、悬垂性强，适合斜裁礼服和垂褶设计。针孔、水痕较明显，裁剪时需使用细针。', 'A smooth, fluid fabric for bias-cut gowns and draped designs. Needle marks and water spots show easily, so use a fine needle.'), 'light'],
+        ['wool', '02', P('精纺羊毛', 'Worsted wool'), P('挺括 · 回弹性好', 'Crisp · Resilient'), P('纱线细密、表面平整，蒸汽整烫后容易塑形，常用于西装、裤装和结构型连衣裙。', 'Finely spun with a smooth face. It responds well to steam shaping and is widely used for suits, trousers and structured dresses.'), 'tailoring'],
+        ['tweed', '03', P('粗花呢', 'Tweed'), P('纹理明显 · 结构感强', 'Textured · Structured'), P('织纹较松、厚度较高，通常需要粘合衬或里布稳定。毛边也可保留为装饰。', 'A thicker, often open weave that usually needs interfacing or lining for stability. Fringed edges can be used decoratively.'), 'tailoring'],
+        ['linen', '04', P('亚麻布', 'Linen'), P('透气 · 易产生折痕', 'Breathable · Creases easily'), P('吸湿透气、轮廓清爽，穿着后会形成自然折痕。裁剪前应先水洗或蒸汽预缩。', 'Breathable and crisp with natural wear creases. Wash or steam-shrink the fabric before cutting.'), 'natural'],
+        ['velvet', '05', P('丝绒', 'Velvet'), P('有绒毛方向 · 光泽深邃', 'Directional pile · Rich depth'), P('绒毛方向会改变颜色深浅，所有裁片必须同向排料；整烫时使用针板，避免压平绒面。', 'The pile changes the apparent color, so every piece must face the same direction. Use a needle board to avoid crushing it while pressing.'), 'luxury'],
+        ['organza', '06', P('欧根纱', 'Organza'), P('透明 · 轻薄挺括', 'Sheer · Light and crisp'), P('重量轻但支撑力强，适合蓬松袖、裙撑和透明叠层。缝份可见，内部处理必须整洁。', 'Lightweight but crisp, making it useful for full sleeves, underskirts and sheer layers. Visible seam allowances require clean finishing.'), 'light'],
+        ['denim', '07', P('牛仔布（丹宁）', 'Denim'), P('耐磨 · 随穿着塑形', 'Durable · Moulds with wear'), P('斜纹结构结实，克重越高越挺。厚料应减少多层交叠，并根据克重选择牛仔针。', 'A durable twill that becomes firmer as fabric weight increases. Reduce bulky intersections and choose a denim needle to match the weight.'), 'utility'],
+        ['leather', '08', P('皮革', 'Leather'), P('有记忆性 · 针孔不可逆', 'Shape memory · Permanent holes'), P('不会像布料一样自行恢复，针孔也无法消失。纸样和缝线位置必须在正式裁剪前确认。', 'Unlike woven cloth, leather does not recover from needle holes. Confirm the pattern and seam placement before cutting.'), 'luxury']
     ]
-    main.innerHTML = title('04  /  FABRIC MATERIALS', T('布料材质', 'Fabrics & materials'), T('了解垂坠性、回弹性、克重和表面结构，再为纸样选择合适的布料。', 'Understand drape, recovery, weight and surface structure before matching fabric to a pattern.')) +
+    main.innerHTML = title('04  /  FABRIC MATERIALS', P('布料材质', 'Fabrics & materials'), P('了解垂坠性、回弹性、克重和表面结构，再为纸样选择合适的布料。', 'Understand drape, recovery, weight and surface structure before matching fabric to a pattern.')) +
         '<div class="material-filter" role="group" aria-label="' + T('筛选布料', 'Filter fabrics') + '"><button class="on" data-filter="all">' + T('全部', 'All') + '</button><button data-filter="light">' + T('轻薄面料', 'Lightweight') + '</button><button data-filter="tailoring">' + T('西装面料', 'Tailoring') + '</button><button data-filter="natural">' + T('天然纤维', 'Natural fibre') + '</button><button data-filter="luxury">' + T('特殊质感', 'Special surfaces') + '</button><button data-filter="utility">' + T('耐用面料', 'Utility') + '</button></div>' +
         '<section class="texture-grid">' + textiles.map(([texture, no, name, trait, note, group]) => '<article data-group="' + group + '"><div class="texture-sample texture-' + texture + '"><span>' + no + '</span></div><small>' + trait + '</small><h2>' + name + '</h2><p>' + note + '</p></article>').join('') + '</section>'
     document.querySelectorAll('.material-filter button').forEach(button => button.onclick = () => {
@@ -169,16 +172,16 @@ if (page === 4) {
 }
 if (page === 5) {
     const palettes = [
-        [T('酒红工坊', 'Burgundy atelier'), '64172c a85c65 d8b0a6 f2e6d8 2a2020'],
-        [T('午夜剪裁', 'Midnight tailoring'), '111827 26354a 667085 b8c1cc f4f1eb'],
-        [T('矿物中性', 'Mineral neutrals'), '312f2c 736d63 aaa296 d8d0c3 f5f0e8'],
-        [T('花园粉彩', 'Garden pastels'), '7f9b86 bbc9ad e8d8b7 d8a6a6 8b6072'],
-        [T('珠宝色', 'Jewel tones'), '173f35 126e62 204b7a 5b2b66 b58b2a'],
-        [T('高定黑白', 'Couture monochrome'), '0c0c0d 424245 8c8b88 d9d6d0 faf8f3']
+        [P('酒红工坊', 'Burgundy atelier'), '64172c a85c65 d8b0a6 f2e6d8 2a2020'],
+        [P('午夜剪裁', 'Midnight tailoring'), '111827 26354a 667085 b8c1cc f4f1eb'],
+        [P('矿物中性', 'Mineral neutrals'), '312f2c 736d63 aaa296 d8d0c3 f5f0e8'],
+        [P('花园粉彩', 'Garden pastels'), '7f9b86 bbc9ad e8d8b7 d8a6a6 8b6072'],
+        [P('珠宝色', 'Jewel tones'), '173f35 126e62 204b7a 5b2b66 b58b2a'],
+        [P('高定黑白', 'Couture monochrome'), '0c0c0d 424245 8c8b88 d9d6d0 faf8f3']
     ]
     const paletteHtml = palettes.map(([name, colors], index) => '<article><small>0' + (index + 1) + '</small><h3>' + name + '</h3><div class="palette-strip">' + colors.split(' ').map(color => '<button style="--color:#' + color + '" data-color="#' + color + '" aria-label="#' + color + '"><span>#' + color.toUpperCase() + '</span></button>').join('') + '</div></article>').join('')
-    main.innerHTML = title('05  /  COLOR ATELIER', T('颜色工作间', 'Color atelier'), T('从主色出发，观察明度、冷暖与对比，而不是孤立地选择一个色号。', 'Start with a key color and read value, temperature and contrast rather than choosing a swatch in isolation.')) +
-        '<section class="color-lab"><div><small>' + T('选择主色', 'Choose a key color') + '</small><h2 id="color-value">#64172C</h2><input id="color-picker" type="color" value="#64172c" aria-label="' + T('选择颜色', 'Choose color') + '"></div><div class="color-preview" id="color-preview"><span>' + T('主色', 'Key') + '</span><span>' + T('柔和', 'Soft') + '</span><span>' + T('深调', 'Deep') + '</span><span>' + T('反差', 'Contrast') + '</span></div></section>' +
+    main.innerHTML = title('05  /  COLOR ATELIER', P('颜色工作间', 'Color atelier'), P('从主色出发，观察明度、冷暖与对比，而不是孤立地选择一个色号。', 'Start with a key color and read value, temperature and contrast rather than choosing a swatch in isolation.')) +
+        '<section class="color-lab"><div><small>' + P('选择主色', 'Choose a key color') + '</small><h2 id="color-value">#64172C</h2><input id="color-picker" type="color" value="#64172c" aria-label="' + T('选择颜色', 'Choose color') + '"></div><div class="color-preview" id="color-preview"><span>' + P('主色', 'Key') + '</span><span>' + P('柔和', 'Soft') + '</span><span>' + P('深调', 'Deep') + '</span><span>' + P('反差', 'Contrast') + '</span></div></section>' +
         '<section class="palette-gallery">' + paletteHtml + '</section>'
     const clamp = value => Math.max(0, Math.min(255, value))
     const renderColor = hex => {

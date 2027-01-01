@@ -6,6 +6,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { createHash } from 'node:crypto'
 import { build as bundle } from 'esbuild'
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..')
@@ -81,7 +82,14 @@ await bundle({
   define: { 'process.env.NODE_ENV': '"production"' }
 })
 
-const html = read('src/template.html')
+// GitHub Pages caches assets for ten minutes. A content hash in each asset URL
+// makes a plain reload pick up new CSS and JS as soon as the HTML is fresh.
+const assetVersion = (file) =>
+  createHash('sha256').update(fs.readFileSync(path.join(dist, file))).digest('hex').slice(0, 10)
+const html = read('src/template.html').replace(
+  /\b(href|src)="([\w.-]+\.(?:css|js))"/g,
+  (_, attr, file) => `${attr}="${file}?v=${assetVersion(file)}"`
+)
 for (const page of ['index', 'studio', 'shapes', 'notes', 'textures', 'colors', 'houses']) {
   fs.writeFileSync(path.join(dist, `${page}.html`), html)
 }

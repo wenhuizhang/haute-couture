@@ -90,6 +90,46 @@ test('language menu opens above the backdrop and switches language', async ({ pa
   await expect(page.locator('#lang-panel')).toBeHidden()
 })
 
+test('choosing a dictionary language translates the navigation and home hero', async ({ page }) => {
+  await page.goto('/index.html?lang=zh')
+  await page.locator('#lang').click()
+  // Right-to-left names keep the same row layout as every other language.
+  const row = page.locator('#options button[lang="ug"]')
+  const name = await row.locator('.lang-name bdi').boundingBox()
+  const code = await row.locator('.lang-code').boundingBox()
+  expect(name.x).toBeLessThan(code.x)
+  await page.locator('#options button[lang="fr"]').click()
+  await expect(page).toHaveURL(/lang=fr/)
+  await expect(page.locator('header nav a')).toHaveText([
+    'Essayage', 'Silhouettes', 'Carnet de coupe', 'Tissu', 'Couleur', 'Maisons'
+  ])
+  await expect(page.locator('.hero h1')).toHaveText('Sur mesure')
+  await expect(page.locator('.hero')).not.toContainText('Design from the body')
+  await expect(page.locator('.atelier-path b')).toHaveText([
+    'Essayage', 'Silhouettes', 'Carnet de coupe', 'Tissu', 'Couleur', 'Maisons'
+  ])
+  await page.locator('#lang').click()
+  await expect(page.locator('.lang-title')).toHaveText('Languages')
+  await expect(page.locator('#lang-meta')).toHaveText('50 / 50')
+})
+
+test('fabric page offers optional translation of its editorial copy', async ({ page }) => {
+  let requests = 0
+  await page.route('https://translate.googleapis.com/**', async route => {
+    requests++
+    const lines = new URL(route.request().url()).searchParams.get('q').split('\n')
+    await route.fulfill({ json: [lines.map((line, i) => ['[fr] ' + line + (i < lines.length - 1 ? '\n' : '')])] })
+  })
+  await page.goto('/textures.html?lang=fr')
+  await expect(page.locator('main h1')).toHaveText('Tissu')
+  await expect(page.locator('.texture-grid h2').first()).toHaveText('Silk satin')
+  await page.locator('details.translate summary').click()
+  await page.locator('#online').click()
+  await expect(page.locator('.texture-grid h2').first()).toHaveText('[fr] Silk satin')
+  await expect(page.locator('.texture-grid p').last()).toContainText('[fr] Unlike woven cloth')
+  expect(requests).toBeGreaterThan(0)
+})
+
 test('atelier navigation follows the six-step order', async ({ page }) => {
   await page.goto('/index.html?lang=zh')
   await expect(page.locator('header nav a')).toHaveText([
