@@ -5,6 +5,7 @@ import { Penelope } from '@freesewing/penelope'
 import { Bella } from '@freesewing/bella'
 import { Titan } from '@freesewing/titan'
 import adviceData from '../data/design-advice.json'
+import { mountDrape } from './drape-studio.js'
 
 const core = globalThis.ScanCore
 const runtime = () => globalThis.FormStyleRuntime || {}
@@ -545,7 +546,8 @@ function mount() {
       <h3>04–05 · ${text('近似 3D、尺寸与建议', 'Approximate 3D, measurements and advice')}</h3>
       <div class="scan-results"><div><div class="avatar-toolbar"><button type="button" data-avatar-view="0">${text('正面', 'Front')}</button><button type="button" data-avatar-view="${Math.PI / 2}">${text('侧面', 'Side')}</button><button type="button" data-avatar-view="${Math.PI}">${text('背面', 'Back')}</button><label><input id="avatar-wire" type="checkbox"> ${text('线框', 'Wireframe')}</label></div><div id="avatar-view" class="avatar-view" aria-label="${text('近似 3D 人体', 'Approximate 3D body')}"></div></div>
       <div><div id="body-classification" class="advice-panel"></div><div id="measurement-editor" class="measurement-editor"></div>
-      <button type="button" id="confirm-key">${text('确认关键尺寸', 'Confirm critical measurements')}</button></div></div>
+      <button type="button" id="confirm-key">${text('确认关键尺寸', 'Confirm critical measurements')}</button>
+      <button type="button" id="open-drape">${text('在 3D 试衣中试穿', 'Try garments on in 3D')} →</button></div></div>
     </section>
     <section class="scan-card" id="pattern-step" hidden>
       <h3>06 · ${text('基础纸样生成', 'Base pattern generation')}</h3>
@@ -590,12 +592,44 @@ function mount() {
   updateScanActions()
 }
 
-globalThis.ScanWorkbench = { mount, state }
+// Switches between the photo workbench and the 3D fitting room. The 3D room
+// is only built the first time it is shown, so its canvas has a real size.
+let drape = null
+function showTool(tool, useProfile) {
+  const scanHost = document.querySelector('#scan-app'), drapeHost = document.querySelector('#drape-app')
+  if (!scanHost || !drapeHost) return
+  const three = tool === '3d'
+  scanHost.hidden = three; drapeHost.hidden = !three
+  document.querySelectorAll('[data-tool]').forEach(tab => {
+    const on = (tab.dataset.tool === '3d') === three
+    tab.classList.toggle('on', on); tab.setAttribute('aria-selected', on)
+  })
+  if (!three) return
+  if (!drape) drape = mountDrape(drapeHost, { state })
+  drape?.offerScan()
+  if (useProfile) drape?.useScan()
+}
+function mountTools() {
+  mount()
+  document.querySelectorAll('[data-tool]').forEach(tab => {
+    tab.onclick = () => {
+      showTool(tab.dataset.tool)
+      // Bring the 3D stage into view: the cloth only falls while it is on screen.
+      if (tab.dataset.tool === '3d') tab.parentElement.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }
+  })
+  const open = document.querySelector('#open-drape')
+  if (open) open.onclick = () => { showTool('3d', true); document.querySelector('.tool-switch')?.scrollIntoView({ behavior: 'smooth', block: 'start' }) }
+  if (new URLSearchParams(location.search).get('tool') === '3d') showTool('3d')
+}
+
+globalThis.ScanWorkbench = { mount, state, showTool, get drape() { return drape } }
 addEventListener('beforeunload', () => {
   cancelAnalysis()
   clearAvatar()
+  drape?.dispose()
   state.pose?.close?.()
   if (state.patternUrl) URL.revokeObjectURL(state.patternUrl)
 })
-if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount)
-else mount()
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountTools)
+else mountTools()

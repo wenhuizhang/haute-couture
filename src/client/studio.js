@@ -32,7 +32,9 @@ function panel(hip, ease, len, full) {
   return { angle, r, R, width: full ? 2 * R : R }
 }
 function studio() {
-  main.innerHTML = title('03  /  LOCAL FITTING ROOM', T('本地多视图量体与纸样', 'Local multi-view fitting & patterns'), T('使用 3–6 张照片、实测身高和 A4 标定生成近似 3D、估算尺寸、设计建议和基础纸样。照片不离开浏览器。', 'Use 3–6 photos, measured height and A4 calibration to build an approximate 3D body, estimated measurements, design advice and base patterns. Photos never leave this browser.')) + '<div id="scan-app"><p class="scan-loading">' + T('正在加载本地量体工具…', 'Loading the local fitting workbench…') + '</p></div>'
+  main.innerHTML = title('03  /  LOCAL FITTING ROOM', T('本地多视图量体与纸样', 'Local multi-view fitting & patterns'), T('使用 3–6 张照片、实测身高和 A4 标定生成近似 3D、估算尺寸、设计建议和基础纸样。照片不离开浏览器。', 'Use 3–6 photos, measured height and A4 calibration to build an approximate 3D body, estimated measurements, design advice and base patterns. Photos never leave this browser.')) +
+    '<div class="tool-switch" role="tablist" aria-label="' + T('工具', 'Tools') + '"><button type="button" role="tab" data-tool="scan" aria-selected="true" class="on">' + T('照片量体与纸样', 'Photo measuring & patterns') + '</button><button type="button" role="tab" data-tool="3d" aria-selected="false">' + T('3D 虚拟试衣', '3D virtual fitting') + '</button></div>' +
+    '<div id="scan-app"><p class="scan-loading">' + T('正在加载本地量体工具…', 'Loading the local fitting workbench…') + '</p></div><div id="drape-app" hidden></div>'
   if (window.ScanWorkbench) window.ScanWorkbench.mount()
   return
   let cache = JSON.parse(sessionStorage.getItem('settings') || 'null'); sessionStorage.removeItem('settings')

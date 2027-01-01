@@ -58,3 +58,47 @@ assert.match(html,/href="style\.css\?v=[0-9a-f]{10}"/)
 assert.match(html,/src="app\.js\?v=[0-9a-f]{10}"/)
 for(const token of ['Circle Skirt','Pencil Skirt','Body Block','Trouser Block'])assert.ok(fs.readFileSync('dist/scan-workbench.js','utf8').includes(token))
 console.log('Local model, CSP, worker and pattern bundle passed')
+
+// 3D fitting core: body model, garments, cloth solver, fit report, flat pattern and export.
+vm.runInNewContext(fs.readFileSync('dist/drape-core.js','utf8')+`
+const C=DrapeCore
+for(const spec of [C.DEFAULT_BODY,{height:155,chest:82,underbust:71,waist:66,hips:88,shoulder:36},{height:165,chest:110,underbust:96,waist:92,hips:116,shoulder:42}]){
+ const body=C.makeBody(spec)
+ for(const level of ['chest','waist','hips'])assert.ok(Math.abs(C.bodyGirth(body,level)-spec[level])<.6,level+' girth follows the measurement')
+ assert.ok(C.bodyMeshes(body).every(m=>m.positions.length%3===0&&m.indices.every(i=>i<m.positions.length/3)))
+}
+const body=C.makeBody(C.DEFAULT_BODY),finite=a=>a.every(Number.isFinite)
+for(const kind of Object.keys(C.GARMENTS)){
+ const cloth=C.buildGarment(body,{kind}),sim=C.createSim(cloth,body,C.FABRICS.wool)
+ assert.ok(cloth.n>500&&cloth.tris.length%3===0&&cloth.cut.length===cloth.n,kind)
+ for(let f=0;f<4;f++)sim.step(1/60,4)
+ assert.ok(finite(cloth.pos),kind+' stays finite')
+ const pinned=[...cloth.pinned.keys()].filter(i=>cloth.pinned[i])
+ assert.ok(pinned.length>0&&pinned.every(i=>cloth.pos[i*3+1]>body.L.crotch),kind+' hangs from the body')
+ const pieces=C.patternPieces(cloth,sim.measure().strain)
+ assert.ok(pieces.length>=1&&pieces.every(p=>p.width>5&&p.height>5&&p.count>=1&&p.bands.length>2),kind+' has flat pieces')
+}
+// Made to measure: the cut girth is the body girth plus the chosen ease.
+const pencil=C.fitReport(C.buildGarment(body,{kind:'pencil',ease:4}),body,C.FABRICS.wool)
+assert.deepEqual(pencil.map(r=>r.level),['waist','hips'])
+assert.ok(Math.abs(pencil[1].ease-4)<1.2&&pencil[1].verdict==='fitted')
+assert.ok(C.fitReport(C.buildGarment(body,{kind:'dress',ease:12}),body,C.FABRICS.wool)[0].ease>C.fitReport(C.buildGarment(body,{kind:'dress',ease:2}),body,C.FABRICS.wool)[0].ease+8)
+// A ready-made S on a larger body is too tight in a woven and merely stretched in a knit, and the cloth shows strain.
+const large={height:168,chest:96,underbust:84,waist:78,hips:102,shoulder:40},wearer=C.makeBody(large)
+const small=C.buildGarment(C.makeBody(C.sizedBody(large,'S')),{kind:'pencil'})
+assert.equal(C.fitReport(small,wearer,C.FABRICS.wool)[1].verdict,'too-tight')
+assert.equal(C.fitReport(small,wearer,C.FABRICS.jersey)[1].verdict,'stretched')
+const tight=C.createSim(small,wearer,C.FABRICS.jersey);for(let f=0;f<6;f++)tight.step(1/60,4)
+const easy=C.createSim(C.buildGarment(wearer,{kind:'pencil'}),wearer,C.FABRICS.jersey);for(let f=0;f<6;f++)easy.step(1/60,4)
+const peak=a=>a.reduce((m,v)=>Math.max(m,v),0)
+assert.ok(peak(tight.measure().strain)>.05&&peak(tight.measure().strain)>peak(easy.measure().strain)*2)
+// A full circle opens flat into two half rings, a half circle into two quarter rings.
+const sector=k=>C.patternPieces(C.buildGarment(body,{kind:k}))[0]
+assert.ok(Math.abs(sector('circle').angle-Math.PI)<.1&&Math.abs(sector('semicircle').angle-Math.PI/2)<.1)
+assert.equal(sector('circle').count,2)
+const obj=C.exportOBJ([{name:'a',positions:new Float32Array([0,0,0,1,0,0,0,1,0]),indices:new Uint32Array([0,1,2])},{name:'b',positions:new Float32Array([0,0,1,1,0,1,0,1,1]),indices:new Uint32Array([0,1,2])}])
+assert.ok(obj.includes('o a')&&obj.includes('f 1 2 3')&&obj.includes('f 4 5 6'))
+`,{assert,Float32Array,Uint32Array,Uint8Array,Int8Array,Int32Array})
+assert.ok(html.includes('drape-core.js'))
+assert.ok(fs.readFileSync('dist/scan-workbench.js','utf8').includes('drape-stage'))
+console.log('3D fitting core passed')

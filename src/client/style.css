@@ -2142,3 +2142,377 @@ article small {
         margin-inline-start: 0
     }
 }
+/* 3D virtual fitting room */
+.tool-switch {
+    display: inline-flex;
+    margin: 6px 0 14px;
+    border: 1px solid var(--wine);
+    border-radius: var(--radius-pill);
+    overflow: hidden;
+    background: #fff
+}
+
+.tool-switch button {
+    padding: 9px 20px;
+    border: 0;
+    font-size: 14px
+}
+
+.tool-switch button.on {
+    color: #fff;
+    background: var(--wine)
+}
+
+#scan-app[hidden],
+#drape-app[hidden],
+.drape [hidden] {
+    display: none !important
+}
+
+.drape {
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+    background: var(--surface);
+    box-shadow: 0 8px 30px #2715190c;
+    overflow: hidden
+}
+
+.drape button,
+.drape select {
+    padding: 6px 12px;
+    border-radius: 8px;
+    background: #fff;
+    font-size: 13px
+}
+
+.drape button.on {
+    color: #fff;
+    border-color: var(--wine);
+    background: var(--wine)
+}
+
+.drape-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--line);
+    background: #f7f1e8
+}
+
+.drape-gap {
+    width: 1px;
+    height: 22px;
+    margin: 0 4px;
+    background: var(--line)
+}
+
+.drape-main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px
+}
+
+.drape-stage {
+    position: relative;
+    min-width: 0;
+    background: radial-gradient(ellipse at 50% 38%, #fffdf9, #eee3d5 78%);
+    touch-action: none;
+    user-select: none
+}
+
+.drape-stage canvas {
+    display: block;
+    width: 100%;
+    max-height: none;
+    cursor: grab
+}
+
+.drape-stage canvas:active {
+    cursor: grabbing
+}
+
+.drape-status,
+.drape-hint,
+.drape-legend {
+    position: absolute;
+    margin: 0;
+    pointer-events: none;
+    font-size: 12px
+}
+
+.drape-status {
+    top: 12px;
+    inset-inline-start: 14px;
+    padding: 3px 10px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-pill);
+    color: var(--wine);
+    background: #fffc
+}
+
+.drape-hint {
+    bottom: 10px;
+    inset-inline: 14px;
+    color: #806e5f;
+    text-align: center
+}
+
+.drape-legend {
+    top: 12px;
+    inset-inline-end: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+    background: #fffd
+}
+
+.drape-legend i {
+    width: 120px;
+    height: 8px;
+    border-radius: 4px
+}
+
+.drape-panel {
+    border-inline-start: 1px solid var(--line);
+    background: #fff
+}
+
+.drape-tabs {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    border-bottom: 1px solid var(--line)
+}
+
+.drape .drape-tabs button {
+    padding: 11px 2px;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+    color: var(--ink-muted, #6d625a);
+    background: transparent
+}
+
+.drape .drape-tabs button.on {
+    border-bottom-color: var(--wine);
+    color: var(--wine);
+    background: transparent;
+    font-weight: 600
+}
+
+.drape-pane {
+    display: grid;
+    gap: 14px;
+    padding: 18px
+}
+
+.drape-field {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 4px 10px;
+    align-items: center;
+    color: var(--ink-muted, #6d625a);
+    font-size: 12px
+}
+
+.drape-field input[type=range],
+.drape-field select {
+    grid-column: 1 / -1;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    accent-color: var(--wine)
+}
+
+.drape-field select {
+    padding: 7px 10px;
+    border: 1px solid var(--line)
+}
+
+.drape-field output {
+    grid-row: 1;
+    grid-column: 2;
+    color: var(--wine);
+    font-variant-numeric: tabular-nums
+}
+
+.drape-field input[type=color] {
+    width: 54px;
+    height: 32px;
+    padding: 2px
+}
+
+.drape-note {
+    margin: 0;
+    color: #806e5f;
+    font-size: 12px;
+    line-height: 1.6
+}
+
+.drape-chips,
+.drape-modes,
+.drape-ways {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px
+}
+
+.drape-swatches {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 6px
+}
+
+.drape .drape-swatches button {
+    aspect-ratio: 1;
+    padding: 0;
+    border-radius: 50%;
+    background: var(--color)
+}
+
+.drape .drape-swatches button.on {
+    outline: 2px solid var(--wine);
+    outline-offset: 2px;
+    background: var(--color)
+}
+
+.drape-ways button {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px
+}
+
+.drape-ways i {
+    width: 14px;
+    height: 14px;
+    border: 1px solid #0002;
+    border-radius: 50%;
+    background: var(--color)
+}
+
+.drape-ways span {
+    margin-inline-start: 2px;
+    opacity: .55
+}
+
+.drape-check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px
+}
+
+.drape-check input {
+    padding: 0
+}
+
+.drape-lower {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    border-top: 1px solid var(--line)
+}
+
+.drape-card {
+    display: grid;
+    align-content: start;
+    gap: 10px;
+    padding: 18px
+}
+
+.drape-card+.drape-card {
+    border-inline-start: 1px solid var(--line)
+}
+
+.drape-card h4 {
+    margin: 0;
+    color: var(--wine);
+    letter-spacing: .06em
+}
+
+.drape-card canvas {
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #fff
+}
+
+.drape-fit {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums
+}
+
+.drape-fit th,
+.drape-fit td {
+    padding: 8px 6px;
+    border-bottom: 1px solid var(--line);
+    text-align: start
+}
+
+.drape .drape-fit tr:first-child {
+    color: inherit;
+    background: transparent
+}
+
+.drape-fit td {
+    white-space: normal
+}
+
+.drape-fit th {
+    color: #806e5f;
+    font-size: 11px;
+    font-weight: 500
+}
+
+.drape-fit td i {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    margin-inline-end: 7px;
+    border-radius: 50%;
+    background: #5a9e80
+}
+
+.drape-fit [data-verdict="too-tight"] td i {
+    background: #bf3a2c
+}
+
+.drape-fit [data-verdict="stretched"] td i {
+    background: #e0a33a
+}
+
+.drape-fit [data-verdict="close"] td i {
+    background: #c9b23f
+}
+
+.drape-fit [data-verdict="relaxed"] td i,
+.drape-fit [data-verdict="loose"] td i {
+    background: #4a6796
+}
+
+#open-drape {
+    margin-inline-start: 8px;
+    border-color: var(--wine)
+}
+
+@media(max-width:900px) {
+
+    .drape-main,
+    .drape-lower {
+        grid-template-columns: 1fr
+    }
+
+    .drape-panel,
+    .drape-card+.drape-card {
+        border-inline-start: 0;
+        border-top: 1px solid var(--line)
+    }
+
+    .drape-hint {
+        display: none
+    }
+}

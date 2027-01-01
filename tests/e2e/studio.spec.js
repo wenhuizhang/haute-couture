@@ -47,6 +47,14 @@ test('three local photos produce editable measurements, 3D and a pattern', async
   await page.locator('#generate-pattern').click()
   await expect(page.locator('#pattern-output svg')).toBeVisible({ timeout: 30_000 })
   await expect(page.locator('#print-tiled')).toBeVisible()
+  // The photo measurements carry over to the 3D fitting room.
+  const chest = Number(await page.locator('#measurement-editor [data-measure="chest"]').inputValue())
+  await page.locator('#open-drape').click()
+  await expect(page.locator('#drape-app')).toBeVisible()
+  await expect(page.locator('#scan-app')).toBeHidden()
+  await expect(page.locator('#drape-preset')).toHaveValue('scan')
+  await expect(page.locator('#drape-body-height')).toHaveValue('165')
+  expect(Math.abs(Number(await page.locator('#drape-body-chest').inputValue()) - Math.min(140, Math.max(70, chest)))).toBeLessThanOrEqual(.5)
   expect(outside).toEqual([])
 })
 

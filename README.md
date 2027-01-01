@@ -39,7 +39,8 @@ Build dependencies are installed with `npm install`; Python 3 is used only for t
 | `src/data/` | Editorial source data (atlas, houses, languages, technical copy) |
 | `src/client/` | Application logic and styles (`app.js`, `studio.js`, `i18n.js`, …) |
 | `src/client/scan-core.js` | Pure silhouette, calibration, measurement and classification functions |
-| `src/scan/` | Bundled local MediaPipe, Three.js and FreeSewing workbench |
+| `src/client/drape-core.js` | Pure 3D fitting engine: parametric body, garments, cloth solver, fit report, flat pattern, OBJ export |
+| `src/scan/` | Bundled local MediaPipe, Three.js and FreeSewing workbench; `drape-studio.js` is the 3D fitting interface |
 | `assets/models/` | Self-hosted pose model; MediaPipe WASM is copied from npm |
 | `src/template.html` | Shared HTML shell for all pages |
 | `assets/images/` | Illustrations, Chinese posters and the `turn-N.webp` turntable sprites (copied into `dist/` on build) |
@@ -59,6 +60,20 @@ The local workbench accepts 3–6 full-length JPEG, PNG or WebP photos: front, r
 
 The pattern interface provides circle/A-line/pencil skirts, a bodice block, basic dress, trouser block, unlined jacket and basic coat. FreeSewing powers the circle skirt, pencil skirt, bodice and trouser adapters; additional base blocks use local geometry. Output includes 1:1 SVG, A4/Letter tiled printing and measurement JSON.
 
+### 3D virtual fitting · 3D 虚拟试衣
+
+The second tab of the fitting room (`studio.html?tool=3d`) is a small cloth-simulation studio in the spirit of 3D garment software. Everything runs in the browser; nothing is uploaded or stored.
+
+- **Avatar 人台** — eight body presets or sliders for height, bust, underbust, waist, hips and shoulder width; photo measurements can be sent over with “Try garments on in 3D”.
+- **Garment 服装** — full and half circle, A-line and pencil skirts, bodice, dress, trousers, jacket and coat; made to measure or a ready-made size XS–XXL; ease, length and flare.
+- **Simulation 模拟** — the garment is cut in 3D, then falls under gravity and collides with the avatar (XPBD particles with stretch, shear, bending and tether constraints). Drag the cloth to pull it; the wind button keeps it moving.
+- **Fabric 面料** — nine presets (silk, wool, tweed, linen, velvet, organza, denim, leather, jersey) with weight, stiffness and stretch sliders.
+- **Fit 合体度** — strain map (how far the cloth is stretched around the body), fit map (distance from cloth to body) and a table of body girth, garment girth and ease at bust, waist and hips.
+- **2D pattern 纸样** — the flat pieces follow every change and are tinted by the 3D strain.
+- **Colorways 配色**, PNG snapshot and OBJ export of garment and avatar (units: cm).
+
+这是示意性的近似模拟：没有布料自碰撞、缝纫与纸样点编辑、多层服装、辅料和印花，人台只有 A 字站姿。合体判断只比较围度，裁剪前仍需制作坯布样衣。
+
 ## Generated bundles
 
 - `dist/content.js` — profiles, houses, notes (from `src/data/*.json` / `*.txt`)
@@ -66,6 +81,7 @@ The pattern interface provides circle/A-line/pencil skirts, a bodice block, basi
 - `dist/technical.js` — extended translations (six locales)
 - `dist/scan-workbench.js` — bundled local vision, 3D and pattern workbench
 - `dist/scan-core.js`, `dist/scan-worker.js` — local measurement engine and worker
+- `dist/drape-core.js` — 3D fitting engine (body, garments, cloth solver, fit report, flat pattern)
 - `dist/models/` — same-origin MediaPipe WASM and pose model
 - `dist/studio.js` — studio entry plus backwards-compatible geometry functions
 - `dist/fig.js` — schematic alteration diagrams
