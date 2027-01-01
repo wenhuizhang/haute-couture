@@ -6,19 +6,24 @@ import { Bella } from '@freesewing/bella'
 import { Titan } from '@freesewing/titan'
 import adviceData from '../data/design-advice.json'
 import { mountDrape } from './drape-studio.js'
+import { text, fill, language, loadWords } from './words.js'
 
 const core = globalThis.ScanCore
 const runtime = () => globalThis.FormStyleRuntime || {}
-const isZh = () => (runtime().lang || document.documentElement.lang).startsWith('zh')
-const text = (zh, en) => isZh() ? zh : en
-const viewDefs = [
-  ['front', '正面', 'Front', true],
-  ['right', '右侧', 'Right side', true],
-  ['back', '背面', 'Back', true],
-  ['left', '左侧', 'Left side', false],
-  ['front45', '前 45°', 'Front 45°', false],
-  ['back45', '后 45°', 'Back 45°', false]
+// The six photo views; the first three are required.
+const viewDefs = () => [
+  ['front', text('正面', 'Front', 'Front view'), true],
+  ['right', text('右侧', 'Right side', 'Right side view'), true],
+  ['back', text('背面', 'Back', 'Back view'), true],
+  ['left', text('左侧', 'Left side', 'Left side view'), false],
+  ['front45', text('前 45°', 'Front 45°', 'Front 45° view'), false],
+  ['back45', text('后 45°', 'Back 45°', 'Back 45° view'), false]
 ]
+// Where a measurement comes from, as named by scan-core.
+const sourceName = source => ({
+  user: text('手动输入', 'entered by hand'), multiview: text('多视图', 'multi-view'), front: text('正面照', 'front photo'),
+  landmarks: text('按身高比例', 'from height'), heuristic: text('经验估算', 'rule of thumb')
+}[source] || source)
 const state = {
   views: new Map(), profile: null, classification: null, pose: null,
   worker: null, jobs: new Map(), renderer: null, scene: null, animation: 0,
@@ -108,13 +113,13 @@ function drawOverlay(canvas, view) {
 }
 
 function statusFor(view) {
-  if (!view) return text('等待照片', 'Waiting')
+  if (!view) return text('等待照片', 'Waiting for a photo')
   if (view.processing) return text('分析中…', 'Analysing…')
-  if (view.error) return text('无法分析', 'Failed')
+  if (view.error) return text('无法分析', 'Could not analyse')
   const q = view.analysis?.quality?.score || 0
   const calibrated = !!view.a4Pixels
-  return (q > .55 ? text('质量通过', 'Quality passed') : text('需检查', 'Check photo')) +
-    ' · ' + (calibrated ? text('已标定', 'Calibrated') : text('需标定 A4', 'Calibrate A4'))
+  return (q > .55 ? text('质量通过', 'Quality passed') : text('需检查', 'Check the photo')) +
+    ' · ' + (calibrated ? text('已标定', 'Calibrated') : text('需标定 A4', 'A4 not calibrated'))
 }
 
 function refreshSlot(type) {
@@ -201,10 +206,7 @@ function updateScanActions() {
   const button = document.querySelector('#build-profile')
   if (button) button.disabled = !ready
   const progress = document.querySelector('#scan-progress')
-  if (progress) progress.textContent = text(
-    `已完成 ${[...state.views.values()].filter(v => v.analysis).length} / 3–6 个视图`,
-    `${[...state.views.values()].filter(v => v.analysis).length} / 3–6 views ready`
-  )
+  if (progress) progress.textContent = fill(text('已完成 {0} / 3–6 个视图', '{0} / 3–6 views ready'), [...state.views.values()].filter(v => v.analysis).length)
   const cancel = document.querySelector('#cancel-analysis')
   if (cancel) cancel.hidden = state.jobs.size === 0
 }
@@ -212,20 +214,20 @@ function updateScanActions() {
 function renderMeasurements(profile) {
   const host = document.querySelector('#measurement-editor')
   const labels = {
-    chest: ['胸围', 'Chest'], underbust: ['下胸围', 'Underbust'], waist: ['腰围', 'Waist'],
-    hips: ['臀围', 'Hips'], highHip: ['高臀围', 'High hip'], neck: ['颈围', 'Neck'],
-    shoulderToShoulder: ['肩宽', 'Shoulder width'], hpsToWaistBack: ['后腰节长', 'Back waist length'],
-    waistToHips: ['腰臀深', 'Waist to hip'], waistToFloor: ['腰至地面', 'Waist to floor'],
-    shoulderToWrist: ['袖长', 'Sleeve length'], upperLeg: ['大腿围', 'Upper leg'],
-    knee: ['膝围', 'Knee'], calf: ['小腿围', 'Calf'], crossSeam: ['裆长', 'Crotch length']
+    chest: text('胸围', 'Bust'), underbust: text('下胸围', 'Underbust'), waist: text('腰围', 'Waist'),
+    hips: text('臀围', 'Hips', 'Hip'), highHip: text('高臀围', 'High hip'), neck: text('颈围', 'Neck', 'Neck girth'),
+    shoulderToShoulder: text('肩宽', 'Shoulder width'), hpsToWaistBack: text('后腰节长', 'Back waist length'),
+    waistToHips: text('腰臀深', 'Waist to hip'), waistToFloor: text('腰至地面', 'Waist to floor'),
+    shoulderToWrist: text('袖长', 'Sleeve length'), upperLeg: text('大腿围', 'Upper leg', 'Thigh girth'),
+    knee: text('膝围', 'Knee', 'Knee girth'), calf: text('小腿围', 'Calf', 'Calf girth'), crossSeam: text('裆长', 'Crotch length')
   }
   host.innerHTML = Object.entries(labels).map(([key, label]) => {
     const m = profile.measurements[key]
     const low = m.confidence < .6
     return `<label class="measure-row ${low ? 'low' : ''}">
-      <span>${label[isZh() ? 0 : 1]}<small>${Math.round(m.confidence * 100)}% · ${m.rangeCm.join('–')} cm · ${esc(m.source)}${m.warning ? ` · ${esc(m.warning)}` : ''}</small></span>
+      <span>${esc(label)}<small>${Math.round(m.confidence * 100)}% · ${m.rangeCm.join('–')} cm · ${esc(sourceName(m.source))}</small></span>
       <input type="number" step="0.1" min="1" max="300" data-measure="${key}" value="${m.valueCm}">
-      <input type="checkbox" data-confirm="${key}" aria-label="${text('确认', 'Confirm')} ${label[isZh() ? 0 : 1]}">
+      <input type="checkbox" data-confirm="${key}" aria-label="${esc(text('确认', 'Confirm'))} ${esc(label)}">
     </label>`
   }).join('')
   host.querySelectorAll('[data-measure]').forEach(input => input.oninput = () => {
@@ -234,6 +236,7 @@ function renderMeasurements(profile) {
       m.valueCm = input.valueAsNumber
       m.valueMm = Math.round(input.valueAsNumber * 10)
       m.source = 'user'
+      input.closest('.measure-row').querySelector('small').textContent = `100% · ${sourceName('user')}`
     }
     document.querySelector(`[data-confirm="${input.dataset.measure}"]`).checked = false
     m.confirmed = false; updatePatternButton()
@@ -247,8 +250,8 @@ function renderMeasurements(profile) {
 function renderAdvice(profile) {
   const c = core.classifyProfile(profile)
   state.classification = c
-  const data = adviceData[c.code] || adviceData.straight
-  const advice = data[isZh() ? 'zh' : 'en']
+  const adviceFor = code => { const data = adviceData[code] || adviceData.straight; return data.en.map((en, i) => text(data.zh[i], en)) }
+  const advice = adviceFor(c.code)
   const atlas = runtime().D || []
   const profileName = atlas[c.index]?.[0] || c.code
   document.querySelector('#body-classification').innerHTML =
@@ -259,7 +262,7 @@ function renderAdvice(profile) {
   document.querySelector('#profile-override').onchange = event => {
     const selected = Number(event.target.value)
     const codes = ['petite', 'pear', 'apple', 'hourglass', 'straight', 'broad-shoulder', 'tall', 'full-curves']
-    const next = adviceData[codes[selected]]?.[isZh() ? 'zh' : 'en'] || advice
+    const next = adviceData[codes[selected]] ? adviceFor(codes[selected]) : advice
     state.classification = { index: selected, code: codes[selected] || c.code, reason: 'manual-override' }
     document.querySelector('#body-classification h3').textContent = atlas[selected]?.[0] || codes[selected]
     document.querySelector('#body-classification ul').innerHTML = next.map(item => `<li>${esc(item)}</li>`).join('')
@@ -470,11 +473,11 @@ async function generatePattern() {
     const patternWidthCm = /cm$/i.test(rawPatternWidth) ? numericPatternWidth : /in$/i.test(rawPatternWidth) ? numericPatternWidth * 2.54 : numericPatternWidth / 10
     const exceedsFabric = Number.isFinite(patternWidthCm) && patternWidthCm > fabricWidth
     const widthMessage = exceedsFabric
-      ? text(`纸样总宽约 ${patternWidthCm.toFixed(0)} cm，超过 ${fabricWidth} cm 面料幅宽；需旋转或分层排料。`, `Pattern spread is about ${patternWidthCm.toFixed(0)} cm, wider than ${fabricWidth} cm fabric; rotate or nest pieces.`)
-      : text(`纸样总宽与 ${fabricWidth} cm 面料幅宽初检通过，裁剪前仍需正式排料。`, `Initial check against ${fabricWidth} cm fabric width passed; make a final marker before cutting.`)
+      ? fill(text('纸样总宽约 {0} cm，超过 {1} cm 面料幅宽；需旋转或分层排料。', 'The pattern is about {0} cm wide, more than the {1} cm fabric width; turn or nest the pieces.'), patternWidthCm.toFixed(0), fabricWidth)
+      : fill(text('纸样总宽与 {0} cm 面料幅宽初检通过，裁剪前仍需正式排料。', 'A first check against the {0} cm fabric width passed; lay the pieces out properly before cutting.'), fabricWidth)
     host.innerHTML = `<div class="pattern-preview">${svg}</div>
       <div class="pattern-warning"><b>${text('生成检查', 'Generation checks')}</b><ul>
-        <li>${text(`缝份 ${sa.toFixed(1)} cm 已写入生成参数。`, `${sa.toFixed(1)} cm seam allowance is included in the generation settings.`)}</li>
+        <li>${fill(text('缝份 {0} cm 已写入生成参数。', 'A seam allowance of {0} cm is included.'), sa.toFixed(1))}</li>
         <li>${exceedsFabric ? '⚠ ' : '✓ '}${widthMessage}</li>
         <li>${text('请按 100% 打印并核对 5 cm 方框；裁剪正料前先制作坯布样衣。', 'Print at 100% and verify the 5 cm square; make a toile before cutting final cloth.')}</li>
       </ul></div>
@@ -527,24 +530,24 @@ function mount() {
         <label>${text('真实身高', 'Measured height')} (cm)<input id="scan-height" type="number" min="120" max="220" step=".1" value="165" required></label>
         <label class="scan-consent"><input id="scan-consent" type="checkbox"> ${text('我同意在本设备内处理照片，并理解尺寸为估算值。', 'I consent to on-device processing and understand measurements are estimates.')}</label>
       </div>
-      <details><summary>${text('拍摄要求', 'Capture requirements')}</summary><p>${text('贴身哑光衣物、自然 A-pose、头脚完整、相机高度和距离不变；A4 纸需与身体处于同一深度平面。', 'Wear close-fitting matte clothing, use a neutral A-pose, keep head and feet visible, and keep camera height/distance fixed. Place A4 paper at the same depth as the body.')}</p></details>
+      <details><summary>${text('拍摄要求', 'Capture requirements')}</summary><p>${text('贴身哑光衣物、自然 A 字站姿、头脚完整、相机高度和距离不变；A4 纸需与身体处于同一深度平面。', 'Wear close-fitting matte clothing, use a neutral A-pose, keep head and feet visible, and keep camera height/distance fixed. Place A4 paper at the same depth as the body.')}</p></details>
     </section>
     <section class="scan-card">
       <div class="scan-section-head"><div><h3>02–03 · ${text('3–6 张照片与 A4 标定', '3–6 photos and A4 calibration')}</h3><p id="scan-progress"></p></div><p id="scan-main-status" role="status"></p></div>
-      <div class="view-grid">${viewDefs.map(([type, zh, en, required]) => `
+      <div class="view-grid">${viewDefs().map(([type, name, required]) => `
         <article class="view-card" data-view="${type}">
-          <div class="view-card-head"><b>${isZh() ? zh : en}${required ? ' *' : ''}</b><button type="button" class="remove-view" hidden aria-label="${text('删除', 'Remove')}">×</button></div>
-          <canvas width="1" height="1" aria-label="${isZh() ? zh : en}"></canvas>
+          <div class="view-card-head"><b>${esc(name)}${required ? ' *' : ''}</b><button type="button" class="remove-view" hidden aria-label="${text('删除', 'Remove')}">×</button></div>
+          <canvas width="1" height="1" aria-label="${esc(name)}"></canvas>
           <label class="view-upload"><input type="file" accept="image/jpeg,image/png,image/webp" hidden>${text('选择照片', 'Choose photo')} ↑</label>
-          <button type="button" class="calibrate" hidden>${text('手工标定 A4', 'Calibrate A4')}</button>
-          <small class="scan-status">${text('等待照片', 'Waiting')}</small>
+          <button type="button" class="calibrate" hidden>${text('手工标定 A4', 'Mark the A4 sheet')}</button>
+          <small class="scan-status">${text('等待照片', 'Waiting for a photo')}</small>
         </article>`).join('')}</div>
       <button type="button" id="cancel-analysis" hidden>${text('取消分析', 'Cancel analysis')}</button>
       <button type="button" class="cta" id="build-profile" disabled>${text('生成尺寸与 3D', 'Build measurements and 3D')} →</button>
     </section>
     <section class="scan-card" id="results-step" hidden>
       <h3>04–05 · ${text('近似 3D、尺寸与建议', 'Approximate 3D, measurements and advice')}</h3>
-      <div class="scan-results"><div><div class="avatar-toolbar"><button type="button" data-avatar-view="0">${text('正面', 'Front')}</button><button type="button" data-avatar-view="${Math.PI / 2}">${text('侧面', 'Side')}</button><button type="button" data-avatar-view="${Math.PI}">${text('背面', 'Back')}</button><label><input id="avatar-wire" type="checkbox"> ${text('线框', 'Wireframe')}</label></div><div id="avatar-view" class="avatar-view" aria-label="${text('近似 3D 人体', 'Approximate 3D body')}"></div></div>
+      <div class="scan-results"><div><div class="avatar-toolbar"><button type="button" data-avatar-view="0">${text('正面', 'Front', 'Front view')}</button><button type="button" data-avatar-view="${Math.PI / 2}">${text('侧面', 'Side', 'Side view')}</button><button type="button" data-avatar-view="${Math.PI}">${text('背面', 'Back', 'Back view')}</button><label><input id="avatar-wire" type="checkbox"> ${text('线框', 'Wireframe')}</label></div><div id="avatar-view" class="avatar-view" aria-label="${text('近似 3D 人体', 'Approximate 3D body')}"></div></div>
       <div><div id="body-classification" class="advice-panel"></div><div id="measurement-editor" class="measurement-editor"></div>
       <button type="button" id="confirm-key">${text('确认关键尺寸', 'Confirm critical measurements')}</button>
       <button type="button" id="open-drape">${text('在 3D 试衣中试穿', 'Try garments on in 3D')} →</button></div></div>
@@ -552,13 +555,13 @@ function mount() {
     <section class="scan-card" id="pattern-step" hidden>
       <h3>06 · ${text('基础纸样生成', 'Base pattern generation')}</h3>
       <div class="pattern-controls">
-        <label>${text('款式', 'Design')}<select id="pattern-kind">
-          <option value="circle">${text('全圆裙', 'Full-circle skirt')}</option><option value="semicircle">${text('半圆裙', 'Half-circle skirt')}</option><option value="pencil">${text('直筒 / 铅笔裙', 'Pencil skirt')}</option>
+        <label>${text('款式', 'Style')}<select id="pattern-kind">
+          <option value="circle">${text('全圆裙', 'Full-circle skirt')}</option><option value="semicircle">${text('半圆裙', 'Half-circle skirt')}</option><option value="pencil">${text('铅笔裙', 'Pencil skirt')}</option>
           <option value="aline">${text('A 字裙', 'A-line skirt')}</option><option value="bodice">${text('基础上衣原型', 'Basic bodice')}</option>
           <option value="dress">${text('基础连衣裙', 'Basic dress')}</option><option value="trousers">${text('直筒裤原型', 'Trouser block')}</option>
           <option value="jacket">${text('无里夹克', 'Unlined jacket')}</option><option value="coat">${text('基础外套', 'Basic coat')}</option>
         </select></label>
-        <label>${text('衣长', 'Length')} (cm)<input id="garment-length" type="number" min="25" max="150" value="65"></label>
+        <label>${text('衣长', 'Length', 'Garment length')} (cm)<input id="garment-length" type="number" min="25" max="150" value="65"></label>
         <label>${text('设计松量', 'Design ease')} (cm)<input id="design-ease" type="number" min="0" max="35" value="6"></label>
         <label>${text('缝份', 'Seam allowance')} (cm)<input id="seam-allowance" type="number" min="0" max="3" step=".1" value="1"></label>
         <label>${text('面料幅宽', 'Fabric width')} (cm)<input id="fabric-width" type="number" min="70" max="220" step="1" value="145"></label>
@@ -567,7 +570,7 @@ function mount() {
       <button type="button" class="cta" id="generate-pattern" disabled>${text('生成纸样', 'Generate pattern')} →</button>
       <div id="pattern-output" aria-live="polite"></div>
     </section>`
-  for (const [type] of viewDefs) {
+  for (const [type] of viewDefs()) {
     const card = host.querySelector(`[data-view="${type}"]`)
     const input = card.querySelector('input[type=file]')
     input.onchange = () => {
@@ -609,13 +612,27 @@ async function showTool(tool, useProfile) {
   const heading = document.querySelector('main > h1'), tab = document.querySelector('[data-tool="3d"]')
   if (heading && tab) { heading.dataset.title ||= heading.textContent; heading.textContent = three ? tab.textContent : heading.dataset.title }
   if (!three) return
-  // The first visit loads the words of the current language, then builds the room.
+  // The 3D room is built the first time it is shown.
   drapeReady ||= mountDrape(drapeHost, { state })
   drape = await drapeReady
   drape?.offerScan()
   if (useProfile) drape?.useScan()
 }
-function mountTools() {
+// The page around the tools is written by studio.js before the words of the
+// current language have arrived; its heading, introduction and tabs follow here.
+function localizePage() {
+  const set = (selector, value) => { const el = document.querySelector(selector); if (el) el.textContent = value }
+  set('main > h1', text('本地多视图量体与纸样', 'Local multi-view fitting & patterns'))
+  set('main > h1 + p', text('使用 3–6 张照片、实测身高和 A4 标定生成近似 3D、估算尺寸、设计建议和基础纸样。照片不离开浏览器。', 'Use 3–6 photos, measured height and A4 calibration to build an approximate 3D body, estimated measurements, design advice and base patterns. Photos never leave this browser.'))
+  set('[data-tool="scan"]', text('照片量体与纸样', 'Photo measuring & patterns'))
+  set('[data-tool="3d"]', text('3D 虚拟试衣', '3D virtual fitting'))
+  document.querySelector('.tool-switch')?.setAttribute('aria-label', text('工具', 'Tools'))
+}
+async function mountTools() {
+  // The bundle is shared by every page; only the studio page carries the tools.
+  if (!document.querySelector('#scan-app')) return
+  await loadWords()
+  localizePage()
   mount()
   document.querySelectorAll('[data-tool]').forEach(tab => {
     tab.onclick = () => {
@@ -629,7 +646,7 @@ function mountTools() {
   if (new URLSearchParams(location.search).get('tool') === '3d') showTool('3d')
 }
 
-globalThis.ScanWorkbench = { mount, state, showTool, get drape() { return drape } }
+globalThis.ScanWorkbench = { mount: () => loadWords().then(mount), state, showTool, get drape() { return drape } }
 addEventListener('beforeunload', () => {
   cancelAnalysis()
   clearAvatar()

@@ -1,0 +1,246 @@
+Față
+Profil drept
+Spate
+Profil stâng
+Față 45°
+Spate 45°
+introdusă manual
+vederi multiple
+fotografie din față
+după înălțime
+estimare empirică
+Se așteaptă o fotografie
+Se analizează…
+Analiza nu a reușit
+Calitate acceptată
+Verifică fotografia
+Calibrată
+A4 necalibrat
+Fă clic pe cele patru colțuri ale foii A4
+{0} / 3–6 vederi gata
+Bust
+Sub bust
+Talie
+Șolduri
+Șold superior
+Gât
+Lățimea umerilor
+Lungimea taliei la spate
+De la talie la șold
+De la talie la podea
+Lungimea mânecii
+Coapsă
+Genunchi
+Gambă
+Lungimea turului
+Confirmă
+Clasificare explicabilă
+Pe baza proporțiilor dintre bust, talie și șolduri și a înălțimii. O poți schimba.
+Schimbă silueta
+Față
+Spate
+Față rochie
+Spate rochie
+Față palton
+Față jachetă
+Spate palton
+Spate jachetă
+Mânecă
+Se generează tiparul…
+Tiparul are circa {0} cm lățime, mai mult decât lățimea materialului de {1} cm; rotește sau intercalează piesele.
+Prima verificare pentru lățimea de {0} cm a materialului a reușit; așază corect piesele pe material înainte de croit.
+Verificările tiparului
+Este inclusă o rezervă de cusătură de {0} cm.
+Tipărește la 100% și verifică pătratul de 5 cm; fă o probă din pânză înainte de a croi materialul final.
+Descarcă SVG 1:1
+Hârtie
+Tipărire pe mai multe coli
+Descarcă măsurile (JSON)
+Generarea tiparului a eșuat. Confirmă toate măsurile esențiale.
+Sunt necesare fotografii calibrate din față, din profil drept și din spate.
+Măsurare locală din mai multe vederi
+Fotografiile sunt analizate doar în acest browser. Rezultatele sunt estimări: confirmă măsurile și fă o probă din pânză.
+Fără încărcare · Fără stocare · Fără identificare
+Pașii măsurării
+Pregătire
+Fotografii
+Calibrare
+Sfaturi
+Tipar
+Pregătire și scară
+Înălțime măsurată
+Sunt de acord cu prelucrarea pe acest dispozitiv și înțeleg că măsurile sunt estimări.
+Cerințe pentru fotografii
+Poartă haine mulate și mate, stai într-o poziție A naturală, cu capul și tălpile vizibile, și păstrează neschimbate înălțimea și distanța camerei. Așază foaia A4 la aceeași adâncime cu corpul.
+3–6 fotografii și calibrare A4
+Elimină
+Alege fotografia
+Marchează foaia A4
+Anulează analiza
+Generează măsurile și 3D
+3D aproximativ, măsuri și sfaturi
+Profil
+Cadru de sârmă
+Corp 3D aproximativ
+Confirmă măsurile esențiale
+Probează haine în 3D
+Generarea tiparelor de bază
+Model
+Fustă cloș
+Fustă semicloș
+Fustă creion
+Fustă evazată
+Corsaj de bază
+Rochie de bază
+Pantalon de bază
+Jachetă necăptușită
+Palton de bază
+Lungime
+Lejeritate de model
+Rezervă de cusătură
+Lățimea materialului
+Confirmă mai întâi bustul, talia, șoldurile, lățimea umerilor, lungimea taliei la spate și lungimea turului.
+Generează tiparul
+Acceptă mai întâi prelucrarea locală.
+Măsurare locală din mai multe vederi și tipare
+Folosește 3–6 fotografii, înălțimea măsurată și calibrarea cu A4 pentru a obține un corp 3D aproximativ, măsuri estimate, sfaturi de design și tipare de bază. Fotografiile nu părăsesc niciodată acest browser.
+Măsuri din fotografii și tipare
+Probă virtuală 3D
+Instrumente
+Înălțime
+Partea de jos
+Partea de sus
+Strat exterior
+Poziție A
+Brațe coborâte
+Brațe ridicate
+Poziție T
+Pas
+Picioare depărtate
+Uni
+Dungi
+Carouri
+Buline
+Picior de cocoș
+Imagine
+Clin de fustă
+Față fustă
+Spate fustă
+Față pantalon
+Spate pantalon
+Prea strâmt
+Necesită elasticitate
+Mulat
+Ajustat
+Lejer
+Larg
+Talie
+Șolduri
+Mijlocul coapsei
+Genunchi
+Gambă
+Gleznă
+Încheietura mâinii
+Tiv
+Manechin
+Haină
+Material
+Culoare
+Afișare
+Drapează din nou
+Platou rotativ
+Vânt
+Mers
+Trage de fundal pentru a roti vederea · trage de material pentru a-l întinde · Ctrl + rotiță pentru zoom
+Siluetă
+Măsuri din fotografii
+Poziție
+Mărime
+Pe măsură
+Lejeritate
+Evazare
+Șliț
+Decolteu
+Decolteu barcă
+Decolteu în V
+Decolteu rotund
+Închidere în față
+Încheiat
+Deschis
+Nasturi
+Fermoar
+Resetează tiparul
+Gramaj
+Rigiditate
+Elasticitate
+Imprimeu
+Culoarea imprimeului
+Mărimea imprimeului
+Alege imaginea
+Salvează varianta de culoare
+Harta tensiunilor
+Harta potrivirii
+Rețea
+Arată manechinul
+Arată cusăturile
+Autocoliziunea materialului
+Potrivire
+Totul se calculează în acest browser; nu se încarcă nimic.
+Doar o aproximare: fă o probă din pânză înainte de a croi materialul.
+Corp
+Haină
+Pauză
+Simulează
+Se simulează…
+Așezat
+În pauză
+Niciunul
+Top ajustat
+Rochie
+Pantaloni
+Jachetă
+Palton
+Satin de mătase
+Lână pieptănată
+Tweed
+In
+Catifea
+Organza
+Denim
+Piele
+Jerseu
+Ridică vizual linia taliei și evită secțiunile prea lungi.
+Jachete scurte, fuste până la genunchi și linii verticale ton pe ton.
+Corectează lungimea taliei la spate înaintea lungimii totale.
+Potrivește mai întâi șoldurile, apoi distribuie cambrarea din talie.
+Umerii structurați, fustele evazate și pantalonii drepți echilibrează proporțiile.
+Verifică dacă fustele sau pantalonii urcă de pe șolduri.
+Asigură lejeritatea pe abdomen înainte de a adăuga lungime în față.
+Jachete drepte și moi, purtate deschise, și cusături verticale cu contrast redus.
+Verifică cutele de tensiune de la nasturi și tivul din față care se ridică.
+Folosește cusături prințesă sau pense, nu doar cusăturile laterale.
+Păstrează talia naturală și o lărgime suficientă la tiv.
+Verifică separat vârful bustului, linia taliei și lejeritatea căptușelii.
+Construiește forma prin structură și straturi, fără cambrare excesivă.
+Croială dreaptă tip sacou, curea purtată pe dedesubt și contrast de materiale.
+Ridică brațele pentru a verifica lejeritatea la spate.
+Coboară capul mânecii sau alege un umăr căzut și adaugă lărgime în partea de jos.
+Evită pernițele de umăr groase și rigide.
+Îmbrățișează-te pentru a verifica lejeritatea la spate și la răscroiala mânecii.
+Ajustează separat lungimea trunchiului, a mânecii și cea de sub talie.
+Paltoane lungi, culoare în blocuri și detalii la scară mai mare.
+Verifică înălțimea buzunarelor, a șlițului și a cordonului.
+Alege structura umerilor după circumferința de deasupra bustului, apoi adaugă volumul bustului.
+Petrecere stabilă, decolteuri susținute și materiale elastice care cad frumos.
+Așază-te și apleacă-te în față pentru a verifica acoperirea decolteului.
+Editează punctele
+Coase
+Trage un punct pentru a remodela tiparul · dublu clic pe contur pentru a adăuga un punct · dublu clic pe un punct pentru a-l elimina
+Trage marcajul în sus de-a lungul unei cusături pentru a o descoase de la tiv; trage-l înapoi în jos pentru a o coase la loc.
+Cusătura laterală stângă
+Cusătura laterală dreaptă
+Cusătura de la mijlocul spatelui
+descusută {0} cm
+cusută
+Guler
+Dublura reverului

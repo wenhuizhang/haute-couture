@@ -1,0 +1,246 @@
+Ön
+Sağ yan
+Arka
+Sol yan
+Ön 45°
+Arka 45°
+elle girildi
+çoklu görünüm
+ön fotoğraf
+boya göre
+yaklaşık tahmin
+Fotoğraf bekleniyor
+Analiz ediliyor…
+Analiz edilemedi
+Kalite yeterli
+Fotoğrafı kontrol edin
+Kalibre edildi
+A4 kalibre edilmedi
+A4 kâğıdının dört köşesine tıklayın
+{0} / 3–6 görünüm hazır
+Göğüs çevresi
+Göğüs altı çevresi
+Bel çevresi
+Kalça çevresi
+Üst kalça çevresi
+Boyun çevresi
+Omuz genişliği
+Arka uzunluğu
+Kalça düşüklüğü
+Belden yere
+Kol boyu
+Uyluk çevresi
+Diz çevresi
+Baldır çevresi
+Ağ uzunluğu
+Onayla
+Gerekçeli sınıflandırma
+Göğüs, bel ve kalça oranlarına ve boya dayanır. İsterseniz değiştirebilirsiniz.
+Vücut tipini değiştir
+Ön beden
+Arka beden
+Elbise ön beden
+Elbise arka beden
+Palto ön beden
+Ceket ön beden
+Palto arka beden
+Ceket arka beden
+Kol
+Kalıp çıkarılıyor…
+Kalıbın toplam eni yaklaşık {0} cm; {1} cm’lik kumaş eninden fazla. Parçaları çevirin veya iç içe yerleştirin.
+{0} cm kumaş eni için ilk kontrol olumlu; kesmeden önce parçaları kumaşa özenle yerleştirin.
+Kalıp kontrolleri
+{0} cm dikiş payı dahildir.
+%100 ölçekte yazdırın ve 5 cm’lik kareyi ölçün; asıl kumaşı kesmeden önce prova dikimi yapın.
+1:1 SVG indir
+Kâğıt
+Sayfalara bölerek yazdır
+Ölçüleri JSON olarak indir
+Kalıp çıkarılamadı. Tüm temel ölçüleri onaylayın.
+Kalibre edilmiş ön, sağ yan ve arka fotoğraflar gerekli.
+Çoklu görünümle yerel ölçü alma
+Fotoğraflar yalnızca bu tarayıcıda analiz edilir. Sonuçlar tahminidir: ölçüleri onaylayın ve prova dikimi yapın.
+Yükleme yok · Kayıt yok · Kimlik tespiti yok
+Ölçü alma adımları
+Hazırlık
+Fotoğraflar
+Kalibrasyon
+Öneriler
+Kalıp
+Hazırlık ve ölçek
+Ölçülen boy
+Fotoğrafların bu cihazda işlenmesini onaylıyorum ve ölçülerin tahmini olduğunu biliyorum.
+Çekim koşulları
+Vücuda oturan mat giysiler giyin, doğal A pozunda durun, baş ve ayaklar kadrajda kalsın, kameranın yüksekliğini ve uzaklığını değiştirmeyin. A4 kâğıdını vücutla aynı derinliğe yerleştirin.
+3–6 fotoğraf ve A4 kalibrasyonu
+Kaldır
+Fotoğraf seç
+A4 kâğıdını işaretle
+Analizi iptal et
+Ölçüleri ve 3D modeli oluştur
+Yaklaşık 3D model, ölçüler ve öneriler
+Yan
+Tel kafes
+Yaklaşık 3D vücut
+Temel ölçüleri onaylayın
+3D’de giysi dene
+Temel kalıp çıkarma
+Model
+Tam kloş etek
+Yarım kloş etek
+Kalem etek
+A kesim etek
+Temel beden kalıbı
+Temel elbise
+Temel pantolon kalıbı
+Astarsız ceket
+Temel palto
+Giysi boyu
+Model bolluğu
+Dikiş payı
+Kumaş eni
+Önce göğüs, bel, kalça, omuz genişliği, arka uzunluğu ve ağ uzunluğunu onaylayın.
+Kalıp çıkar
+Önce yerel işlemeye onay verin.
+Çoklu görünümle yerel ölçü alma ve kalıplar
+3–6 fotoğraf, ölçülen boy ve A4 kalibrasyonuyla yaklaşık bir 3D vücut, tahmini ölçüler, tasarım önerileri ve temel kalıplar oluşturun. Fotoğraflar bu tarayıcıdan asla çıkmaz.
+Fotoğraftan ölçü ve kalıp
+3D sanal prova
+Araçlar
+Boy
+Alt giyim
+Üst giyim
+Dış giyim
+A pozu
+Kollar aşağıda
+Kollar yukarıda
+T pozu
+Adım
+Bacaklar açık
+Düz renk
+Çizgili
+Kareli
+Puantiyeli
+Kazayağı
+Görsel
+Etek parçası
+Ön etek
+Arka etek
+Ön pantolon
+Arka pantolon
+Çok dar
+Esneme gerektirir
+Vücudu saran
+Tam oturan
+Rahat
+Bol
+Bel
+Kalça
+Uyluk ortası
+Diz
+Baldır
+Ayak bileği
+El bileği
+Etek ucu
+Manken
+Giysi
+Kumaş
+Renk
+Görünüm
+Yeniden giydir
+Döner tabla
+Rüzgâr
+Yürüyüş
+Döndürmek için arka planı sürükleyin · çekmek için kumaşı sürükleyin · yakınlaştırmak için Ctrl + tekerlek
+Vücut tipi
+Fotoğraf ölçüleri
+Poz
+Beden
+Ölçüye özel
+Bolluk
+Evaze
+Yırtmaç
+Yaka tipi
+Kayık yaka
+V yaka
+Yuvarlak yaka
+Ön kapama
+İlikli
+Açık
+Düğmeler
+Fermuar
+Kalıbı sıfırla
+Gramaj
+Sertlik
+Esneklik
+Desen
+Desen rengi
+Desen boyutu
+Görsel seç
+Renk varyantını kaydet
+Gerilme haritası
+Oturuş haritası
+Ağ örgüsü
+Mankeni göster
+Dikişleri göster
+Kumaşın kendisiyle çarpışması
+Oturuş
+Tümü bu tarayıcıda hesaplanır; hiçbir şey karşıya yüklenmez.
+Yaklaşık bir simülasyondur: kumaşı kesmeden önce prova dikimi yapın.
+Vücut
+Giysi
+Duraklat
+Simüle et
+Simüle ediliyor…
+Duruldu
+Duraklatıldı
+Yok
+Vücuda oturan üst
+Elbise
+Pantolon
+Ceket
+Palto
+İpek saten
+Kamgarn yün
+Tüvit
+Keten
+Kadife
+Organze
+Denim
+Deri
+Süprem
+Bel hizasını görsel olarak yükseltin, aşırı uzun bölümlerden kaçının.
+Kısa ceketler, diz boyu etekler ve ton sür ton dikey çizgiler.
+Toplam boydan önce arka uzunluğunu düzeltin.
+Önce kalçayı oturtun, sonra bel fazlalığını penslere ve yan dikişlere dağıtın.
+Belirgin omuz yapısı, A kesim etekler ve düz pantolonlar oranları dengeler.
+Etek veya pantolonun kalçadan yukarı toplanıp toplanmadığını kontrol edin.
+Ön boyu uzatmadan önce karın bölgesinde yeterli bolluğu sağlayın.
+Yumuşak düz ceketler, açık giyilen önler ve düşük kontrastlı dikey dikişler.
+Düğme çevresinde çekme kırışıkları ve ön etek ucunda yükselme olup olmadığına bakın.
+Yalnızca yan dikişlerden daraltmayın; prenses dikişi veya pens kullanın.
+Doğal bel hattını koruyun ve etek ucunda yeterli adım genişliği bırakın.
+Göğüs ucu noktasını, bel hattını ve astar bolluğunu ayrı ayrı kontrol edin.
+Beli aşırı daraltmadan, formu yapı ve katmanlarla kurun.
+Düz kesim ceketler, içe takılan kemer ve doku kontrastı.
+Sırt bolluğunu kontrol etmek için kollarınızı kaldırın.
+Kol tepesini alçaltın veya düşük omuz kullanın; alt bedene genişlik ekleyin.
+Sert ve kalın vatkalardan kaçının.
+Sırt ve kol evi bolluğunu kendinize sarılarak sınayın.
+Gövde, kol ve bel altı boylarını ayrı ayrı ayarlayın.
+Uzun paltolar, renk blokları ve daha iri ölçekli detaylar.
+Cep, yırtmaç ve kemer yüksekliklerini kontrol edin.
+Omuz yapısını üst göğüs ölçüsüne göre seçin, sonra göğüs için gereken hacmi ekleyin.
+Sağlam bir kruvaze payı, destekli yaka kenarları ve dökümlü esnek kumaş.
+Kapatıcılığı kontrol etmek için oturun ve öne eğilin.
+Noktaları düzenle
+Dik
+Kalıbı biçimlendirmek için bir noktayı sürükleyin · nokta eklemek için dış hatta çift tıklayın · silmek için noktaya çift tıklayın
+Dikişi etek ucundan sökmek için işareti dikiş boyunca yukarı sürükleyin; yeniden dikmek için aşağı çekin.
+Sol yan dikiş
+Sağ yan dikiş
+Arka orta dikişi
+{0} cm açık
+dikili
+Yaka
+Klapa pervazı

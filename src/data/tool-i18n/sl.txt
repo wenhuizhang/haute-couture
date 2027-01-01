@@ -1,0 +1,246 @@
+Spredaj
+Z desne
+Zadaj
+Z leve
+Spredaj 45°
+Zadaj 45°
+vneseno ročno
+več pogledov
+fotografija spredaj
+po višini
+izkustvena ocena
+Čakanje na fotografijo
+Analiziranje…
+Analiza ni uspela
+Kakovost ustreza
+Preverite fotografijo
+Umerjeno
+A4 ni umerjen
+Kliknite štiri vogale lista A4
+Pripravljeni pogledi: {0} / 3–6
+Obseg prsi
+Obseg pod prsmi
+Obseg pasu
+Obseg bokov
+Zgornji obseg bokov
+Obseg vratu
+Širina ramen
+Dolžina hrbta
+Od pasu do bokov
+Od pasu do tal
+Dolžina rokava
+Obseg stegna
+Obseg kolena
+Obseg meč
+Dolžina sedalnega šiva
+Potrdi
+Razvrstitev z obrazložitvijo
+Temelji na razmerjih prsi, pasu in bokov ter na višini. Lahko jo spremenite.
+Ročna izbira postave
+Sprednji del
+Zadnji del
+Sprednji del obleke
+Zadnji del obleke
+Sprednji del plašča
+Sprednji del suknjiča
+Zadnji del plašča
+Zadnji del suknjiča
+Rokav
+Izdelava kroja…
+Kroj je širok približno {0} cm, kar presega širino blaga {1} cm; krojne dele obrnite ali jih zložite tesneje.
+Prvo preverjanje glede na širino blaga {0} cm je uspelo; pred krojenjem krojne dele pravilno razporedite.
+Preverjanja kroja
+Dodatek za šive {0} cm je vključen.
+Natisnite v merilu 100% in preverite kvadrat 5 cm; preden režete pravo blago, sešijte poskusni model.
+Prenesi SVG 1:1
+Papir
+Tisk na več listov
+Prenesi mere (JSON)
+Izdelava kroja ni uspela. Potrdite vse ključne mere.
+Potrebne so umerjene fotografije s sprednje, desne in zadnje strani.
+Lokalno merjenje iz več pogledov
+Fotografije se analizirajo samo v tem brskalniku. Rezultati so ocene: potrdite mere in sešijte poskusni model.
+Brez nalaganja · Brez shranjevanja · Brez identifikacije
+Koraki merjenja
+Priprava
+Fotografije
+Umerjanje
+Nasveti
+Kroj
+Priprava in merilo
+Izmerjena višina
+Soglašam z obdelavo v tej napravi in razumem, da so mere ocene.
+Zahteve za fotografiranje
+Oblecite oprijeta mat oblačila, postavite se v naravno A-pozo, glava in stopala naj bodo v kadru, višine in razdalje fotoaparata pa ne spreminjajte. List A4 postavite v isto globino kot telo.
+3–6 fotografij in umerjanje A4
+Odstrani
+Izberi fotografijo
+Označi list A4
+Prekliči analizo
+Izdelaj mere in 3D
+Približen 3D-prikaz, mere in nasveti
+S strani
+Žični model
+Približno 3D-telo
+Potrditev ključnih mer
+Pomeri oblačila v 3D
+Izdelava osnovnega kroja
+Model
+Krožno krilo
+Polkrožno krilo
+Krilo svinčnik
+Krilo A-kroja
+Osnovni kroj života
+Osnovna obleka
+Osnovni kroj hlač
+Suknjič brez podloge
+Osnovni plašč
+Dolžina
+Oblikovna ohlapnost
+Dodatek za šive
+Širina blaga
+Najprej potrdite prsi, pas, boke, širino ramen, dolžino hrbta in dolžino sedalnega šiva.
+Izdelaj kroj
+Najprej soglašajte z lokalno obdelavo.
+Lokalno merjenje iz več pogledov in kroji
+Iz 3–6 fotografij, izmerjene višine in umerjanja A4 nastanejo približno 3D-telo, ocenjene mere, oblikovalski nasveti in osnovni kroji. Fotografije nikoli ne zapustijo tega brskalnika.
+Merjenje s fotografij in kroji
+Virtualno pomerjanje v 3D
+Orodja
+Višina
+Spodnji del
+Zgornji del
+Vrhnje oblačilo
+A-poza
+Spuščene roke
+Dvignjene roke
+T-poza
+V koraku
+Razkoračna stoja
+Enobarvno
+Črte
+Karo
+Pike
+Pepita
+Slika
+Del krila
+Sprednji del krila
+Zadnji del krila
+Sprednji del hlač
+Zadnji del hlač
+Pretesno
+Zahteva raztegljivost
+Oprijeto
+Ravno prav
+Sproščeno
+Ohlapno
+Pas
+Boki
+Sredina stegna
+Koleno
+Meča
+Gleženj
+Zapestje
+Spodnji rob
+Lutka
+Oblačilo
+Blago
+Barva
+Prikaz
+Znova drapiraj
+Vrtljivi podstavek
+Veter
+Hoja
+Povlecite ozadje za vrtenje · primite in povlecite blago · Ctrl + kolešček za povečavo
+Tip postave
+Mere s fotografij
+Poza
+Velikost
+Po meri
+Ohlapnost
+Razširitev
+Razporek
+Vratni izrez
+Ladijski izrez
+V-izrez
+Okrogel izrez
+Zapenjanje spredaj
+Zapeto
+Odpeto
+Gumbi
+Zadrga
+Ponastavi kroj
+Gramatura
+Togost
+Raztegljivost
+Potisk
+Barva potiska
+Velikost potiska
+Izberi sliko
+Shrani barvno različico
+Karta napetosti
+Karta prileganja
+Mreža
+Pokaži lutko
+Pokaži šive
+Trki blaga s samim seboj
+Prileganje
+Vse se izračuna v tem brskalniku; nič se ne pošilja.
+Približna simulacija: pred rezanjem blaga sešijte poskusni model.
+Telo
+Oblačilo
+Premor
+Simuliraj
+Simuliranje…
+Umirjeno
+V premoru
+Brez
+Oprijet top
+Obleka
+Hlače
+Suknjič
+Plašč
+Svileni saten
+Česana volna
+Tvid
+Lan
+Žamet
+Organza
+Džins
+Usnje
+Džersi
+Vizualno dvignite pas in se izogibajte predolgim ploskvam.
+Kratki suknjiči, krila do kolen in navpične linije ton v tonu.
+Najprej popravite dolžino hrbta, šele nato skupno dolžino.
+Najprej prilagodite kroj bokom, nato zoženje v pasu razporedite med všitke in stranske šive.
+Poudarjena ramena, krila A-kroja in ravne hlače uravnotežijo razmerja.
+Preverite, ali krilo ali hlače od bokov lezejo navzgor.
+Najprej zagotovite ohlapnost čez trebuh, šele nato dodajte sprednjo dolžino.
+Mehki ravni suknjiči, odprti sprednji deli in navpični šivi z malo kontrasta.
+Preverite, ali se ob gumbih delajo zatezne gube in ali se sprednji spodnji rob dviga.
+Uporabite princesne šive ali všitke, ne le stranskih šivov.
+Ohranite naravni pas in dovolj širok spodnji rob.
+Ločeno preverite vrh prsi, linijo pasu in ohlapnost podloge.
+Obliko gradite s konstrukcijo in plastmi, brez pretiranega zoženja v pasu.
+Ravni suknjiči, pas na spodnji plasti in kontrast materialov.
+Dvignite roke in preverite ohlapnost na hrbtu.
+Znižajte rokavno okroglino ali izberite spuščeno ramo in dodajte širino v spodnjem delu.
+Izogibajte se togim, debelim ramenskim podložkam.
+Objemite se in preverite ohlapnost hrbta in rokavnih izrezov.
+Ločeno prilagodite dolžino trupa, rokavov in dela pod pasom.
+Dolgi plašči, barvna delitev in večji detajli.
+Preverite višino žepov, razporka in pasu.
+Velikost v ramenih izberite po zgornjem obsegu prsi, nato dodajte prostornino za prsi.
+Stabilno prekrivanje, utrjeni izrezi in mehko padajoče elastično blago.
+Sedite in se nagnite naprej, da preverite, ali izrez dovolj pokriva.
+Uredi točke
+Šivanje
+Povlecite točko, da preoblikujete kroj · dvokliknite obris, da dodate točko · dvokliknite točko, da jo odstranite
+Povlecite oznako po šivu navzgor, da ga razparate od spodnjega roba; povlecite jo nazaj navzdol, da ga znova zašijete.
+Levi stranski šiv
+Desni stranski šiv
+Zadnji sredinski šiv
+razparan {0} cm
+zašit
+Ovratnik
+Obrobek reverja

@@ -1,0 +1,246 @@
+Frente
+Perfil derecho
+Espalda
+Perfil izquierdo
+Frente 45°
+Espalda 45°
+introducida a mano
+multivista
+foto de frente
+según la estatura
+estimación empírica
+Esperando una foto
+Analizando…
+No se pudo analizar
+Calidad correcta
+Revisa la foto
+Calibrada
+A4 sin calibrar
+Haz clic en las cuatro esquinas de la hoja A4
+{0} / 3–6 vistas listas
+Pecho
+Bajo pecho
+Cintura
+Cadera
+Cadera alta
+Cuello
+Ancho de hombros
+Talle de espalda
+Altura de cadera
+Cintura al suelo
+Largo de manga
+Muslo
+Rodilla
+Pantorrilla
+Largo de tiro
+Confirmar
+Clasificación explicable
+Se basa en las proporciones de pecho, cintura y cadera y en la estatura. Puedes cambiarla.
+Cambiar silueta
+Delantero
+Espalda
+Delantero de vestido
+Espalda de vestido
+Delantero de abrigo
+Delantero de chaqueta
+Espalda de abrigo
+Espalda de chaqueta
+Manga
+Generando el patrón…
+El patrón mide unos {0} cm de ancho, más que el ancho de tela de {1} cm; gira o encaja las piezas.
+Primera comprobación superada con el ancho de tela de {0} cm; distribuye bien las piezas antes de cortar.
+Comprobaciones del patrón
+Incluye un margen de costura de {0} cm.
+Imprime al 100% y comprueba el cuadrado de 5 cm; haz una prueba en glasilla antes de cortar la tela definitiva.
+Descargar SVG 1:1
+Papel
+Impresión en mosaico
+Descargar medidas (JSON)
+No se pudo generar el patrón. Confirma todas las medidas clave.
+Se necesitan fotos calibradas de frente, perfil derecho y espalda.
+Toma de medidas multivista en local
+Las fotos se analizan solo en este navegador. Los resultados son estimaciones: confirma las medidas y haz una prueba en glasilla.
+Sin subida · Sin almacenamiento · Sin identificación
+Pasos de la toma de medidas
+Preparación
+Fotos
+Calibración
+Consejos
+Patrón
+Preparación y escala
+Estatura medida
+Acepto el procesamiento en este dispositivo y entiendo que las medidas son estimaciones.
+Requisitos de las fotos
+Lleva ropa ceñida y mate, adopta una pose en A natural, con la cabeza y los pies visibles, y mantén fijas la altura y la distancia de la cámara. Coloca la hoja A4 a la misma profundidad que el cuerpo.
+3–6 fotos y calibración A4
+Quitar
+Elegir foto
+Marcar la hoja A4
+Cancelar análisis
+Generar medidas y 3D
+3D aproximado, medidas y consejos
+Perfil
+Alámbrico
+Cuerpo 3D aproximado
+Confirmar medidas clave
+Probar prendas en 3D
+Generación de patrones base
+Modelo
+Falda de capa
+Falda de media capa
+Falda lápiz
+Falda evasé
+Cuerpo base
+Vestido base
+Pantalón base
+Chaqueta sin forro
+Abrigo base
+Largo
+Holgura de diseño
+Margen de costura
+Ancho de tela
+Confirma primero pecho, cintura, cadera, ancho de hombros, talle de espalda y largo de tiro.
+Generar patrón
+Acepta primero el procesamiento local.
+Toma de medidas multivista y patrones en local
+Con 3–6 fotos, la estatura medida y la calibración con A4 se generan un cuerpo 3D aproximado, medidas estimadas, consejos de diseño y patrones base. Las fotos nunca salen de este navegador.
+Medidas por foto y patrones
+Probador virtual 3D
+Herramientas
+Estatura
+Parte de abajo
+Parte de arriba
+Prenda exterior
+Pose en A
+Brazos abajo
+Brazos arriba
+Pose en T
+Zancada
+Piernas separadas
+Liso
+Rayas
+Cuadros
+Lunares
+Pata de gallo
+Imagen
+Paño de falda
+Delantero de falda
+Trasero de falda
+Delantero de pantalón
+Trasero de pantalón
+Demasiado apretado
+Requiere elasticidad
+Ceñido
+Ajustado
+Holgado
+Muy holgado
+Cintura
+Cadera
+Medio muslo
+Rodilla
+Pantorrilla
+Tobillo
+Muñeca
+Bajo
+Maniquí
+Prenda
+Tela
+Color
+Vista
+Reiniciar caída
+Base giratoria
+Viento
+Caminar
+Arrastra el fondo para girar la vista · arrastra la tela para tirar de ella · Ctrl + rueda para hacer zoom
+Silueta
+Medidas por foto
+Pose
+Talla
+A medida
+Holgura
+Vuelo
+Abertura
+Escote
+Escote barco
+Escote en V
+Escote redondo
+Cierre delantero
+Abotonado
+Abierto
+Botones
+Cremallera
+Restablecer patrón
+Gramaje
+Rigidez
+Elasticidad
+Estampado
+Color del estampado
+Tamaño del estampado
+Elegir imagen
+Guardar variante de color
+Mapa de tensión
+Mapa de ajuste
+Malla
+Mostrar maniquí
+Mostrar costuras
+Autocolisión de la tela
+Ajuste
+Todo se calcula en este navegador; no se sube nada.
+Es una aproximación: haz una prueba en glasilla antes de cortar la tela.
+Cuerpo
+Prenda
+Pausar
+Simular
+Simulando…
+En reposo
+En pausa
+Ninguno
+Top ajustado
+Vestido
+Pantalón
+Chaqueta
+Abrigo
+Satén de seda
+Lana peinada
+Tweed
+Lino
+Terciopelo
+Organza
+Denim
+Cuero
+Punto jersey
+Sube visualmente la cintura y evita los tramos demasiado largos.
+Chaquetas cortas, faldas a la rodilla y líneas verticales tono sobre tono.
+Corrige el talle de espalda antes que el largo total.
+Ajusta primero la cadera y después reparte el entalle de la cintura.
+Los hombros estructurados, las faldas evasé y los pantalones rectos equilibran las proporciones.
+Comprueba si las faldas o los pantalones se suben desde la cadera.
+Asegura la holgura del abdomen antes de añadir largo al delantero.
+Chaquetas rectas y suaves, delanteros abiertos y costuras verticales de poco contraste.
+Vigila las arrugas de tensión en los botones y un bajo delantero que se levanta.
+Usa cortes princesa o pinzas en lugar de entallar solo por los costados.
+Mantén la cintura natural y suficiente vuelo en el bajo.
+Comprueba por separado el punto de pecho, la línea de cintura y la holgura del forro.
+Crea la forma con estructura y capas, sin entallar en exceso.
+Sastrería de línea recta, cinturón interior y contraste de texturas.
+Levanta los brazos para comprobar la holgura de la espalda.
+Baja la copa de la manga o usa un hombro caído, y añade anchura en la parte de abajo.
+Evita las hombreras gruesas y rígidas.
+Haz la prueba del abrazo para comprobar la holgura de la espalda y las sisas.
+Ajusta por separado el largo del torso, de la manga y de cintura para abajo.
+Abrigos largos, color por bloques y detalles de mayor escala.
+Confirma la altura de los bolsillos, la abertura y el cinturón.
+Elige la estructura de hombros según el contorno sobre el pecho y después añade el volumen del pecho.
+Cruce estable, escotes reforzados y telas elásticas con buena caída.
+Siéntate e inclínate hacia delante para comprobar que el escote cubre bien.
+Editar puntos
+Coser
+Arrastra un punto para modificar el patrón · doble clic en el contorno para añadir un punto · doble clic en un punto para quitarlo
+Arrastra el marcador hacia arriba por una costura para descoserla desde el bajo; arrástralo hacia abajo para volver a coserla.
+Costura lateral izquierda
+Costura lateral derecha
+Costura central de espalda
+abierta {0} cm
+cosida
+Cuello
+Vista de solapa

@@ -8,6 +8,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { createHash } from 'node:crypto'
 import { build as bundle } from 'esbuild'
+import { check as checkToolWords, codes as toolWordCodes } from './check-tool-words.mjs'
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..')
 const dist = path.join(root, 'dist')
@@ -39,32 +40,16 @@ function generateTechnicalJs() {
   return `// Generated from src/data/technical.fragment.js — edit source and run npm run build.\n${body}\n`
 }
 
-// Interface words of the 3D fitting room. src/data/drape-i18n/en.txt lists the
-// English keys; the other files hold one block per language with the same
-// lines and the same number of |-separated fields. Each language becomes a
-// small script that the page loads only when that language is shown.
-function generateDrapeWords() {
-  const dir = path.join(root, 'src/data/drape-i18n'), blocks = new Map()
-  for (const name of fs.readdirSync(dir).filter(n => n.endsWith('.txt')).sort()) {
-    let code = ''
-    for (const line of fs.readFileSync(path.join(dir, name), 'utf8').split('\n')) {
-      if (line.startsWith('# ')) { code = line.slice(2).trim(); if (blocks.has(code)) throw new Error(`drape-i18n: ${code} is defined twice`); blocks.set(code, []) }
-      else if (line.trim()) blocks.get(code).push(line.split('|').map(field => field.trim()))
-    }
-  }
-  const keys = blocks.get('en'), out = {}
-  blocks.delete('en')
-  for (const [code, lines] of blocks) {
-    if (lines.length !== keys.length) throw new Error(`drape-i18n: ${code} has ${lines.length} lines, expected ${keys.length}`)
-    const words = {}
-    lines.forEach((fields, row) => {
-      if (fields.length !== keys[row].length) throw new Error(`drape-i18n: ${code} line ${row + 1} has ${fields.length} fields, expected ${keys[row].length}`)
-      fields.forEach((field, i) => {
-        if (!field || /[<>&"\\`]/.test(field)) throw new Error(`drape-i18n: ${code} line ${row + 1} field ${i + 1} is empty or has markup`)
-        words[keys[row][i]] = field
-      })
-    })
-    out[code] = `(globalThis.DrapeWords||(globalThis.DrapeWords={}))[${JSON.stringify(code)}]=${JSON.stringify(words)}\n`
+// Interface words of the fitting-room tools (photo measuring and 3D fitting).
+// src/data/tool-i18n/source.tsv lists the strings; <code>.txt translates them
+// line for line. Each language becomes a small script that the page loads
+// only when that language is shown. `npm test` insists on complete files.
+function generateToolWords() {
+  const out = {}
+  for (const code of toolWordCodes()) {
+    const { problems, words } = checkToolWords(code)
+    if (problems.length) console.warn(`tool-i18n: ${code}: ${problems.slice(0, 3).join('; ')}`)
+    if (words) out[code] = `(globalThis.ToolWords||(globalThis.ToolWords={}))[${JSON.stringify(code)}]=${JSON.stringify(words)}\n`
   }
   return out
 }
@@ -92,10 +77,10 @@ fs.writeFileSync(path.join(dist, 'content.js'), generateContentJs())
 fs.writeFileSync(path.join(dist, 'languages.js'), generateLanguagesJs())
 fs.writeFileSync(path.join(dist, 'technical.js'), generateTechnicalJs())
 
-const drapeWords = generateDrapeWords()
-fs.mkdirSync(path.join(dist, 'drape-i18n'), { recursive: true })
-for (const [code, script] of Object.entries(drapeWords)) fs.writeFileSync(path.join(dist, 'drape-i18n', `${code}.js`), script)
-const drapeWordsVersion = createHash('sha256').update(JSON.stringify(drapeWords)).digest('hex').slice(0, 10)
+const toolWords = generateToolWords()
+fs.mkdirSync(path.join(dist, 'tool-i18n'), { recursive: true })
+for (const [code, script] of Object.entries(toolWords)) fs.writeFileSync(path.join(dist, 'tool-i18n', `${code}.js`), script)
+const toolWordsVersion = createHash('sha256').update(JSON.stringify(toolWords)).digest('hex').slice(0, 10)
 
 copyDir(path.join(root, 'src/client'), dist)
 // b.png is only a source for scripts/turntable.mjs; the pages use the turn-N.webp sprites.
@@ -115,7 +100,7 @@ await bundle({
   platform: 'browser',
   target: ['es2020'],
   loader: { '.json': 'json' },
-  define: { 'process.env.NODE_ENV': '"production"', DRAPE_WORDS_VERSION: JSON.stringify(drapeWordsVersion) }
+  define: { 'process.env.NODE_ENV': '"production"', TOOL_WORDS_VERSION: JSON.stringify(toolWordsVersion) }
 })
 
 // GitHub Pages caches assets for ten minutes. A content hash in each asset URL

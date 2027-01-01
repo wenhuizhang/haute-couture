@@ -1,0 +1,246 @@
+Harap
+Kanang gilid
+Likod
+Kaliwang gilid
+Harap 45°
+Likod 45°
+manwal na inilagay
+maraming anggulo
+larawan sa harap
+batay sa tangkad
+karaniwang tantiya
+Naghihintay ng larawan
+Sinusuri…
+Hindi masuri
+Pasado ang kalidad
+Suriin ang larawan
+Na-calibrate na
+Hindi pa na-calibrate ang A4
+I-click ang apat na sulok ng A4
+{0} / 3–6 anggulo ang handa
+Dibdib
+Ilalim ng dibdib
+Baywang
+Balakang
+Itaas ng balakang
+Leeg
+Lapad ng balikat
+Haba ng likod
+Baywang hanggang balakang
+Baywang hanggang sahig
+Haba ng manggas
+Hita
+Tuhod
+Binti
+Haba ng tiro
+Kumpirmahin
+Klasipikasyong may paliwanag
+Batay sa proporsyon ng dibdib, baywang at balakang, at sa tangkad. Maaari mo itong palitan.
+Palitan ang hugis
+Harapan
+Likuran
+Harapan ng bestida
+Likuran ng bestida
+Harapan ng coat
+Harapan ng dyaket
+Likuran ng coat
+Likuran ng dyaket
+Manggas
+Ginagawa ang padron…
+Mga {0} cm ang lapad ng padron, higit sa {1} cm na lapad ng tela; ipihit ang mga piyesa o ayusin nang mas siksik.
+Pasado sa unang tsek sa {0} cm na lapad ng tela; ilatag pa rin nang maayos ang mga piyesa bago gumupit.
+Mga tsek sa padron
+Kasama na ang {0} cm na palugit sa tahi.
+I-print sa 100% at sukatin ang 5 cm na parisukat; gumawa muna ng pansubok na damit sa katsa bago gupitin ang totoong tela.
+I-download ang 1:1 SVG
+Papel
+Print sa maraming pahina
+I-download ang JSON ng mga sukat
+Hindi nagawa ang padron. Kumpirmahin ang lahat ng mahahalagang sukat.
+Kailangan ang na-calibrate na larawan sa harap, kanang gilid at likod.
+Lokal na pagsukat sa maraming anggulo
+Sa browser na ito lang sinusuri ang mga larawan. Tantiya lamang ang resulta: kumpirmahin ang mga sukat at gumawa ng pansubok na damit sa katsa.
+Walang upload · Walang iniimbak · Walang pagkakakilanlan
+Mga hakbang sa pagsukat
+Paghahanda
+Mga larawan
+Kalibrasyon
+Payo
+Padron
+Paghahanda at iskala
+Sinukat na tangkad
+Pumapayag akong iproseso ang mga larawan sa device na ito at nauunawaan kong tantiya lamang ang mga sukat.
+Mga tuntunin sa pagkuha
+Magsuot ng hapit at di-makintab na damit, tumayo sa natural na posisyong A, tiyaking kita ang ulo at mga paa, at huwag baguhin ang taas at layo ng camera. Ilagay ang A4 na papel sa kaparehong layo ng katawan mula sa camera.
+3–6 na larawan at kalibrasyon sa A4
+Alisin
+Pumili ng larawan
+Markahan ang A4
+Kanselahin ang pagsusuri
+Buuin ang mga sukat at 3D
+Tantiyang 3D, mga sukat at payo
+Gilid
+Wireframe
+Tantiyang katawan sa 3D
+Kumpirmahin ang mahahalagang sukat
+Isukat ang mga damit sa 3D
+Paggawa ng batayang padron
+Estilo
+Paldang buong bilog
+Paldang kalahating bilog
+Paldang pencil
+Paldang A-line
+Batayang bodice
+Batayang bestida
+Batayang pantalon
+Dyaket na walang aporo
+Batayang coat
+Haba
+Luwag sa disenyo
+Palugit sa tahi
+Lapad ng tela
+Kumpirmahin muna ang dibdib, baywang, balakang, lapad ng balikat, haba ng likod at haba ng tiro.
+Gawin ang padron
+Pumayag muna sa lokal na pagproseso.
+Lokal na pagsukat sa maraming anggulo at mga padron
+Gamit ang 3–6 na larawan, sinukat na tangkad at kalibrasyon sa A4, bumuo ng tantiyang katawan sa 3D, mga tantiyang sukat, payo sa disenyo at mga batayang padron. Hindi kailanman lumalabas sa browser na ito ang mga larawan.
+Pagsukat sa larawan at mga padron
+Virtual na pagsusukat sa 3D
+Mga tool
+Tangkad
+Pang-ibaba
+Pang-itaas
+Panlabas
+Posisyong A
+Nakababa ang braso
+Nakataas ang braso
+Posisyong T
+Humahakbang
+Magkalayo ang paa
+Plain
+Guhit-guhit
+De-kuwadro
+Polka dots
+Houndstooth
+Larawan
+Panel ng palda
+Harapan ng palda
+Likuran ng palda
+Harapan ng pantalon
+Likuran ng pantalon
+Masyadong masikip
+Kailangang nababanat
+Hapit
+Sakto
+Maluwag
+Napakaluwag
+Baywang
+Balakang
+Gitna ng hita
+Tuhod
+Binti
+Bukung-bukong
+Pulso
+Laylayan
+Manikin
+Damit
+Tela
+Kulay
+Display
+Ilaylay muli
+Paikutin
+Hangin
+Palakarin
+I-drag ang background para paikutin · i-drag ang tela para hilahin · Ctrl + scroll wheel para mag-zoom
+Hugis ng katawan
+Mga sukat mula sa larawan
+Tindig
+Sukat
+Pasadya sa sukat
+Luwag
+Buka ng laylayan
+Slit
+Hugis ng leeg
+Boat neck
+V-neck
+Bilog na leeg
+Bukasan sa harap
+Nakabutones
+Nakabukas
+Mga butones
+Siper
+I-reset ang padron
+Bigat
+Tigas
+Banat
+Print
+Kulay ng print
+Laki ng print
+Pumili ng larawan
+I-save ang timpla ng kulay
+Mapa ng hatak
+Mapa ng lapat
+Mesh
+Ipakita ang manikin
+Ipakita ang mga tahi
+Banggaan ng tela sa sarili
+Lapat
+Sa browser na ito lang kinukuwenta ang lahat; walang ina-upload.
+Tantiya lamang: gumawa muna ng pansubok na damit sa katsa bago gupitin ang tela.
+Katawan
+Damit
+I-pause
+I-simulate
+Sini-simulate…
+Pumirmi na
+Naka-pause
+Wala
+Lapat na pang-itaas
+Bestida
+Pantalon
+Dyaket
+Coat
+Sedang satin
+Lanang worsted
+Tweed
+Lino
+Tersiyopelo
+Organza
+Denim
+Katad
+Jersey na niniting
+Itaas ang nakikitang baywang at iwasan ang sobrang hahabang bahagi.
+Maiikling dyaket, paldang hanggang tuhod at mga patayong linyang kakulay.
+Itama muna ang haba ng likod bago ang kabuuang haba.
+Ilapat muna sa balakang, saka ipamahagi sa mga dart at tahi sa gilid ang bawas sa baywang.
+Binabalanse ng may-hubog na balikat, paldang A-line at tuwid na pantalon ang proporsyon.
+Tingnan kung umaangat mula sa balakang ang palda o pantalon.
+Tiyakin muna ang luwag sa tiyan bago dagdagan ang haba sa harap.
+Malalambot at tuwid na dyaket, bukas na harapan at mga patayong tahi na mababa ang contrast.
+Tingnan kung may mga guhit ng hatak sa butones at kung umaangat ang laylayan sa harap.
+Gumamit ng princess seam o mga dart, hindi lang ng mga tahi sa gilid.
+Panatilihin ang natural na baywang at sapat na buka ng laylayan para makahakbang.
+Suriin nang hiwa-hiwalay ang tuktok ng dibdib, linya ng baywang at luwag ng aporo.
+Buuin ang hugis sa istruktura at mga patong, nang hindi sobrang pinakikipot ang baywang.
+Amerikanang tuwid ang tabas, sinturon sa panloob na patong at contrast ng mga tela.
+Itaas ang mga braso para masuri ang luwag sa likod.
+Ibaba ang tuktok ng manggas o gumamit ng drop shoulder, at dagdagan ang lapad ng pang-ibaba.
+Iwasan ang makakapal at matitigas na shoulder pad.
+Yakapin ang sarili para masuri ang luwag sa likod at sa butas ng manggas.
+Ayusin nang hiwa-hiwalay ang haba ng katawan, ng manggas at ng ibaba ng baywang.
+Mahahabang coat, hati-hating kulay at mas malalaking detalye.
+Kumpirmahin ang taas ng mga bulsa, ng slit at ng sinturon.
+Piliin ang sukat ng balikat batay sa itaas na dibdib, saka dagdagan ang luwang para sa buong dibdib.
+Matatag na pagsasapaw, suportadong leeg ng damit at nababanat na telang maganda ang bagsak.
+Umupo at yumuko paharap para matiyak na natatakpan pa rin ang dibdib.
+I-edit ang mga punto
+Tahiin
+I-drag ang tuldok para baguhin ang hugis ng padron · i-double-click ang balangkas para magdagdag ng punto · i-double-click ang punto para alisin ito
+I-drag pataas ang marker sa kahabaan ng tahi para tastasin ito mula sa laylayan; i-drag pabalik pababa para tahiin muli.
+Tahi sa kaliwang gilid
+Tahi sa kanang gilid
+Tahi sa gitna ng likod
+bukas nang {0} cm
+natahi na
+Kuwelyo
+Facing ng lapel

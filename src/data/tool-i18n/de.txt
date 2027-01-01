@@ -1,0 +1,246 @@
+Vorn
+Rechte Seite
+Hinten
+Linke Seite
+Vorn 45°
+Hinten 45°
+manuell eingegeben
+mehrere Ansichten
+Foto von vorn
+aus Körpergröße
+Faustregel
+Warten auf Foto
+Analyse läuft…
+Analyse nicht möglich
+Qualität in Ordnung
+Foto prüfen
+Kalibriert
+A4 nicht kalibriert
+Die vier Ecken des A4-Blatts anklicken
+{0} / 3–6 Ansichten fertig
+Brustumfang
+Unterbrustumfang
+Taillenumfang
+Hüftumfang
+Oberer Hüftumfang
+Halsumfang
+Schulterbreite
+Rückenlänge
+Hüfttiefe
+Taille bis Boden
+Ärmellänge
+Oberschenkelumfang
+Knieumfang
+Wadenumfang
+Schrittbogenlänge
+Bestätigen
+Nachvollziehbare Einordnung
+Grundlage: Verhältnis von Brust, Taille und Hüfte sowie Körpergröße. Die Einordnung lässt sich unten ändern.
+Figurtyp manuell wählen
+Vorderteil
+Rückenteil
+Vorderteil Kleid
+Rückenteil Kleid
+Vorderteil Mantel
+Vorderteil Jacke
+Rückenteil Mantel
+Rückenteil Jacke
+Ärmel
+Schnittmuster wird erstellt…
+Das Schnittmuster ist etwa {0} cm breit und damit breiter als die Stoffbreite von {1} cm; Teile drehen oder ineinanderschieben.
+Eine erste Prüfung mit {0} cm Stoffbreite ist bestanden; vor dem Zuschnitt die Teile trotzdem sorgfältig auflegen.
+Schnittprüfung
+Eine Nahtzugabe von {0} cm ist enthalten.
+Mit 100% Skalierung drucken und das Quadrat von 5 cm nachmessen; vor dem Zuschnitt des endgültigen Stoffs ein Nesselmodell nähen.
+SVG 1:1 herunterladen
+Papier
+Mehrseitiger Druck
+Maße als JSON herunterladen
+Das Schnittmuster konnte nicht erstellt werden. Bitte alle wichtigen Maße bestätigen.
+Erforderlich sind kalibrierte Fotos von vorn, von rechts und von hinten.
+Lokales Maßnehmen aus mehreren Ansichten
+Die Fotos werden nur in diesem Browser ausgewertet. Die Ergebnisse sind Schätzwerte: Maße bestätigen und ein Nesselmodell nähen.
+Kein Upload · Keine Speicherung · Keine Identifizierung
+Schritte beim Maßnehmen
+Vorbereitung
+Fotos
+Kalibrierung
+Empfehlungen
+Schnittmuster
+Vorbereitung und Maßstab
+Gemessene Körpergröße
+Ich stimme der Verarbeitung auf diesem Gerät zu und weiß, dass die Maße Schätzwerte sind.
+Anforderungen an die Fotos
+Eng anliegende, matte Kleidung tragen, locker in A-Pose stehen, Kopf und Füße im Bild behalten sowie Höhe und Abstand der Kamera nicht verändern. Das A4-Blatt in derselben Tiefe wie den Körper platzieren.
+3–6 Fotos und A4-Kalibrierung
+Entfernen
+Foto wählen
+A4-Blatt markieren
+Analyse abbrechen
+Maße und 3D erstellen
+3D-Näherung, Maße und Empfehlungen
+Seite
+Drahtgitter
+Angenäherter 3D-Körper
+Wichtige Maße bestätigen
+Kleidung in 3D anprobieren
+Grundschnitt erstellen
+Modell
+Tellerrock
+Halber Tellerrock
+Bleistiftrock
+A-Linien-Rock
+Grundschnitt Oberteil
+Grundschnitt Kleid
+Grundschnitt Hose
+Ungefütterte Jacke
+Grundschnitt Mantel
+Länge
+Designzugabe
+Nahtzugabe
+Stoffbreite
+Zuerst Brust, Taille, Hüfte, Schulterbreite, Rückenlänge und Schrittbogenlänge bestätigen.
+Schnittmuster erstellen
+Zuerst der lokalen Verarbeitung zustimmen.
+Lokales Maßnehmen aus mehreren Ansichten und Schnittmuster
+Aus 3–6 Fotos, der gemessenen Körpergröße und einer A4-Kalibrierung entstehen ein angenäherter 3D-Körper, geschätzte Maße, Gestaltungstipps und Grundschnitte. Die Fotos verlassen diesen Browser nie.
+Fotovermessung und Schnittmuster
+Virtuelle 3D-Anprobe
+Werkzeuge
+Körpergröße
+Unterteil
+Oberteil
+Jacke/Mantel
+A-Pose
+Arme gesenkt
+Arme gehoben
+T-Pose
+Schrittstellung
+Breiter Stand
+Uni
+Streifen
+Karo
+Tupfen
+Hahnentritt
+Bild
+Rockbahn
+Vorderrock
+Hinterrock
+Vorderhose
+Hinterhose
+Zu eng
+Nur mit Stretch
+Eng anliegend
+Figurnah
+Locker
+Sehr weit
+Taille
+Hüfte
+Oberschenkelmitte
+Knie
+Wade
+Knöchel
+Handgelenk
+Saum
+Avatar
+Kleidung
+Stoff
+Farbe
+Darstellung
+Neu drapieren
+Drehteller
+Wind
+Gehen
+Hintergrund ziehen, um die Ansicht zu drehen · am Stoff ziehen, um ihn zu bewegen · Ctrl + Mausrad zum Zoomen
+Figurtyp
+Maße aus Fotos
+Pose
+Größe
+Nach Maß
+Weitenzugabe
+Saumweite
+Schlitz
+Ausschnitt
+U-Boot-Ausschnitt
+V-Ausschnitt
+Rundausschnitt
+Verschluss vorn
+Zugeknöpft
+Offen
+Knöpfe
+Reißverschluss
+Schnitt zurücksetzen
+Gewicht
+Steifigkeit
+Dehnbarkeit
+Muster
+Musterfarbe
+Mustergröße
+Bild wählen
+Farbvariante speichern
+Dehnungskarte
+Passformkarte
+Gitternetz
+Avatar anzeigen
+Nähte anzeigen
+Selbstkollision des Stoffs
+Passform
+Alles wird in diesem Browser berechnet; nichts wird hochgeladen.
+Nur eine Näherung: vor dem Zuschnitt ein Nesselmodell nähen.
+Körper
+Fertigmaß
+Anhalten
+Simulieren
+Simulation läuft…
+Zur Ruhe gekommen
+Angehalten
+Keines
+Figurnahes Oberteil
+Kleid
+Hose
+Jacke
+Mantel
+Seidensatin
+Kammgarn
+Tweed
+Leinen
+Samt
+Organza
+Denim
+Leder
+Jersey
+Die Taille optisch höher setzen und überlange Partien vermeiden.
+Kurze Jacken, knielange Röcke und senkrechte Linien Ton in Ton.
+Erst die Rückenlänge korrigieren, dann die Gesamtlänge.
+Zuerst an die Hüfte anpassen, dann die Taillierung verteilen.
+Betonte Schultern, A-Linien-Röcke und gerade Hosen gleichen die Proportionen aus.
+Prüfen, ob Rock oder Hose von der Hüfte nach oben rutschen.
+Erst genug Weite am Bauch sichern, dann vorn Länge zugeben.
+Weiche, gerade Jacken, offene Fronten und kontrastarme Längsnähte.
+Auf Zugfalten an den Knöpfen und einen hochsteigenden Vordersaum achten.
+Prinzessnähte oder Abnäher nutzen, nicht nur die Seitennähte.
+Die natürliche Taille beibehalten und genug Saumweite lassen.
+Brustpunkt, Taillenlinie und Weitenzugabe im Futter getrennt prüfen.
+Form durch Schnittführung und Lagen aufbauen, ohne zu stark zu taillieren.
+Gerade Schneiderjacken, ein Gürtel unter der Jacke und Materialkontraste.
+Die Arme heben, um die Weitenzugabe im Rücken zu prüfen.
+Die Armkugel flacher anlegen oder eine überschnittene Schulter wählen und unten Weite zugeben.
+Steife, dicke Schulterpolster vermeiden.
+Sich selbst umarmen, um die Weitenzugabe an Rücken und Armloch zu prüfen.
+Die Längen von Oberkörper, Ärmeln und dem Bereich unterhalb der Taille getrennt anpassen.
+Lange Mäntel, Farbblöcke und größer angelegte Details.
+Höhe von Taschen, Schlitz und Gürtel prüfen.
+Die Schulterpartie nach dem Oberbrustumfang wählen, dann Weite für die volle Brust zugeben.
+Stabiler Übertritt, gestützte Ausschnittkanten und fließende Stretchstoffe.
+Hinsetzen und vorbeugen, um zu prüfen, ob alles bedeckt bleibt.
+Punkte bearbeiten
+Nähen
+Punkt ziehen, um das Schnittmuster umzuformen · Doppelklick auf die Kontur fügt einen Punkt hinzu · Doppelklick auf einen Punkt entfernt ihn
+Die Markierung an einer Naht nach oben ziehen, um sie vom Saum her aufzutrennen; wieder nach unten ziehen, um sie zu schließen.
+Linke Seitennaht
+Rechte Seitennaht
+Hintere Mittelnaht
+{0} cm offen
+geschlossen
+Kragen
+Reversbesatz

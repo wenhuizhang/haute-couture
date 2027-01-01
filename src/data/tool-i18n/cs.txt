@@ -1,0 +1,246 @@
+Zepředu
+Zprava
+Zezadu
+Zleva
+Zepředu 45°
+Zezadu 45°
+zadáno ručně
+z více pohledů
+z fotky zepředu
+podle výšky
+orientační odhad
+Čeká se na fotku
+Analyzuje se…
+Analýza se nezdařila
+Kvalita v pořádku
+Zkontrolujte fotku
+Zkalibrováno
+Chybí kalibrace A4
+Klikněte na čtyři rohy listu A4
+Hotové pohledy: {0} ze 3–6
+Obvod hrudníku
+Obvod pod prsy
+Obvod pasu
+Obvod boků
+Horní obvod boků
+Obvod krku
+Šířka ramen
+Délka zad
+Od pasu k bokům
+Od pasu k zemi
+Délka rukávu
+Obvod stehna
+Obvod kolena
+Obvod lýtka
+Délka sedového švu
+Potvrdit
+Klasifikace s vysvětlením
+Vychází z poměru hrudníku, pasu a boků a z výšky. Typ můžete změnit ručně.
+Ruční volba postavy
+Přední díl
+Zadní díl
+Přední díl šatů
+Zadní díl šatů
+Přední díl kabátu
+Přední díl saka
+Zadní díl kabátu
+Zadní díl saka
+Rukáv
+Vytváří se střih…
+Střih je široký asi {0} cm, což je víc než šířka látky {1} cm; díly otočte nebo je poskládejte těsněji.
+První kontrola vůči šířce látky {0} cm prošla; před stříháním díly řádně rozložte.
+Kontroly střihu
+Přídavek na švy {0} cm je započítán.
+Tiskněte v měřítku 100% a zkontrolujte čtverec 5 cm; před stříháním výsledné látky ušijte zkušební model.
+Stáhnout SVG 1:1
+Papír
+Tisk na více listů
+Stáhnout míry v JSON
+Střih se nepodařilo vytvořit. Potvrďte všechny klíčové míry.
+Jsou potřeba zkalibrované fotky zepředu, zprava a zezadu.
+Místní měření z více pohledů
+Fotky se analyzují jen v tomto prohlížeči. Výsledky jsou odhady: potvrďte míry a ušijte zkušební model.
+Bez nahrávání · Bez ukládání · Bez identifikace
+Kroky měření
+Příprava
+Fotky
+Kalibrace
+Rady
+Střih
+Příprava a měřítko
+Změřená výška
+Souhlasím se zpracováním v tomto zařízení a rozumím, že míry jsou odhady.
+Požadavky na focení
+Oblečte si přiléhavé matné oblečení, postavte se do přirozené A-pózy, hlava i chodidla musí být vidět a výška i vzdálenost fotoaparátu se nesmí měnit. List A4 umístěte do stejné hloubky jako tělo.
+3–6 fotek a kalibrace A4
+Odebrat
+Vybrat fotku
+Označit list A4
+Zrušit analýzu
+Vytvořit míry a 3D
+Přibližný 3D model, míry a rady
+Z boku
+Drátěný model
+Přibližný 3D model těla
+Potvrdit klíčové míry
+Vyzkoušet oděvy ve 3D
+Tvorba základního střihu
+Model
+Kolová sukně
+Půlkolová sukně
+Pouzdrová sukně
+Áčková sukně
+Základní střih živůtku
+Základní šaty
+Základní střih kalhot
+Sako bez podšívky
+Základní kabát
+Délka
+Modelová volnost
+Přídavek na švy
+Šířka látky
+Nejprve potvrďte obvod hrudníku, pasu a boků, šířku ramen, délku zad a délku sedového švu.
+Vytvořit střih
+Nejprve odsouhlaste místní zpracování.
+Místní měření z více pohledů a střihy
+Ze 3–6 fotek, změřené výšky a kalibrace A4 vznikne přibližný 3D model těla, odhadnuté míry, návrhářské rady a základní střihy. Fotky tento prohlížeč neopustí.
+Měření z fotek a střihy
+Virtuální 3D zkouška
+Nástroje
+Výška
+Spodní díl
+Horní díl
+Svrchní oděv
+A-póza
+Ruce podél těla
+Zvednuté ruce
+T-póza
+Výkrok
+Stoj rozkročný
+Jednobarevný
+Pruhy
+Káro
+Puntíky
+Pepito
+Obrázek
+Díl sukně
+Přední díl sukně
+Zadní díl sukně
+Přední díl kalhot
+Zadní díl kalhot
+Příliš těsné
+Vyžaduje pružnost
+Přiléhavé
+Padnoucí
+Volné
+Velmi volné
+Pas
+Boky
+Polovina stehna
+Koleno
+Lýtko
+Kotník
+Zápěstí
+Dolní kraj
+Figurína
+Oděv
+Látka
+Barva
+Zobrazení
+Znovu obléct
+Točna
+Vítr
+Chůze
+Tažením pozadí otáčíte pohledem · tažením za látku ji natáhnete · Ctrl + kolečko přibližuje
+Typ postavy
+Míry z fotek
+Póza
+Velikost
+Na míru
+Volnost
+Rozšíření
+Rozparek
+Výstřih
+Lodičkový
+Do V
+Kulatý
+Zapínání
+Zapnuté
+Rozepnuté
+Knoflíky
+Zip
+Obnovit střih
+Gramáž
+Tuhost
+Pružnost
+Vzor
+Barva vzoru
+Velikost vzoru
+Vybrat obrázek
+Uložit barevnou variantu
+Mapa napětí
+Mapa přiléhavosti
+Síť
+Zobrazit figurínu
+Zobrazit švy
+Vlastní kolize látky
+Padnutí
+Vše se počítá v tomto prohlížeči; nic se nikam nenahrává.
+Jde jen o přiblížení: před stříháním látky ušijte zkušební model.
+Tělo
+Oděv
+Pozastavit
+Simulovat
+Simuluje se…
+Ustáleno
+Pozastaveno
+Žádný
+Vypasovaný top
+Šaty
+Kalhoty
+Sako
+Kabát
+Hedvábný satén
+Česaná vlna
+Tvíd
+Len
+Samet
+Organza
+Džínovina
+Kůže
+Žerzej
+Opticky zvyšte pas a vyhněte se příliš dlouhým úsekům.
+Krátká saka, sukně ke kolenům a svislé linie tón v tónu.
+Nejprve opravte délku zad, teprve potom celkovou délku.
+Nejprve střih přizpůsobte bokům, potom rozdělte vybrání v pase mezi záševky a boční švy.
+Vypracovaná ramena, áčkové sukně a rovné kalhoty vyvažují proporce.
+Zkontrolujte, zda sukně nebo kalhoty nevyjíždějí od boků nahoru.
+Nejprve zajistěte volnost přes břicho, potom přidejte délku předního dílu.
+Měkká rovná saka, nošená rozepnutá, a svislé švy s nízkým kontrastem.
+Zkontrolujte, zda se u knoflíků netvoří tahové záhyby a zda se přední dolní kraj nezvedá.
+Použijte princesové švy nebo záševky, ne jen boční švy.
+Zachovejte přirozený pas a dostatečnou šířku dolního kraje.
+Zvlášť ověřte prsní bod, pasovou linii a volnost podšívky.
+Tvar budujte konstrukcí a vrstvením, bez nadměrného vybrání v pase.
+Saka rovného střihu, pásek pod sakem a kontrast materiálů.
+Zvedněte paže a ověřte volnost na zádech.
+Snižte rukávovou hlavici nebo použijte spadlé rameno a rozšiřte dolní kraj sukně či kalhot.
+Vyhněte se tuhým a silným ramenním vycpávkám.
+Obejměte se pažemi a ověřte volnost na zádech a v průramku.
+Délku trupu, rukávů a části pod pasem upravujte zvlášť.
+Dlouhé kabáty, barevné bloky a detaily ve větším měřítku.
+Ověřte výšku kapes, rozparku a pásku.
+Velikost v ramenou volte podle obvodu nad prsy, potom přidejte objem pro plná prsa.
+Stabilní překrytí, zpevněný výstřih a splývavá pružná látka.
+Sedněte si a předkloňte se, abyste ověřili, že výstřih dostatečně kryje.
+Úprava bodů
+Šití
+Tažením bodu změníte tvar střihu · dvojklikem na obrys přidáte bod · dvojklikem na bod ho odstraníte
+Tažením značky po švu nahoru šev rozpáráte od dolního kraje; tažením zpět dolů jej znovu sešijete.
+Levý boční šev
+Pravý boční šev
+Zadní středový šev
+rozpáráno {0} cm
+sešito
+Límec
+Podsádka klopy

@@ -1,0 +1,246 @@
+Iš priekio
+Iš dešinės
+Iš nugaros
+Iš kairės
+Iš priekio 45°
+Iš nugaros 45°
+įvesta ranka
+iš kelių vaizdų
+nuotrauka iš priekio
+pagal ūgį
+apytikris įvertis
+Laukiama nuotraukos
+Analizuojama…
+Nepavyko išanalizuoti
+Kokybė tinkama
+Patikrinkite nuotrauką
+Sukalibruota
+A4 nesukalibruotas
+Spustelėkite keturis A4 kampus
+Paruošta vaizdų: {0} / 3–6
+Krūtinės apimtis
+Apimtis po krūtine
+Liemens apimtis
+Klubų apimtis
+Viršutinė klubų apimtis
+Kaklo apimtis
+Pečių plotis
+Nugaros ilgis iki liemens
+Nuo liemens iki klubų
+Nuo liemens iki grindų
+Rankovės ilgis
+Šlaunies apimtis
+Kelio apimtis
+Blauzdos apimtis
+Klyno ilgis
+Patvirtinti
+Klasifikavimas su paaiškinimu
+Remiamasi krūtinės, liemens ir klubų santykiais bei ūgiu. Galite pakeisti.
+Keisti figūros tipą
+Priekis
+Nugara
+Suknelės priekis
+Suknelės nugara
+Palto priekis
+Švarko priekis
+Palto nugara
+Švarko nugara
+Rankovė
+Kuriama iškarpa…
+Iškarpa yra apie {0} cm pločio – platesnė už {1} cm audinio plotį; pasukite detales arba išdėstykite jas glaudžiau.
+Pirminė patikra pagal {0} cm audinio plotį pavyko; prieš kirpdami detales išdėstykite kaip reikiant.
+Iškarpos patikros
+Įskaičiuota {0} cm siūlių užlaida.
+Spausdinkite 100% masteliu ir patikrinkite 5 cm kvadratą; prieš kirpdami tikrąjį audinį pasiūkite bandomąjį modelį.
+Atsisiųsti SVG 1:1
+Popierius
+Spausdinti per kelis lapus
+Atsisiųsti matmenis (JSON)
+Iškarpos sukurti nepavyko. Patvirtinkite visus svarbiausius matmenis.
+Reikia sukalibruotų nuotraukų iš priekio, iš dešinės ir iš nugaros.
+Vietinis matavimas iš kelių vaizdų
+Nuotraukos analizuojamos tik šioje naršyklėje. Rezultatai apytiksliai: patvirtinkite matmenis ir pasiūkite bandomąjį modelį.
+Neįkeliama · Nesaugoma · Tapatybė nenustatoma
+Matavimo žingsniai
+Pasiruošimas
+Nuotraukos
+Kalibravimas
+Patarimai
+Iškarpa
+Pasiruošimas ir mastelis
+Išmatuotas ūgis
+Sutinku, kad nuotraukos būtų apdorojamos šiame įrenginyje, ir suprantu, kad matmenys apytiksliai.
+Fotografavimo reikalavimai
+Vilkėkite prigludusius matinius drabužius, stovėkite natūralia A poza, galva ir pėdos turi matytis, o fotoaparato aukščio ir atstumo nekeiskite. A4 lapą padėkite tame pačiame gylyje kaip kūnas.
+3–6 nuotraukos ir A4 kalibravimas
+Pašalinti
+Pasirinkti nuotrauką
+Pažymėti A4 lapą
+Atšaukti analizę
+Sukurti matmenis ir 3D
+Apytikslis 3D vaizdas, matmenys ir patarimai
+Iš šono
+Karkasas
+Apytikslis 3D kūnas
+Svarbiausių matmenų patvirtinimas
+Pasimatuoti drabužius 3D
+Bazinės iškarpos kūrimas
+Modelis
+Saulės kirpimo sijonas
+Pussaulės kirpimo sijonas
+Pieštukinis sijonas
+A formos sijonas
+Bazinis liemuo
+Bazinė suknelė
+Bazinės kelnės
+Švarkas be pamušalo
+Bazinis paltas
+Ilgis
+Modelio laisvumas
+Siūlių užlaida
+Audinio plotis
+Pirmiausia patvirtinkite krūtinę, liemenį, klubus, pečių plotį, nugaros ilgį iki liemens ir klyno ilgį.
+Kurti iškarpą
+Pirmiausia sutikite su vietiniu apdorojimu.
+Vietinis matavimas iš kelių vaizdų ir iškarpos
+Iš 3–6 nuotraukų, išmatuoto ūgio ir A4 kalibravimo sukuriamas apytikslis 3D kūnas, apytiksliai matmenys, dizaino patarimai ir bazinės iškarpos. Nuotraukos niekada nepalieka šios naršyklės.
+Matavimas iš nuotraukų ir iškarpos
+3D virtualus primatavimas
+Įrankiai
+Ūgis
+Apatinė dalis
+Viršutinė dalis
+Viršutinis drabužis
+A poza
+Nuleistos rankos
+Pakeltos rankos
+T poza
+Žengiant
+Plati stovėsena
+Vienspalvis
+Dryžiai
+Langeliai
+Žirneliai
+Žąsų pėdelės
+Paveikslėlis
+Sijono detalė
+Sijono priekis
+Sijono užpakalinė dalis
+Kelnių priekis
+Kelnių užpakalinė dalis
+Per ankšta
+Reikia tamprumo
+Prigludę
+Kaip tik
+Laisva
+Labai laisva
+Liemuo
+Klubai
+Šlaunies vidurys
+Kelis
+Blauzda
+Čiurna
+Riešas
+Apačia
+Manekenas
+Drabužis
+Audinys
+Spalva
+Rodymas
+Drapiruoti iš naujo
+Sukamasis stovas
+Vėjas
+Ėjimas
+Vilkite foną, kad pasuktumėte vaizdą · vilkite audinį, kad jį patrauktumėte · Ctrl + ratukas – mastelis
+Figūros tipas
+Matmenys iš nuotraukų
+Poza
+Dydis
+Pagal matmenis
+Laisvumas
+Platėjimas
+Skeltukas
+Iškirptė
+Laivelio iškirptė
+V formos iškirptė
+Apvali iškirptė
+Priekio užsegimas
+Užsegta
+Atsegta
+Sagos
+Užtrauktukas
+Atkurti iškarpą
+Gramatūra
+Standumas
+Tamprumas
+Raštas
+Rašto spalva
+Rašto dydis
+Pasirinkti paveikslėlį
+Išsaugoti spalvų variantą
+Įtempimo žemėlapis
+Prigludimo žemėlapis
+Tinklelis
+Rodyti manekeną
+Rodyti siūles
+Audinio susidūrimas su savimi
+Prigludimas
+Viskas skaičiuojama šioje naršyklėje; niekas niekur neįkeliama.
+Apytikslė simuliacija: prieš kirpdami audinį pasiūkite bandomąjį modelį.
+Kūnas
+Drabužis
+Pristabdyti
+Simuliuoti
+Simuliuojama…
+Nusistovėjo
+Pristabdyta
+Nėra
+Prigludusi palaidinė
+Suknelė
+Kelnės
+Švarkas
+Paltas
+Šilko atlasas
+Šukuotinė vilna
+Tvidas
+Linas
+Aksomas
+Organza
+Džinsas
+Oda
+Džersis
+Vizualiai pakelkite liemens liniją ir venkite per ilgų plotų.
+Trumpi švarkai, sijonai iki kelių ir to paties tono vertikalios linijos.
+Pirmiausia pataisykite nugaros ilgį iki liemens, tik tada – bendrą ilgį.
+Pirmiausia pritaikykite per klubus, tada liemens susiaurinimą paskirstykite įsiuvams ir šoninėms siūlėms.
+Išryškinti pečiai, A formos sijonai ir tiesios kelnės subalansuoja proporcijas.
+Patikrinkite, ar sijonas arba kelnės nekyla nuo klubų aukštyn.
+Pirmiausia užtikrinkite laisvumą per pilvą, tik tada pridėkite priekio ilgio.
+Minkšti tiesūs švarkai, atviras priekis ir mažo kontrasto vertikalios siūlės.
+Patikrinkite, ar prie sagų nesusidaro tempimo raukšlių ir ar nekyla priekio apačia.
+Naudokite reljefines siūles arba įsiuvus, o ne vien šonines siūles.
+Išlaikykite natūralią liemens liniją ir pakankamą apačios plotį.
+Aukščiausią krūtinės tašką, liemens liniją ir pamušalo laisvumą tikrinkite atskirai.
+Formą kurkite konstrukcija ir sluoksniais, per daug nesiaurindami liemens.
+Tiesaus kirpimo švarkai, diržas ant apatinio sluoksnio ir medžiagų kontrastas.
+Pakelkite rankas ir patikrinkite nugaros laisvumą.
+Pažeminkite rankovės galvutę arba rinkitės nuleistą petį ir pridėkite pločio apatinėje dalyje.
+Venkite standžių storų petukų.
+Apsikabinkite save ir patikrinkite nugaros bei rankovių angų laisvumą.
+Nugaros ilgį, rankovių ilgį ir ilgį žemiau liemens koreguokite atskirai.
+Ilgi paltai, spalvų skaidymas ir stambesnės detalės.
+Patikrinkite kišenių, skeltuko ir diržo aukštį.
+Pečių dydį rinkitės pagal viršutinę krūtinės apimtį, tada pridėkite apimties krūtinei.
+Stabilus persidengimas, sutvirtintos iškirptės ir krintantys tamprūs audiniai.
+Atsisėskite ir pasilenkite į priekį – patikrinkite, ar iškirptė pakankamai dengia.
+Redaguoti taškus
+Siuvimas
+Vilkite tašką, kad pakeistumėte iškarpos formą · dukart spustelėkite kontūrą, kad pridėtumėte tašką · dukart spustelėkite tašką, kad jį pašalintumėte
+Vilkite žymeklį siūle aukštyn, kad ją išardytumėte nuo apačios; vilkite atgal žemyn, kad vėl susiūtumėte.
+Kairė šoninė siūlė
+Dešinė šoninė siūlė
+Nugaros vidurio siūlė
+išardyta {0} cm
+susiūta
+Apykaklė
+Paatlapis

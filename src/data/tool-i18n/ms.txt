@@ -1,0 +1,246 @@
+Depan
+Sisi kanan
+Belakang
+Sisi kiri
+Depan 45°
+Belakang 45°
+diisi manual
+berbilang sudut
+foto depan
+daripada ketinggian
+anggaran kasar
+Menunggu foto
+Menganalisis…
+Tidak dapat dianalisis
+Lulus semakan kualiti
+Semak foto
+Ditentukur
+A4 belum ditentukur
+Klik keempat-empat bucu A4
+{0} / 3–6 sudut foto sedia
+Lilitan dada
+Lilitan bawah dada
+Lilitan pinggang
+Lilitan pinggul
+Lilitan pinggul atas
+Lilitan leher
+Lebar bahu
+Tengkuk ke pinggang
+Pinggang ke pinggul
+Pinggang ke lantai
+Labuh lengan
+Lilitan paha
+Lilitan lutut
+Lilitan betis
+Panjang cawat
+Sahkan
+Pengelasan berserta penjelasan
+Berdasarkan nisbah dada, pinggang, pinggul dan ketinggian. Anda boleh menukarnya.
+Tukar bentuk badan
+Badan depan
+Badan belakang
+Gaun depan
+Gaun belakang
+Kot depan
+Jaket depan
+Kot belakang
+Jaket belakang
+Lengan
+Menjana pola…
+Lebar pola kira-kira {0} cm, melebihi lebar kain {1} cm; pusingkan kepingan pola atau susun dengan lebih rapat.
+Semakan awal terhadap lebar kain {0} cm lulus; susun atur kepingan pola dengan teliti sebelum memotong.
+Semakan pola
+Basi kelim {0} cm sudah disertakan.
+Cetak pada 100% dan semak petak 5 cm; buat baju percubaan daripada belacu sebelum memotong kain sebenar.
+Muat turun SVG 1:1
+Kertas
+Cetak berbilang helaian
+Muat turun JSON ukuran
+Pola gagal dijana. Sahkan semua ukuran penting.
+Foto depan, sisi kanan dan belakang yang telah ditentukur diperlukan.
+Pengukuran setempat berbilang sudut
+Foto dianalisis dalam pelayar ini sahaja. Hasilnya hanyalah anggaran: sahkan ukuran dan buat baju percubaan daripada belacu.
+Tiada muat naik · Tiada simpanan · Tiada pengecaman identiti
+Langkah pengukuran
+Persediaan
+Foto
+Penentukuran
+Saranan
+Pola
+Persediaan dan skala
+Ketinggian yang diukur
+Saya bersetuju foto diproses pada peranti ini dan faham bahawa ukuran hanyalah anggaran.
+Syarat penggambaran
+Pakai pakaian sendat yang tidak berkilat, berdiri dalam posisi A yang bersahaja, pastikan kepala dan kaki kelihatan, serta kekalkan ketinggian dan jarak kamera. Letakkan kertas A4 pada jarak yang sama dari kamera seperti badan.
+3–6 foto dan penentukuran A4
+Buang
+Pilih foto
+Tandakan kertas A4
+Batalkan analisis
+Jana ukuran dan 3D
+Anggaran 3D, ukuran dan saranan
+Sisi
+Rangka dawai
+Anggaran badan 3D
+Sahkan ukuran penting
+Cuba pakaian dalam 3D
+Penjanaan pola asas
+Fesyen
+Skirt bulatan penuh
+Skirt separuh bulatan
+Skirt pensel
+Skirt potongan A
+Pola asas badan
+Gaun asas
+Pola asas seluar
+Jaket tanpa kain lapik
+Kot asas
+Labuh
+Kelonggaran rekaan
+Basi kelim
+Lebar kain
+Sahkan dahulu lilitan dada, pinggang, pinggul, lebar bahu, ukuran tengkuk ke pinggang dan panjang cawat.
+Jana pola
+Beri persetujuan pemprosesan setempat dahulu.
+Pengukuran setempat berbilang sudut dan pola
+Gunakan 3–6 foto, ketinggian yang diukur dan penentukuran A4 untuk membina anggaran badan 3D, anggaran ukuran, saranan rekaan dan pola asas. Foto tidak sekali-kali keluar dari pelayar ini.
+Pengukuran melalui foto dan pola
+Cuba pakaian maya 3D
+Alatan
+Ketinggian
+Pakaian bawah
+Pakaian atas
+Pakaian luar
+Posisi A
+Lengan ke bawah
+Lengan diangkat
+Posisi T
+Melangkah
+Kaki terbuka
+Tanpa corak
+Jalur
+Petak-petak
+Polka dot
+Houndstooth
+Imej
+Panel skirt
+Skirt depan
+Skirt belakang
+Seluar depan
+Seluar belakang
+Terlalu ketat
+Perlu kain anjal
+Sendat
+Padan
+Longgar
+Sangat longgar
+Pinggang
+Pinggul
+Tengah paha
+Lutut
+Betis
+Buku lali
+Pergelangan tangan
+Kelepet
+Patung
+Pakaian
+Kain
+Warna
+Paparan
+Jatuhkan semula
+Meja putar
+Angin
+Berjalan
+Seret latar untuk memutar · seret kain untuk menariknya · Ctrl + roda tetikus untuk zum
+Bentuk badan
+Ukuran daripada foto
+Posisi
+Saiz
+Ikut ukuran badan
+Kelonggaran
+Kembang
+Belahan
+Garisan leher
+Leher bot
+Leher V
+Leher bulat
+Bukaan depan
+Berbutang
+Terbuka
+Butang
+Zip
+Set semula pola
+Berat
+Kekakuan
+Keanjalan
+Corak
+Warna corak
+Saiz corak
+Pilih imej
+Simpan varian warna
+Peta regangan
+Peta padanan
+Jejaring
+Tunjukkan patung
+Tunjukkan kelim
+Perlanggaran kain dengan kain
+Padanan
+Semuanya dikira dalam pelayar ini; tiada apa-apa dimuat naik.
+Anggaran sahaja: buat baju percubaan daripada belacu sebelum memotong kain.
+Badan
+Pakaian
+Jeda
+Simulasikan
+Menjalankan simulasi…
+Stabil
+Dijeda
+Tiada
+Baju ikut bentuk badan
+Gaun
+Seluar panjang
+Jaket
+Kot
+Satin sutera
+Wul worsted
+Tweed
+Linen
+Baldu
+Organza
+Denim
+Kulit
+Kain jersi
+Naikkan garisan pinggang visual dan elakkan bahagian yang terlalu panjang.
+Jaket pendek, skirt paras lutut dan garisan menegak sewarna.
+Betulkan ukuran tengkuk ke pinggang dahulu, kemudian tentukan labuh keseluruhan.
+Padankan pinggul dahulu, kemudian agihkan pengecilan pinggang pada lisu dan kelim sisi.
+Bahu berstruktur, skirt potongan A dan seluar lurus mengimbangkan perkadaran.
+Semak sama ada skirt atau seluar terangkat naik dari pinggul.
+Pastikan kelonggaran perut mencukupi sebelum menambah labuh depan.
+Jaket lurus yang lembut, bahagian depan terbuka dan kelim menegak berkontras rendah.
+Semak garisan tegang di sekitar butang dan kelepet depan yang terangkat.
+Gunakan garisan princess atau lisu, bukan kelim sisi sahaja.
+Kekalkan pinggang semula jadi dan lebar kelepet yang cukup untuk melangkah.
+Semak puncak dada, garisan pinggang dan kelonggaran kain lapik secara berasingan.
+Bina bentuk melalui struktur dan lapisan tanpa mengecilkan pinggang berlebihan.
+Sut potongan lurus, tali pinggang pada lapisan dalam dan kontras tekstur kain.
+Angkat lengan untuk menyemak kelonggaran belakang.
+Rendahkan kepala lengan atau gunakan bahu jatuh, dan tambah lebar pada pakaian bawah.
+Elakkan pad bahu yang tebal dan keras.
+Peluk diri sendiri untuk menguji kelonggaran belakang dan lubang lengan.
+Laraskan labuh badan, lengan dan bahagian bawah pinggang secara berasingan.
+Kot labuh, blok warna dan perincian berskala lebih besar.
+Sahkan ketinggian poket, belahan dan tali pinggang.
+Pilih rangka bahu berdasarkan lilitan dada atas, kemudian tambah isi padu untuk dada penuh.
+Tindihan depan yang stabil, garisan leher yang disokong dan kain anjal yang jatuh lembut.
+Duduk dan tunduk ke depan untuk menyemak sama ada garisan leher masih menutup.
+Sunting titik
+Jahit
+Seret titik untuk mengubah bentuk pola · klik dua kali garisan luar untuk menambah titik · klik dua kali titik untuk membuangnya
+Seret penanda ke atas sepanjang kelim untuk menetasnya dari kelepet; seret semula ke bawah untuk menjahitnya kembali.
+Kelim sisi kiri
+Kelim sisi kanan
+Kelim tengah belakang
+terbuka {0} cm
+berjahit
+Kolar
+Lapik lapel

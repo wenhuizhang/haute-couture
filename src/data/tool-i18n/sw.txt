@@ -1,0 +1,246 @@
+Mbele
+Upande wa kulia
+Nyuma
+Upande wa kushoto
+Mbele 45°
+Nyuma 45°
+imeingizwa kwa mkono
+mitazamo mingi
+picha ya mbele
+kutokana na kimo
+makadirio ya uzoefu
+Inasubiri picha
+Inachanganua…
+Imeshindwa kuchanganua
+Ubora umekubalika
+Kagua picha
+Skeli imepimwa
+A4 bado haijapimwa
+Bofya pembe nne za A4
+Mitazamo {0} / 3–6 iko tayari
+Kifua
+Chini ya kifua
+Kiuno
+Nyonga
+Nyonga ya juu
+Shingo
+Upana wa mabega
+Mgongo hadi kiuno
+Kiuno hadi nyonga
+Kiuno hadi sakafu
+Urefu wa mkono
+Paja
+Goti
+Shavu la mguu
+Urefu wa msamba
+Thibitisha
+Uainishaji wenye maelezo
+Unategemea uwiano wa kifua, kiuno na nyonga, pamoja na kimo. Unaweza kuubadilisha.
+Badilisha umbo
+Kipande cha mbele
+Kipande cha nyuma
+Mbele ya gauni
+Nyuma ya gauni
+Mbele ya koti
+Mbele ya jaketi
+Nyuma ya koti
+Nyuma ya jaketi
+Mkono wa nguo
+Inatengeneza ruwaza…
+Ruwaza ina upana wa takriban {0} cm, zaidi ya upana wa kitambaa wa {1} cm; geuza vipande au vipange kwa kukaribiana zaidi.
+Ukaguzi wa awali dhidi ya upana wa kitambaa wa {0} cm umepita; panga vipande vizuri kabla ya kukata.
+Ukaguzi wa ruwaza
+Ziada ya mshono ya {0} cm imejumuishwa.
+Chapisha kwa 100% na uhakiki mraba wa 5 cm; shona nguo ya majaribio kabla ya kukata kitambaa halisi.
+Pakua SVG ya 1:1
+Karatasi
+Chapisha kurasa nyingi
+Pakua JSON ya vipimo
+Imeshindwa kutengeneza ruwaza. Thibitisha vipimo vyote muhimu.
+Picha za mbele, upande wa kulia na nyuma zilizopimwa skeli zinahitajika.
+Upimaji wa mitazamo mingi kifaani
+Picha huchanganuliwa ndani ya kivinjari hiki pekee. Matokeo ni makadirio: thibitisha vipimo na ushone nguo ya majaribio.
+Hakuna kupakia · Hakuna kuhifadhi · Hakuna utambulisho
+Hatua za upimaji
+Maandalizi
+Picha
+Upimaji wa skeli
+Ushauri
+Ruwaza
+Maandalizi na skeli
+Kimo kilichopimwa
+Ninakubali picha zichakatwe kwenye kifaa hiki na ninaelewa kwamba vipimo ni makadirio.
+Masharti ya kupiga picha
+Vaa nguo zinazoshika mwili zisizong’aa, simama kwa mkao wa A wa kawaida, kichwa na miguu vionekane, na usibadilishe kimo wala umbali wa kamera. Weka karatasi ya A4 umbali uleule na mwili kutoka kwenye kamera.
+Picha 3–6 na upimaji wa skeli kwa A4
+Ondoa
+Chagua picha
+Weka alama kwenye A4
+Ghairi uchanganuzi
+Tengeneza vipimo na 3D
+3D ya makadirio, vipimo na ushauri
+Upande
+Fremu ya waya
+Mwili wa 3D wa makadirio
+Thibitisha vipimo muhimu
+Jaribu mavazi katika 3D
+Utengenezaji wa ruwaza ya msingi
+Mtindo
+Sketi ya duara kamili
+Sketi ya nusu duara
+Sketi ya penseli
+Sketi ya A
+Kiwiliwili cha msingi
+Gauni la msingi
+Suruali ya msingi
+Jaketi bila bitana
+Koti la msingi
+Urefu
+Nafasi ya ubunifu
+Ziada ya mshono
+Upana wa kitambaa
+Thibitisha kwanza kifua, kiuno, nyonga, upana wa mabega, mgongo hadi kiuno na urefu wa msamba.
+Tengeneza ruwaza
+Kubali kwanza uchakataji kwenye kifaa.
+Upimaji wa mitazamo mingi kifaani na ruwaza
+Tumia picha 3–6, kimo kilichopimwa na upimaji wa skeli kwa A4 kutengeneza mwili wa 3D wa makadirio, vipimo vya makadirio, ushauri wa ubunifu na ruwaza za msingi. Picha hazitoki kamwe kwenye kivinjari hiki.
+Upimaji kwa picha na ruwaza
+Jaribio pepe la 3D
+Zana
+Kimo
+Vazi la chini
+Vazi la juu
+Vazi la nje
+Mkao wa A
+Mikono chini
+Mikono juu
+Mkao wa T
+Hatua
+Miguu imeachana
+Rangi moja
+Mistari
+Miraba
+Madoadoa
+Houndstooth
+Picha
+Kipande cha sketi
+Mbele ya sketi
+Nyuma ya sketi
+Mbele ya suruali
+Nyuma ya suruali
+Inabana mno
+Inahitaji kuvutika
+Inashika mwili
+Inakaa sawa
+Legevu
+Legevu sana
+Kiuno
+Nyonga
+Katikati ya paja
+Goti
+Shavu la mguu
+Kifundo cha mguu
+Kifundo cha mkono
+Pindo
+Sanamu
+Vazi
+Kitambaa
+Rangi
+Mwonekano
+Angusha tena
+Meza ya kuzunguka
+Upepo
+Tembea
+Buruta mandharinyuma ili kuzungusha · buruta kitambaa ili kukivuta · Ctrl + gurudumu ili kukuza
+Umbo la mwili
+Vipimo kutoka kwenye picha
+Mkao
+Saizi
+Kwa vipimo vyako
+Nafasi
+Upana wa pindo
+Mpasuo
+Mkato wa shingo
+Shingo ya mashua
+Shingo ya V
+Shingo ya duara
+Uwazi wa mbele
+Imefungwa vifungo
+Wazi
+Vifungo
+Zipu
+Rejesha ruwaza
+Uzito
+Ugumu
+Mvutiko
+Nakshi
+Rangi ya nakshi
+Ukubwa wa nakshi
+Chagua picha
+Hifadhi mpangilio wa rangi
+Ramani ya mvutano
+Ramani ya nafasi
+Wavu
+Onyesha sanamu
+Onyesha mishono
+Kitambaa kujigonga
+Inavyokaa
+Kila kitu kinakokotolewa ndani ya kivinjari hiki; hakuna kinachopakiwa.
+Ni makadirio tu: shona nguo ya majaribio kabla ya kukata kitambaa.
+Mwili
+Vazi
+Sitisha
+Endesha uigaji
+Uigaji unaendelea…
+Imetulia
+Imesitishwa
+Hakuna
+Blauzi ya kushika mwili
+Gauni
+Suruali
+Jaketi
+Koti
+Satini ya hariri
+Sufu ya worsted
+Tweed
+Kitani
+Mahameli
+Organza
+Denim
+Ngozi
+Jezi ya kufumwa
+Pandisha kiuno kinachoonekana na epuka sehemu ndefu kupita kiasi.
+Jaketi fupi, sketi za magotini na mistari ya wima ya rangi moja.
+Rekebisha kipimo cha mgongo hadi kiuno kabla ya urefu wa jumla.
+Tosheleza nyonga kwanza, kisha gawanya upunguzaji wa kiuno kwenye dati na mishono ya ubavu.
+Mabega yenye muundo, sketi za A na suruali zilizonyooka husawazisha uwiano.
+Kagua kama sketi au suruali inapanda juu kutoka kwenye nyonga.
+Hakikisha nafasi ya tumbo kabla ya kuongeza urefu wa mbele.
+Jaketi laini zilizonyooka, mbele iliyo wazi na mishono ya wima isiyo na utofauti mkubwa.
+Kagua mikunjo ya mvuto kwenye vifungo na pindo la mbele linalopanda.
+Tumia mishono ya princess au dati badala ya mishono ya ubavu pekee.
+Dumisha kiuno cha asili na upana wa pindo unaotosha kutembea.
+Hakiki kilele cha titi, mstari wa kiuno na nafasi ya bitana, kila kimoja peke yake.
+Jenga umbo kwa muundo na tabaka bila kubana kiuno kupita kiasi.
+Suti zilizonyooka, mkanda kwenye tabaka la ndani na utofauti wa vitambaa.
+Inua mikono ili kuhakiki nafasi ya mgongo.
+Shusha kichwa cha mkono au tumia bega lililoshuka, na ongeza upana kwenye vazi la chini.
+Epuka pedi za mabega ngumu na nzito.
+Jikumbatie ili kupima nafasi ya mgongo na ya tundu la mkono.
+Rekebisha urefu wa kiwiliwili, wa mikono na wa chini ya kiuno, kila mmoja peke yake.
+Makoti marefu, rangi zilizogawanywa kwa sehemu na mapambo ya ukubwa mkubwa zaidi.
+Thibitisha kimo cha mifuko, mpasuo na mkanda.
+Chagua fremu ya mabega kwa kipimo cha kifua cha juu, kisha ongeza nafasi ya kifua kamili.
+Mpishano imara, shingo zilizoimarishwa na kitambaa cha kuvutika kinachoanguka vizuri.
+Keti na uiname mbele ili kuhakiki kama kifua kinabaki kimefunikwa.
+Hariri nukta
+Shona
+Buruta kitone kubadilisha umbo la ruwaza · bofya mara mbili ukingo kuongeza nukta · bofya mara mbili nukta kuiondoa
+Buruta alama kwenda juu kwenye mshono ili kuufumua kuanzia pindoni; iburute tena chini ili kuushona upya.
+Mshono wa ubavu wa kushoto
+Mshono wa ubavu wa kulia
+Mshono wa kati wa mgongo
+wazi {0} cm
+umeshonwa
+Kola
+Bitana ya lapeli

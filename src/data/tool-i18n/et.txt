@@ -1,0 +1,246 @@
+Eest
+Paremalt
+Tagant
+Vasakult
+Eest 45°
+Tagant 45°
+käsitsi sisestatud
+mitu vaadet
+foto eest
+kehapikkuse järgi
+rusikareegel
+Foto ootel
+Analüüsimine…
+Analüüs ebaõnnestus
+Kvaliteet sobib
+Kontrolli fotot
+Kalibreeritud
+A4 kalibreerimata
+Klõpsa A4 nelja nurka
+Valmis vaateid: {0} / 3–6
+Rinnaümbermõõt
+Rinnaalune ümbermõõt
+Vööümbermõõt
+Puusaümbermõõt
+Ülapuusa ümbermõõt
+Kaelaümbermõõt
+Õlgade laius
+Selja pikkus
+Vööst puusani
+Vööst põrandani
+Varruka pikkus
+Reieümbermõõt
+Põlveümbermõõt
+Sääreümbermõõt
+Istmikuõmbluse pikkus
+Kinnita
+Põhjendatud liigitus
+Aluseks on rinna, vöökoha ja puusade suhted ning kehapikkus. Saad seda ise muuta.
+Vali kehakuju ise
+Esitükk
+Seljatükk
+Kleidi esitükk
+Kleidi seljatükk
+Mantli esitükk
+Jaki esitükk
+Mantli seljatükk
+Jaki seljatükk
+Varrukas
+Lõike koostamine…
+Lõige on umbes {0} cm lai, rohkem kui kanga laius {1} cm; pööra detaile või paiguta need tihedamalt.
+Esmane kontroll {0} cm kangalaiuse suhtes õnnestus; enne lõikamist paiguta detailid korralikult kangale.
+Lõike kontroll
+Õmblusvaru {0} cm on sisse arvestatud.
+Prindi 100% suuruses ja kontrolli 5 cm ruutu; enne päris kanga lõikamist õmble proovimudel.
+Laadi alla 1:1 SVG
+Paber
+Printimine mitmele lehele
+Laadi alla mõõdud (JSON)
+Lõike koostamine ebaõnnestus. Kinnita kõik olulised mõõdud.
+Vaja on kalibreeritud fotosid eest, paremalt ja tagant.
+Kohalik mõõtmine mitmest vaatest
+Fotosid analüüsitakse ainult selles brauseris. Tulemused on hinnangulised: kinnita mõõdud ja õmble proovimudel.
+Ei laadita üles · Ei salvestata · Isikut ei tuvastata
+Mõõtmise sammud
+Ettevalmistus
+Fotod
+Kalibreerimine
+Nõuanded
+Lõige
+Ettevalmistus ja mõõtkava
+Mõõdetud kehapikkus
+Nõustun töötlemisega selles seadmes ja mõistan, et mõõdud on hinnangulised.
+Pildistamise nõuded
+Kanna liibuvaid matte rõivaid, seisa loomulikus A-poosis, pea ja jalalabad peavad olema näha ning kaamera kõrgus ja kaugus peavad jääma samaks. Aseta A4-paber kehaga samale sügavusele.
+3–6 fotot ja A4 kalibreerimine
+Eemalda
+Vali foto
+Märgi A4-leht
+Katkesta analüüs
+Koosta mõõdud ja 3D
+Ligikaudne 3D-kuju, mõõdud ja nõuanded
+Küljelt
+Traatmudel
+Ligikaudne 3D-keha
+Kinnita olulised mõõdud
+Proovi rõivaid 3D-s
+Põhilõike koostamine
+Tegumood
+Täiskellukseelik
+Poolkellukseelik
+Pliiatsseelik
+A-lõikeline seelik
+Pihaosa põhilõige
+Kleidi põhilõige
+Pükste põhilõige
+Voodrita jakk
+Mantli põhilõige
+Pikkus
+Tegumoe avarus
+Õmblusvaru
+Kanga laius
+Kinnita esmalt rinna-, vöö- ja puusaümbermõõt, õlgade laius, selja pikkus ja istmikuõmbluse pikkus.
+Koosta lõige
+Nõustu esmalt kohaliku töötlemisega.
+Kohalik mõõtmine mitmest vaatest ja lõiked
+3–6 foto, mõõdetud kehapikkuse ja A4 kalibreerimise põhjal valmivad ligikaudne 3D-keha, hinnangulised mõõdud, disaininõuanded ja põhilõiked. Fotod ei lahku kunagi sellest brauserist.
+Fotomõõtmine ja lõiked
+Virtuaalne 3D-proov
+Tööriistad
+Kehapikkus
+Alaosa
+Ülaosa
+Ülerõivas
+A-poos
+Käed all
+Käed üleval
+T-poos
+Sammseis
+Harkseis
+Ühevärviline
+Triibud
+Ruudud
+Mummud
+Kanavarbamuster
+Pilt
+Seelikutükk
+Seeliku esitükk
+Seeliku tagatükk
+Pükste esitükk
+Pükste tagatükk
+Liiga kitsas
+Vajab venivust
+Liibuv
+Paras
+Avar
+Väga avar
+Vöökoht
+Puusad
+Reie keskkoht
+Põlv
+Säär
+Pahkluu
+Ranne
+Alläär
+Mannekeen
+Rõivas
+Kangas
+Värv
+Kuva
+Drapeeri uuesti
+Pöördalus
+Tuul
+Kõnd
+Vaate pööramiseks lohista tausta · kanga sikutamiseks lohista seda · suumimiseks Ctrl + hiireratas
+Kehakuju
+Fotomõõdud
+Poos
+Suurus
+Mõõdu järgi
+Avarus
+Laienemine
+Lõhik
+Kaelus
+Paatkaelus
+V-kaelus
+Ümarkaelus
+Eeskinnis
+Kinni
+Lahti
+Nööbid
+Tõmblukk
+Lähtesta lõige
+Kaal
+Jäikus
+Venivus
+Muster
+Mustri värv
+Mustri suurus
+Vali pilt
+Salvesta värvivariant
+Pingekaart
+Istuvuskaart
+Võrk
+Näita mannekeeni
+Näita õmblusi
+Kanga põrkumine iseendaga
+Istuvus
+Kõik arvutatakse selles brauseris; midagi ei laadita üles.
+Ligikaudne simulatsioon: enne kanga lõikamist õmble proovimudel.
+Keha
+Rõivas
+Peata
+Simuleeri
+Simuleerimine…
+Paigas
+Peatatud
+Puudub
+Taljes topp
+Kleit
+Püksid
+Jakk
+Mantel
+Siidisatiin
+Kammvillane
+Tviid
+Linane
+Samet
+Organza
+Teksariie
+Nahk
+Trikotaaž
+Tõsta vöökohta visuaalselt ja väldi liiga pikki pindu.
+Lühikesed jakid, põlvepikkused seelikud ja toon toonis püstjooned.
+Paranda enne selja pikkus, alles siis kogupikkus.
+Sobita esmalt puusad, seejärel jaota vöökoha kitsendus sissevõtete ja küljeõmbluste vahel.
+Vormitud õlad, A-lõikelised seelikud ja sirged püksid tasakaalustavad proportsioone.
+Kontrolli, kas seelik või püksid kipuvad puusadelt üles ronima.
+Taga esmalt avarus kõhu kohal, alles siis lisa esitükile pikkust.
+Pehmed sirged jakid, lahtised hõlmad ja väikese kontrastiga püstõmblused.
+Kontrolli, kas nööpide juures tekivad pingevoldid ja kas esitüki alläär tõuseb.
+Kasuta printsessõmblusi või sissevõtteid, mitte ainult küljeõmblusi.
+Säilita loomulik vöökoht ja piisav allääre laius.
+Kontrolli eraldi rinnatippu, vööjoont ja voodri avarust.
+Loo vorm konstruktsiooni ja kihtidega, vöökohta liigselt kitsendamata.
+Sirge lõikega jakid, vöö alumisel kihil ja materjalide kontrast.
+Tõsta käed üles ja kontrolli selja avarust.
+Madalda varrukakaart või kasuta langetatud õlga ning lisa laiust alaosale.
+Väldi jäiku ja pakse õlapatju.
+Kallista iseennast ja kontrolli selja ning käeaukude avarust.
+Kohanda kere, varrukate ja vööst allapoole jääva osa pikkust eraldi.
+Pikad mantlid, värviplokid ja suuremad detailid.
+Kontrolli taskute, lõhiku ja vöö kõrgust.
+Vali õlgade suurus ülarinna ümbermõõdu järgi, seejärel lisa rinnale mahtu.
+Püsiv hõlmade kattuvus, toestatud kaelused ja langev veniv kangas.
+Istu ja kummardu ette ning kontrolli, kas kaelus katab piisavalt.
+Muuda punkte
+Õmblemine
+Lõike kuju muutmiseks lohista punkti · punkti lisamiseks topeltklõpsa piirjoont · punkti eemaldamiseks topeltklõpsa seda
+Lohista märgist mööda õmblust üles, et see alläärest alates lahti harutada; lohista tagasi alla, et see uuesti kinni õmmelda.
+Vasak küljeõmblus
+Parem küljeõmblus
+Selja keskõmblus
+lahti {0} cm
+kinni õmmeldud
+Krae
+Reväärikant

@@ -1,0 +1,246 @@
+Mặt trước
+Bên phải
+Mặt sau
+Bên trái
+Chếch trước 45°
+Chếch sau 45°
+nhập tay
+đa góc chụp
+ảnh mặt trước
+theo chiều cao
+ước lượng kinh nghiệm
+Đang chờ ảnh
+Đang phân tích…
+Không phân tích được
+Đạt chất lượng
+Cần kiểm tra ảnh
+Đã hiệu chuẩn
+Chưa hiệu chuẩn A4
+Nhấp lần lượt vào bốn góc tờ A4
+Đã xong {0} / 3–6 góc chụp
+Vòng ngực
+Vòng chân ngực
+Vòng eo
+Vòng mông
+Vòng mông trên
+Vòng cổ
+Rộng vai
+Dài eo sau
+Hạ mông
+Eo đến sàn
+Dài tay
+Vòng đùi
+Vòng gối
+Vòng bắp chân
+Vòng đáy
+Xác nhận
+Phân loại có giải thích
+Dựa trên tỷ lệ ngực, eo, mông và chiều cao. Bạn có thể tự chọn lại.
+Tự chọn dáng người
+Thân trước
+Thân sau
+Thân trước đầm
+Thân sau đầm
+Thân trước áo măng tô
+Thân trước áo jacket
+Thân sau áo măng tô
+Thân sau áo jacket
+Tay áo
+Đang tạo rập…
+Rập rộng khoảng {0} cm, vượt khổ vải {1} cm; hãy xoay hoặc xếp lồng các chi tiết rập.
+Kiểm tra sơ bộ với khổ vải {0} cm đã đạt; hãy xếp rập lên vải cẩn thận trước khi cắt.
+Kiểm tra khi tạo rập
+Đã gồm {0} cm chừa đường may.
+In ở 100% và kiểm tra ô vuông 5 cm; hãy may mẫu thử bằng vải mộc trước khi cắt vải chính.
+Tải SVG 1:1
+Giấy
+In ghép trang
+Tải số đo JSON
+Không tạo được rập. Hãy xác nhận tất cả số đo quan trọng.
+Cần có ảnh mặt trước, bên phải và mặt sau đã hiệu chuẩn.
+Lấy số đo đa góc chụp trên thiết bị
+Ảnh chỉ được phân tích trong trình duyệt này. Kết quả là ước tính: hãy xác nhận số đo và may mẫu thử.
+Không tải lên · Không lưu trữ · Không nhận dạng
+Các bước lấy số đo
+Chuẩn bị
+Ảnh
+Hiệu chuẩn
+Lời khuyên
+Rập
+Chuẩn bị và tỷ lệ
+Chiều cao đo thực
+Tôi đồng ý cho xử lý ảnh ngay trên thiết bị và hiểu rằng số đo chỉ là ước tính.
+Yêu cầu chụp ảnh
+Mặc đồ ôm sát, không bóng; đứng tư thế chữ A tự nhiên, thấy rõ cả đầu và bàn chân; giữ nguyên độ cao và khoảng cách máy ảnh. Đặt tờ A4 cùng mặt phẳng với cơ thể.
+3–6 ảnh và hiệu chuẩn A4
+Xóa
+Chọn ảnh
+Đánh dấu tờ A4
+Hủy phân tích
+Tạo số đo và 3D
+3D gần đúng, số đo và lời khuyên
+Mặt bên
+Khung dây
+Cơ thể 3D gần đúng
+Xác nhận số đo quan trọng
+Thử đồ trong 3D
+Tạo rập cơ bản
+Kiểu dáng
+Chân váy xòe tròn
+Chân váy xòe nửa tròn
+Chân váy bút chì
+Chân váy chữ A
+Rập thân áo cơ bản
+Đầm cơ bản
+Rập quần cơ bản
+Áo jacket không lót
+Áo măng tô cơ bản
+Chiều dài
+Độ cử động thiết kế
+Chừa đường may
+Khổ vải
+Trước tiên hãy xác nhận vòng ngực, vòng eo, vòng mông, rộng vai, dài eo sau và vòng đáy.
+Tạo rập
+Trước tiên hãy đồng ý cho xử lý trên thiết bị.
+Lấy số đo đa góc chụp và dựng rập trên thiết bị
+Dùng 3–6 ảnh, chiều cao đo thực và hiệu chuẩn A4 để dựng cơ thể 3D gần đúng, số đo ước tính, lời khuyên thiết kế và rập cơ bản. Ảnh không bao giờ rời khỏi trình duyệt này.
+Lấy số đo qua ảnh và rập
+Thử đồ ảo 3D
+Công cụ
+Chiều cao
+Quần, váy
+Áo
+Áo khoác
+Tư thế chữ A
+Buông tay
+Giơ tay
+Tư thế chữ T
+Sải bước
+Đứng dạng chân
+Trơn
+Kẻ sọc
+Kẻ ca rô
+Chấm bi
+Răng cưa
+Hình ảnh
+Thân váy
+Thân trước váy
+Thân sau váy
+Thân trước quần
+Thân sau quần
+Quá chật
+Cần co giãn
+Ôm sát
+Vừa vặn
+Rộng rãi
+Rất rộng
+Eo
+Mông
+Giữa đùi
+Đầu gối
+Bắp chân
+Mắt cá chân
+Cổ tay
+Gấu
+Ma-nơ-canh
+Trang phục
+Vải
+Màu sắc
+Hiển thị
+Rủ vải lại
+Bàn xoay
+Gió
+Bước đi
+Kéo nền để xoay · nắm vải để kéo · Ctrl + con lăn để thu phóng
+Dáng người
+Số đo từ ảnh
+Tư thế
+Cỡ
+May đo
+Độ cử động
+Độ xòe
+Xẻ tà
+Kiểu cổ
+Cổ thuyền
+Cổ chữ V
+Cổ tròn
+Nẹp trước
+Cài cúc
+Để mở
+Cúc
+Khóa kéo
+Đặt lại rập
+Định lượng
+Độ cứng
+Độ co giãn
+Họa tiết
+Màu họa tiết
+Cỡ họa tiết
+Chọn hình ảnh
+Lưu phối màu
+Bản đồ độ căng
+Bản đồ độ ôm
+Lưới
+Hiện ma-nơ-canh
+Hiện đường may
+Vải tự va chạm
+Độ vừa vặn
+Mọi tính toán đều diễn ra trong trình duyệt này; không tải gì lên.
+Chỉ là mô phỏng gần đúng: hãy may mẫu thử trước khi cắt vải.
+Cơ thể
+Thành phẩm
+Tạm dừng
+Mô phỏng
+Đang mô phỏng…
+Đã ổn định
+Đã tạm dừng
+Không có
+Áo dáng ôm
+Đầm
+Quần ống suông
+Áo jacket
+Áo măng tô
+Lụa satin
+Len chải kỹ
+Vải tweed
+Vải lanh
+Nhung
+Vải organza
+Vải denim
+Da
+Vải thun jersey
+Nâng đường eo thị giác và tránh các mảng quá dài.
+Áo khoác ngắn, chân váy ngang gối và các đường dọc cùng tông màu.
+Chỉnh dài eo sau trước, rồi mới quyết định tổng chiều dài.
+Chọn rập theo vòng mông trước, rồi chia phần chênh eo–mông vào chiết và đường sườn.
+Vai đứng dáng, chân váy chữ A và quần ống suông giúp cân đối tỷ lệ.
+Kiểm tra xem váy hoặc quần có bị rút lên từ phần mông không.
+Bảo đảm đủ độ cử động vùng bụng trước khi cộng thêm dài thân trước.
+Áo khoác mềm dáng suông, mặc để mở và các đường cắt dọc ít tương phản.
+Kiểm tra nếp nhăn kéo quanh cúc và xem gấu trước có bị hếch lên không.
+Dùng đường cắt công chúa hoặc chiết thay vì chỉ bóp đường sườn.
+Giữ đúng vị trí eo tự nhiên và để gấu váy đủ rộng khi bước.
+Kiểm tra riêng từng phần: đỉnh ngực, đường eo và độ cử động của lớp lót.
+Tạo phom bằng kết cấu và các lớp áo, không cần bóp eo quá nhiều.
+Vest dáng suông, thắt lưng bên trong và tương phản chất liệu.
+Giơ tay lên để kiểm tra độ cử động ở lưng.
+Hạ thấp đầu tay hoặc dùng kiểu rớt vai, đồng thời nới rộng gấu quần, gấu váy.
+Tránh đệm vai dày và cứng.
+Thử tự ôm lấy mình để kiểm tra độ cử động ở lưng và vòng nách.
+Chỉnh riêng chiều dài thân, tay áo và phần dưới eo.
+Áo khoác dài, phối màu theo mảng và chi tiết cỡ lớn hơn.
+Xác nhận độ cao của túi, đường xẻ và thắt lưng.
+Chọn khung vai theo vòng ngực trên, rồi mới thêm độ nở cho ngực.
+Phần giao vạt ổn định, đường cổ được gia cố và vải co giãn có độ rủ.
+Ngồi xuống và cúi người về trước để kiểm tra độ che phủ.
+Sửa điểm
+May
+Kéo chấm để sửa dáng rập · nhấp đúp vào đường viền để thêm điểm · nhấp đúp vào điểm để xóa
+Kéo dấu mốc lên dọc đường may để tháo chỉ từ gấu; kéo ngược xuống để may lại.
+Đường sườn trái
+Đường sườn phải
+Đường giữa lưng
+tháo {0} cm
+đã may
+Cổ áo
+Nẹp ve áo

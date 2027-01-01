@@ -1,0 +1,246 @@
+Framifrån
+Höger sida
+Bakifrån
+Vänster sida
+Framifrån 45°
+Bakifrån 45°
+manuellt angivet
+flera vyer
+foto framifrån
+från kroppslängd
+tumregel
+Väntar på foto
+Analyserar…
+Kunde inte analyseras
+Kvaliteten godkänd
+Kontrollera fotot
+Kalibrerat
+A4 inte kalibrerat
+Klicka på A4-arkets fyra hörn
+{0} / 3–6 vyer klara
+Bystvidd
+Underbystvidd
+Midjevidd
+Höftvidd
+Övre höftvidd
+Halsvidd
+Axelbredd
+Rygglängd
+Midja till höft
+Midja till golv
+Ärmlängd
+Lårvidd
+Knävidd
+Vadvidd
+Grenlängd
+Bekräfta
+Förklarbar klassificering
+Baserat på förhållandet mellan byst, midja och höft samt kroppslängd. Du kan ändra det nedan.
+Välj kroppsform själv
+Framstycke
+Bakstycke
+Framstycke klänning
+Bakstycke klänning
+Framstycke kappa
+Framstycke jacka
+Bakstycke kappa
+Bakstycke jacka
+Ärm
+Skapar mönster…
+Mönstret är cirka {0} cm brett, mer än tygbredden på {1} cm; vrid delarna eller passa in dem i varandra.
+En första kontroll mot tygbredden på {0} cm godkändes; lägg ändå ut delarna ordentligt innan du klipper.
+Mönsterkontroll
+Sömsmån på {0} cm ingår.
+Skriv ut i 100% och kontrollmät rutan på 5 cm; sy en toile innan du klipper i det slutliga tyget.
+Ladda ner SVG 1:1
+Papper
+Utskrift på flera ark
+Ladda ner mått som JSON
+Mönstret kunde inte skapas. Bekräfta alla viktiga mått.
+Kalibrerade foton framifrån, från höger sida och bakifrån krävs.
+Lokal måttagning från flera vyer
+Fotona analyseras bara i den här webbläsaren. Resultaten är uppskattningar: bekräfta måtten och sy en toile.
+Ingen uppladdning · Ingen lagring · Ingen identifiering
+Steg i måttagningen
+Förberedelser
+Foton
+Kalibrering
+Råd
+Mönster
+Förberedelser och skala
+Uppmätt kroppslängd
+Jag samtycker till behandling på den här enheten och förstår att måtten är uppskattningar.
+Krav på fotona
+Bär åtsittande, matta kläder, stå avslappnat i A-position, se till att huvud och fötter syns och håll kamerans höjd och avstånd oförändrade. Placera A4-arket på samma djup som kroppen.
+3–6 foton och A4-kalibrering
+Ta bort
+Välj foto
+Markera A4-arket
+Avbryt analysen
+Skapa mått och 3D
+Ungefärlig 3D, mått och råd
+Från sidan
+Trådmodell
+Ungefärlig 3D-kropp
+Bekräfta viktiga mått
+Prova plagg i 3D
+Skapa grundmönster
+Modell
+Helcirkelkjol
+Halvcirkelkjol
+Pennkjol
+A-linjekjol
+Grundmönster liv
+Grundmönster klänning
+Grundmönster byxa
+Ofodrad jacka
+Grundmönster kappa
+Längd
+Modellvidd
+Sömsmån
+Tygbredd
+Bekräfta först byst, midja, höft, axelbredd, rygglängd och grenlängd.
+Skapa mönster
+Samtyck först till lokal behandling.
+Lokal måttagning från flera vyer och mönster
+Använd 3–6 foton, uppmätt kroppslängd och A4-kalibrering för att skapa en ungefärlig 3D-kropp, uppskattade mått, designråd och grundmönster. Fotona lämnar aldrig den här webbläsaren.
+Fotomåttagning och mönster
+Virtuell provning i 3D
+Verktyg
+Kroppslängd
+Underdel
+Överdel
+Ytterplagg
+A-position
+Armar ned
+Armar upp
+T-position
+Mitt i steget
+Bredbent
+Enfärgat
+Randigt
+Rutigt
+Prickigt
+Hundtand
+Bild
+Kjolvåd
+Framstycke kjol
+Bakstycke kjol
+Framstycke byxa
+Bakstycke byxa
+För trång
+Kräver stretch
+Åtsittande
+Figurnära
+Ledig
+Mycket vid
+Midja
+Höft
+Mitt på låret
+Knä
+Vad
+Ankel
+Handled
+Fåll
+Avatar
+Plagg
+Tyg
+Färg
+Visning
+Drapera om
+Vridskiva
+Vind
+Gå
+Dra i bakgrunden för att rotera · ta tag i tyget och dra · Ctrl + mushjul för att zooma
+Kroppsform
+Mått från foton
+Pose
+Storlek
+Måttsytt
+Rörelsevidd
+Fållvidd
+Sprund
+Halsringning
+Båtringning
+V-ringning
+Rund ringning
+Knäppning fram
+Knäppt
+Öppen
+Knappar
+Blixtlås
+Återställ mönster
+Vikt
+Styvhet
+Stretch
+Tryck
+Tryckfärg
+Tryckstorlek
+Välj bild
+Spara färgställning
+Töjningskarta
+Passformskarta
+Nät
+Visa avatar
+Visa sömmar
+Tygets självkollision
+Passform
+Allt beräknas i den här webbläsaren; inget laddas upp.
+En uppskattning: sy en toile innan du klipper i tyget.
+Kropp
+Plagg
+Pausa
+Simulera
+Simulerar…
+Tyget har lagt sig
+Pausad
+Inget
+Figurnära överdel
+Klänning
+Byxor
+Jacka
+Kappa
+Sidensatin
+Kamgarn
+Tweed
+Linne
+Sammet
+Organza
+Denim
+Läder
+Trikå
+Höj den visuella midjan och undvik överlånga partier.
+Korta jackor, knälånga kjolar och lodräta linjer ton i ton.
+Rätta till rygglängden före totallängden.
+Anpassa först efter höften och fördela sedan intagningen i midjan.
+Markerade axlar, A-linjekjolar och raka byxor balanserar proportionerna.
+Kontrollera om kjolar eller byxor kasar upp från höften.
+Säkra vidden över magen innan du lägger till längd fram.
+Mjuka, raka jackor som bärs öppna och lodräta sömmar med låg kontrast.
+Se efter dragveck vid knapparna och om fållen åker upp fram.
+Använd prinsessömmar eller insnitt i stället för enbart sidsömmarna.
+Behåll den naturliga midjan och tillräcklig fållvidd.
+Kontrollera bystpunkt, midjelinje och fodrets rörelsevidd var för sig.
+Bygg form med konstruktion och lager utan att ta in midjan för mycket.
+Raka kavajer, ett skärp under jackan och materialkontraster.
+Lyft armarna för att kontrollera rörelsevidden över ryggen.
+Sänk ärmkullen eller välj sänkt axelsöm och lägg till vidd nedtill.
+Undvik styva, tjocka axelvaddar.
+Krama om dig själv för att testa rörelsevidden över rygg och ärmhål.
+Justera längden på överkropp, ärm och nedanför midjan var för sig.
+Långa kappor, färgblock och detaljer i större skala.
+Kontrollera höjden på fickor, sprund och skärp.
+Välj axelparti efter övre bystvidden och lägg sedan till vidd för full byst.
+Stadigt omlott, stöttade halsringningar och stretchtyg med mjukt fall.
+Sitt ner och luta dig framåt för att kontrollera att allt täcks.
+Redigera punkter
+Sy
+Dra i en punkt för att forma om mönstret · dubbelklicka på konturen för att lägga till en punkt · dubbelklicka på en punkt för att ta bort den
+Dra markeringen uppåt längs en söm för att sprätta upp den från fållen; dra tillbaka den nedåt för att sy ihop sömmen igen.
+Vänster sidsöm
+Höger sidsöm
+Mittsöm bak
+öppen {0} cm
+ihopsydd
+Krage
+Slaginfodring

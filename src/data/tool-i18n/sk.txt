@@ -1,0 +1,246 @@
+Spredu
+Sprava
+Zozadu
+Zľava
+Spredu 45°
+Zozadu 45°
+zadané ručne
+viac pohľadov
+fotka spredu
+podľa výšky
+orientačný odhad
+Čaká sa na fotku
+Analyzuje sa…
+Analýza sa nepodarila
+Kvalita vyhovuje
+Skontrolujte fotku
+Skalibrované
+A4 nie je skalibrované
+Kliknite na štyri rohy A4
+Pripravené pohľady: {0} / 3–6
+Obvod hrudníka
+Obvod pod prsiami
+Obvod pása
+Obvod bokov
+Horný obvod bokov
+Obvod krku
+Šírka pliec
+Dĺžka chrbta
+Od pása po boky
+Od pása po zem
+Dĺžka rukáva
+Obvod stehna
+Obvod kolena
+Obvod lýtka
+Dĺžka rozkroku
+Potvrdiť
+Zaradenie s vysvetlením
+Vychádza z pomerov hrudníka, pása a bokov a z výšky. Môžete ho zmeniť.
+Zmeniť typ postavy
+Predný diel
+Zadný diel
+Predný diel šiat
+Zadný diel šiat
+Predný diel kabáta
+Predný diel saka
+Zadný diel kabáta
+Zadný diel saka
+Rukáv
+Vytvára sa strih…
+Strih je široký asi {0} cm, čo je viac ako šírka látky {1} cm; diely otočte alebo ich uložte tesnejšie do seba.
+Prvá kontrola voči šírke látky {0} cm prebehla v poriadku; pred strihaním diely na látke riadne rozložte.
+Kontroly strihu
+Prídavok na švy {0} cm je započítaný.
+Tlačte v mierke 100% a premerajte štvorec 5 cm; skôr než začnete strihať látku načisto, ušite skúšobný model.
+Stiahnuť SVG 1:1
+Papier
+Tlač na viac hárkov
+Stiahnuť miery (JSON)
+Strih sa nepodarilo vytvoriť. Potvrďte všetky kľúčové miery.
+Potrebné sú skalibrované fotky spredu, sprava a zozadu.
+Lokálne meranie z viacerých pohľadov
+Fotky sa analyzujú iba v tomto prehliadači. Výsledky sú odhady: miery potvrďte a ušite skúšobný model.
+Bez nahrávania · Bez ukladania · Bez identifikácie
+Kroky merania
+Príprava
+Fotky
+Kalibrácia
+Rady
+Strih
+Príprava a mierka
+Nameraná výška
+Súhlasím so spracovaním v tomto zariadení a rozumiem, že miery sú odhady.
+Požiadavky na fotenie
+Oblečte si priliehavé matné oblečenie, postavte sa do prirodzenej A-pózy, hlava aj chodidlá musia byť v zábere a výšku ani vzdialenosť fotoaparátu nemeňte. Papier A4 umiestnite do rovnakej hĺbky ako telo.
+3–6 fotiek a kalibrácia A4
+Odstrániť
+Vybrať fotku
+Označiť hárok A4
+Zrušiť analýzu
+Vytvoriť miery a 3D
+Približný 3D model, miery a rady
+Zboku
+Drôtený model
+Približné 3D telo
+Potvrdenie kľúčových mier
+Vyskúšať odevy v 3D
+Vytvorenie základného strihu
+Model
+Kolová sukňa
+Polkolová sukňa
+Puzdrová sukňa
+Áčková sukňa
+Základný živôtik
+Základné šaty
+Základné nohavice
+Sako bez podšívky
+Základný kabát
+Dĺžka
+Modelová voľnosť
+Prídavok na švy
+Šírka látky
+Najprv potvrďte hrudník, pás, boky, šírku pliec, dĺžku chrbta a dĺžku rozkroku.
+Vytvoriť strih
+Najprv vyjadrite súhlas s lokálnym spracovaním.
+Lokálne meranie z viacerých pohľadov a strihy
+Z 3–6 fotiek, nameranej výšky a kalibrácie A4 vznikne približné 3D telo, odhad mier, návrhárske rady a základné strihy. Fotky nikdy neopustia tento prehliadač.
+Meranie z fotiek a strihy
+Virtuálna skúška v 3D
+Nástroje
+Výška
+Spodný diel
+Horný diel
+Vrchný odev
+A-póza
+Ruky pri tele
+Zdvihnuté ruky
+T-póza
+V kroku
+Stoj rozkročný
+Jednofarebná
+Pruhy
+Káro
+Bodky
+Pepito
+Obrázok
+Diel sukne
+Predný diel sukne
+Zadný diel sukne
+Predný diel nohavíc
+Zadný diel nohavíc
+Príliš tesné
+Vyžaduje pružnosť
+Priliehavé
+Akurát
+Voľné
+Veľmi voľné
+Pás
+Boky
+Polovica stehna
+Koleno
+Lýtko
+Členok
+Zápästie
+Dolný okraj
+Figurína
+Odev
+Látka
+Farba
+Zobrazenie
+Znova spustiť
+Točňa
+Vietor
+Chôdza
+Ťahaním pozadia otáčate pohľad · látku môžete chytiť a potiahnuť · Ctrl + koliesko približuje
+Typ postavy
+Miery z fotiek
+Póza
+Veľkosť
+Na mieru
+Voľnosť
+Rozšírenie
+Rázporok
+Výstrih
+Lodičkový výstrih
+Výstrih do V
+Okrúhly výstrih
+Zapínanie vpredu
+Zapnuté
+Rozopnuté
+Gombíky
+Zips
+Obnoviť strih
+Gramáž
+Tuhosť
+Pružnosť
+Potlač
+Farba potlače
+Veľkosť potlače
+Vybrať obrázok
+Uložiť farebný variant
+Mapa napätia
+Mapa priliehavosti
+Sieť
+Zobraziť figurínu
+Zobraziť švy
+Kolízie látky so sebou samou
+Padnutie
+Všetko sa počíta v tomto prehliadači; nič sa nikam nenahráva.
+Len približná simulácia: pred strihaním látky ušite skúšobný model.
+Telo
+Odev
+Pozastaviť
+Simulovať
+Simuluje sa…
+Ustálené
+Pozastavené
+Žiadny
+Vypasovaný top
+Šaty
+Nohavice
+Sako
+Kabát
+Hodvábny satén
+Česaná vlna
+Tvíd
+Ľan
+Zamat
+Organza
+Džínsovina
+Koža
+Džersej
+Opticky zvýšte líniu pása a vyhnite sa príliš dlhým úsekom.
+Krátke saká, sukne po kolená a zvislé línie tón v tóne.
+Najprv upravte dĺžku chrbta, až potom celkovú dĺžku.
+Najprv prispôsobte strih bokom, potom rozdeľte vybranie v páse medzi záševky a bočné švy.
+Vypracované plecia, áčkové sukne a rovné nohavice vyvážia proporcie.
+Skontrolujte, či sa sukňa alebo nohavice od bokov nevyhŕňajú nahor.
+Najprv zabezpečte voľnosť cez brucho, až potom pridajte dĺžku predného dielu.
+Mäkké rovné saká, rozopnuté predné diely a málo kontrastné zvislé švy.
+Skontrolujte, či sa od gombíkov neťahajú záhyby a či sa predný dolný okraj nedvíha.
+Použite princesové švy alebo záševky, nielen bočné švy.
+Zachovajte prirodzenú líniu pása a dostatočnú šírku dolného okraja.
+Prsný bod, líniu pása a voľnosť podšívky overte každé zvlášť.
+Tvar budujte konštrukciou a vrstvením, bez nadmerného vyberania v páse.
+Rovné saká, opasok na spodnej vrstve a kontrast materiálov.
+Zdvihnite ruky a overte voľnosť na chrbte.
+Znížte rukávovú hlavicu alebo zvoľte spustené plece a pridajte šírku v dolnej časti.
+Vyhnite sa tuhým hrubým plecným vypchávkam.
+Objímte sa rukami a overte voľnosť na chrbte a v prieramkoch.
+Dĺžku trupu, rukávov a časti pod pásom upravujte každú zvlášť.
+Dlhé kabáty, farebné členenie a väčšie detaily.
+Overte výšku vreciek, rázporka a opaska.
+Veľkosť v pleciach zvoľte podľa horného obvodu hrudníka, potom pridajte objem na prsia.
+Stabilné prekrytie, spevnené výstrihy a splývavé pružné látky.
+Sadnite si a predkloňte sa, aby ste overili, či výstrih dostatočne zakrýva.
+Upraviť body
+Šitie
+Ťahaním bodu zmeníte tvar strihu · dvojitým kliknutím na obrys pridáte bod · dvojitým kliknutím na bod ho odstránite
+Ťahaním značky nahor po šve ho od dolného okraja rozpárate; ťahaním späť nadol ho znova zošijete.
+Ľavý bočný šev
+Pravý bočný šev
+Stredný zadný šev
+rozpáraný {0} cm
+zošitý
+Golier
+Podsádka fazóny

@@ -1,0 +1,246 @@
+Davant
+Perfil dret
+Darrere
+Perfil esquerre
+Davant 45°
+Darrere 45°
+introduïda a mà
+multivista
+foto de davant
+segons l’alçada
+estimació empírica
+Esperant una foto
+Analitzant…
+No s’ha pogut analitzar
+Qualitat correcta
+Revisa la foto
+Calibrada
+A4 sense calibrar
+Fes clic a les quatre cantonades del full A4
+{0} / 3–6 vistes a punt
+Pit
+Sota pit
+Cintura
+Malucs
+Maluc alt
+Coll
+Amplada d’espatlles
+Llargada d’esquena
+Alçada de maluc
+Cintura a terra
+Llargada de màniga
+Cuixa
+Genoll
+Panxell
+Llargada de tir
+Confirma
+Classificació explicable
+Es basa en les proporcions de pit, cintura i malucs i en l’alçada. La pots canviar.
+Canvia la silueta
+Davant
+Esquena
+Davant de vestit
+Esquena de vestit
+Davant d’abric
+Davant de jaqueta
+Esquena d’abric
+Esquena de jaqueta
+Màniga
+S’està generant el patró…
+El patró fa uns {0} cm d’ample, més que l’amplada del teixit de {1} cm; gira o encaixa les peces del patró.
+Primera comprovació superada amb l’amplada del teixit de {0} cm; distribueix bé les peces del patró abans de tallar.
+Comprovacions del patró
+Inclou un marge de costura de {0} cm.
+Imprimeix al 100% i comprova el quadrat de 5 cm; fes una prova en cotó cru abans de tallar el teixit definitiu.
+Descarrega l’SVG 1:1
+Paper
+Impressió en mosaic
+Descarrega les mides (JSON)
+No s’ha pogut generar el patró. Confirma totes les mides clau.
+Calen fotos calibrades de davant, perfil dret i darrere.
+Presa de mides multivista en local
+Les fotos només s’analitzen en aquest navegador. Els resultats són estimacions: confirma les mides i fes una prova en cotó cru.
+Sense pujada · Sense emmagatzematge · Sense identificació
+Passos de la presa de mides
+Preparació
+Fotos
+Calibratge
+Consells
+Patró
+Preparació i escala
+Alçada mesurada
+Accepto el processament en aquest dispositiu i entenc que les mides són estimacions.
+Requisits de les fotos
+Porta roba cenyida i mat, adopta una posa en A natural, amb el cap i els peus visibles, i mantén fixes l’alçada i la distància de la càmera. Col·loca el full A4 a la mateixa profunditat que el cos.
+3–6 fotos i calibratge A4
+Treu
+Tria foto
+Marca el full A4
+Cancel·la l’anàlisi
+Genera les mides i el 3D
+3D aproximat, mides i consells
+Perfil
+Filferro
+Cos 3D aproximat
+Confirma les mides clau
+Emprova peces en 3D
+Generació de patrons base
+Model
+Faldilla de capa
+Faldilla de mitja capa
+Faldilla de tub
+Faldilla evasé
+Cos base
+Vestit base
+Pantaló base
+Jaqueta sense folre
+Abric base
+Llargada
+Folgança de disseny
+Marge de costura
+Amplada del teixit
+Confirma primer pit, cintura, malucs, amplada d’espatlles, llargada d’esquena i llargada de tir.
+Genera el patró
+Accepta primer el processament local.
+Presa de mides multivista i patrons en local
+Amb 3–6 fotos, l’alçada mesurada i el calibratge amb A4 es generen un cos 3D aproximat, mides estimades, consells de disseny i patrons base. Les fotos no surten mai d’aquest navegador.
+Mides per foto i patrons
+Emprovador virtual 3D
+Eines
+Alçada
+Part de baix
+Part de dalt
+Peça exterior
+Posa en A
+Braços avall
+Braços amunt
+Posa en T
+Gambada
+Cames separades
+Llis
+Ratlles
+Quadres
+Pics
+Pota de gall
+Imatge
+Peça de faldilla
+Davant de faldilla
+Darrere de faldilla
+Davant de pantaló
+Darrere de pantaló
+Massa estret
+Cal elasticitat
+Cenyit
+Ajustat
+Folgat
+Molt folgat
+Cintura
+Malucs
+Mitja cuixa
+Genoll
+Panxell
+Turmell
+Canell
+Vora
+Maniquí
+Peça
+Teixit
+Color
+Vista
+Refés el caient
+Base giratòria
+Vent
+Camina
+Arrossega el fons per girar la vista · arrossega el teixit per estirar-lo · Ctrl + roda per fer zoom
+Silueta
+Mides per foto
+Posa
+Talla
+A mida
+Folgança
+Vol
+Obertura
+Escot
+Escot barca
+Escot en V
+Escot rodó
+Tancament davanter
+Cordat
+Obert
+Botons
+Cremallera
+Restableix el patró
+Gramatge
+Rigidesa
+Elasticitat
+Estampat
+Color de l’estampat
+Mida de l’estampat
+Tria imatge
+Desa la variant de color
+Mapa de tensió
+Mapa d’ajust
+Malla
+Mostra el maniquí
+Mostra les costures
+Autocol·lisió del teixit
+Ajust
+Tot es calcula en aquest navegador; no es puja res.
+És una aproximació: fes una prova en cotó cru abans de tallar el teixit.
+Cos
+Peça
+Pausa
+Simula
+S’està simulant…
+En repòs
+En pausa
+Cap
+Top ajustat
+Vestit
+Pantalons
+Jaqueta
+Abric
+Setí de seda
+Llana pentinada
+Tweed
+Lli
+Vellut
+Organza
+Texà
+Cuir
+Gènere de punt
+Apuja visualment la cintura i evita els trams massa llargs.
+Jaquetes curtes, faldilles fins al genoll i línies verticals to sobre to.
+Corregeix la llargada d’esquena abans que la llargada total.
+Ajusta primer els malucs i després reparteix el que cal entallar a la cintura.
+Les espatlles estructurades, les faldilles evasé i els pantalons rectes equilibren les proporcions.
+Comprova si les faldilles o els pantalons pugen des dels malucs.
+Assegura la folgança de l’abdomen abans d’afegir llargada al davant.
+Jaquetes rectes i suaus, davants oberts i costures verticals de poc contrast.
+Vigila les arrugues de tensió als botons i una vora davantera que puja.
+Fes servir talls princesa o pinces en lloc d’entallar només pels costats.
+Mantén la cintura natural i prou vol a la vora.
+Comprova per separat el punt de pit, la línia de cintura i la folgança del folre.
+Crea la forma amb estructura i capes, sense entallar en excés.
+Sastreria de línia recta, cinturó interior i contrast de textures.
+Aixeca els braços per comprovar la folgança de l’esquena.
+Abaixa la copa de la màniga o fes servir una espatlla caiguda, i afegeix amplada a la part de baix.
+Evita les muscleres gruixudes i rígides.
+Fes la prova de l’abraçada per comprovar la folgança de l’esquena i les sises.
+Ajusta per separat la llargada del tors, de la màniga i de cintura en avall.
+Abrics llargs, color per blocs i detalls d’escala més gran.
+Confirma l’alçada de les butxaques, l’obertura i el cinturó.
+Tria l’estructura d’espatlles segons el contorn de sobre el pit i després afegeix el volum del pit.
+Encreuament estable, escots reforçats i teixits elàstics amb bon caient.
+Seu i inclina’t endavant per comprovar que l’escot cobreix bé.
+Edita els punts
+Cus
+Arrossega un punt per modificar el patró · doble clic al contorn per afegir un punt · doble clic en un punt per treure’l
+Arrossega el marcador cap amunt per una costura per descosir-la des de la vora; torna’l a baixar per tornar-la a cosir.
+Costura lateral esquerra
+Costura lateral dreta
+Costura central de l’esquena
+oberta {0} cm
+cosida
+Coll
+Vista de la solapa

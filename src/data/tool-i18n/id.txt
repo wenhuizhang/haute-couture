@@ -1,0 +1,246 @@
+Depan
+Samping kanan
+Belakang
+Samping kiri
+Depan 45°
+Belakang 45°
+diisi manual
+multisudut
+foto depan
+dari tinggi badan
+perkiraan praktis
+Menunggu foto
+Menganalisis…
+Tidak dapat dianalisis
+Lolos cek kualitas
+Periksa foto
+Terkalibrasi
+A4 belum dikalibrasi
+Klik keempat sudut A4
+{0} / 3–6 sudut foto siap
+Lingkar dada
+Lingkar bawah dada
+Lingkar pinggang
+Lingkar pinggul
+Lingkar pinggul atas
+Lingkar leher
+Lebar bahu
+Panjang punggung
+Tinggi pinggul
+Pinggang ke lantai
+Panjang lengan
+Lingkar paha
+Lingkar lutut
+Lingkar betis
+Lingkar pesak
+Konfirmasi
+Klasifikasi dengan penjelasan
+Berdasarkan rasio dada, pinggang, pinggul, dan tinggi badan. Anda dapat menggantinya.
+Ganti bentuk tubuh
+Badan depan
+Badan belakang
+Gaun depan
+Gaun belakang
+Mantel depan
+Jaket depan
+Mantel belakang
+Jaket belakang
+Lengan
+Membuat pola…
+Lebar pola sekitar {0} cm, melebihi lebar kain {1} cm; putar bagian-bagian pola atau susun lebih rapat.
+Pemeriksaan awal terhadap lebar kain {0} cm lolos; tetap atur tata letak pola dengan cermat sebelum memotong.
+Pemeriksaan pola
+Sudah termasuk kampuh {0} cm.
+Cetak pada skala 100% dan periksa kotak 5 cm; buat baju percobaan dari blacu sebelum memotong kain utama.
+Unduh SVG 1:1
+Kertas
+Cetak beberapa lembar
+Unduh JSON ukuran
+Pola gagal dibuat. Konfirmasi semua ukuran penting.
+Diperlukan foto depan, samping kanan, dan belakang yang sudah terkalibrasi.
+Pengukuran multisudut lokal
+Foto hanya dianalisis di peramban ini. Hasilnya berupa perkiraan: konfirmasi ukuran dan buat baju percobaan dari blacu.
+Tanpa unggah · Tanpa penyimpanan · Tanpa identifikasi
+Langkah pengukuran
+Persiapan
+Foto
+Kalibrasi
+Saran
+Pola
+Persiapan dan skala
+Tinggi badan terukur
+Saya setuju foto diproses di perangkat ini dan memahami bahwa ukuran yang dihasilkan hanya perkiraan.
+Ketentuan pemotretan
+Kenakan pakaian ketat yang tidak mengilap, berdiri dengan pose A yang wajar, pastikan kepala dan kaki terlihat, serta jaga tinggi dan jarak kamera tetap sama. Letakkan kertas A4 sebidang dengan tubuh, pada jarak yang sama dari kamera.
+3–6 foto dan kalibrasi A4
+Hapus
+Pilih foto
+Tandai kertas A4
+Batalkan analisis
+Buat ukuran dan 3D
+Perkiraan 3D, ukuran, dan saran
+Samping
+Rangka kawat
+Perkiraan tubuh 3D
+Konfirmasi ukuran penting
+Coba busana dalam 3D
+Pembuatan pola dasar
+Model
+Rok lingkaran penuh
+Rok setengah lingkaran
+Rok pensil
+Rok A-line
+Pola dasar badan
+Gaun dasar
+Pola dasar celana
+Jaket tanpa furing
+Mantel dasar
+Panjang
+Kelonggaran desain
+Kampuh
+Lebar kain
+Konfirmasi dahulu lingkar dada, pinggang, pinggul, lebar bahu, panjang punggung, dan lingkar pesak.
+Buat pola
+Setujui dahulu pemrosesan lokal.
+Pengukuran multisudut lokal dan pola
+Gunakan 3–6 foto, tinggi badan terukur, dan kalibrasi A4 untuk membuat perkiraan tubuh 3D, perkiraan ukuran, saran desain, dan pola dasar. Foto tidak pernah keluar dari peramban ini.
+Pengukuran dari foto dan pola
+Coba busana virtual 3D
+Alat
+Tinggi badan
+Bawahan
+Atasan
+Luaran
+Pose A
+Lengan ke bawah
+Lengan diangkat
+Pose T
+Melangkah
+Kaki terbuka
+Polos
+Garis-garis
+Kotak-kotak
+Polkadot
+Houndstooth
+Gambar
+Panel rok
+Rok depan
+Rok belakang
+Celana depan
+Celana belakang
+Terlalu ketat
+Perlu kain melar
+Ketat
+Pas
+Longgar
+Sangat longgar
+Pinggang
+Pinggul
+Tengah paha
+Lutut
+Betis
+Pergelangan kaki
+Pergelangan tangan
+Kelim
+Manekin
+Busana
+Kain
+Warna
+Tampilan
+Jatuhkan ulang
+Meja putar
+Angin
+Berjalan
+Seret latar untuk memutar · seret kain untuk menariknya · Ctrl + roda gulir untuk zoom
+Bentuk tubuh
+Ukuran dari foto
+Pose
+Ukuran
+Sesuai ukuran badan
+Kelonggaran
+Lebar bawah
+Belahan
+Garis leher
+Leher sabrina
+Leher V
+Leher bulat
+Bukaan depan
+Dikancing
+Terbuka
+Kancing
+Ritsleting
+Atur ulang pola
+Gramasi
+Kekakuan
+Daya melar
+Motif
+Warna motif
+Ukuran motif
+Pilih gambar
+Simpan varian warna
+Peta regangan
+Peta kepasan
+Jaring
+Tampilkan manekin
+Tampilkan jahitan
+Tabrakan kain dengan kain
+Kepasan
+Semua dihitung di peramban ini; tidak ada yang diunggah.
+Hanya perkiraan: buat baju percobaan dari blacu sebelum memotong kain.
+Tubuh
+Busana
+Jeda
+Simulasikan
+Menyimulasikan…
+Stabil
+Dijeda
+Tidak ada
+Atasan pas badan
+Gaun
+Celana panjang
+Jaket
+Mantel
+Satin sutra
+Wol worsted
+Tweed
+Linen
+Beludru
+Organza
+Denim
+Kulit
+Rajut jersey
+Naikkan garis pinggang visual dan hindari bagian yang terlalu panjang.
+Jaket pendek, rok selutut, dan garis vertikal sewarna.
+Koreksi panjang punggung dahulu, baru tentukan panjang keseluruhan.
+Paskan pinggul lebih dahulu, lalu bagi pengecilan pinggang ke kupnat dan jahitan sisi.
+Bahu berstruktur, rok A-line, dan celana lurus menyeimbangkan proporsi.
+Periksa apakah rok atau celana tertarik naik dari pinggul.
+Pastikan kelonggaran perut cukup sebelum menambah panjang depan.
+Jaket lurus yang lembut, bagian depan terbuka, dan jahitan vertikal berkontras rendah.
+Periksa garis tarikan di sekitar kancing dan kelim depan yang naik.
+Gunakan garis princess atau kupnat, jangan hanya mengandalkan jahitan sisi.
+Pertahankan pinggang alami dan lebar kelim yang cukup untuk melangkah.
+Periksa puncak dada, garis pinggang, dan kelonggaran furing secara terpisah.
+Bangun siluet lewat struktur dan lapisan tanpa mengecilkan pinggang berlebihan.
+Setelan berpotongan lurus, sabuk di lapisan dalam, dan kontras tekstur kain.
+Angkat lengan untuk memeriksa kelonggaran punggung.
+Turunkan puncak lengan atau gunakan bahu turun, dan tambah lebar pada bawahan.
+Hindari bantalan bahu yang kaku dan tebal.
+Lakukan gerakan memeluk diri untuk memeriksa kelonggaran punggung dan kerung lengan.
+Sesuaikan panjang badan, lengan, dan bagian bawah pinggang secara terpisah.
+Mantel panjang, warna yang dibagi per bidang, dan detail berskala lebih besar.
+Pastikan tinggi saku, belahan, dan sabuk.
+Pilih kerangka bahu berdasarkan lingkar dada atas, lalu tambahkan volume untuk dada penuh.
+Tumpang depan yang stabil, garis leher berpenguat, dan kain melar yang jatuhnya bagus.
+Duduk dan condongkan badan ke depan untuk memeriksa apakah garis leher tetap menutup.
+Edit titik
+Jahit
+Seret titik untuk mengubah bentuk pola · klik ganda garis tepi untuk menambah titik · klik ganda titik untuk menghapusnya
+Seret penanda ke atas sepanjang jahitan untuk mendedelnya dari kelim; seret kembali ke bawah untuk menjahitnya lagi.
+Jahitan sisi kiri
+Jahitan sisi kanan
+Jahitan tengah belakang
+terbuka {0} cm
+terjahit
+Kerah
+Lapisan rever

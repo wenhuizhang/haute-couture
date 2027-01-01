@@ -19,11 +19,11 @@ function syntheticPerson(width = 150) {
   return PNG.sync.write(png)
 }
 
-async function attach(page, view, width) {
+async function attach(page, view, width, done = /标定|Calibrated/) {
   await page.locator(`[data-view="${view}"] input[type=file]`).setInputFiles({
     name: `${view}.png`, mimeType: 'image/png', buffer: syntheticPerson(width)
   })
-  await expect(page.locator(`[data-view="${view}"] .scan-status`)).toContainText(/标定|Calibrated/, { timeout: 60_000 })
+  await expect(page.locator(`[data-view="${view}"] .scan-status`)).toContainText(done, { timeout: 60_000 })
 }
 
 test('three local photos produce editable measurements, 3D and a pattern', async ({ page }) => {
@@ -65,6 +65,40 @@ test('workbench remains usable on a narrow viewport', async ({ page }) => {
   await expect(page.locator('.view-card')).toHaveCount(6)
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
   expect(overflow).toBeLessThanOrEqual(2)
+})
+
+test('the photo tool speaks the site languages from the local dictionary', async ({ page }) => {
+  const outside = [], errors = []
+  page.on('pageerror', error => errors.push(error.message))
+  page.on('request', request => {
+    const url = new URL(request.url())
+    if (!['blob:', 'data:'].includes(url.protocol) && !['127.0.0.1', 'localhost'].includes(url.hostname)) outside.push(request.url())
+  })
+  const read = () => page.locator('main').evaluate(main => ['main > h1', '[data-tool="scan"]', '[data-tool="3d"]', '.scan-hero h2', '.scan-hero p', '.privacy-badge', '.scan-steps', '.scan-setup', '.view-grid', '#build-profile', '#pattern-kind', '#generate-pattern']
+    .map(selector => main.querySelector(selector).textContent.replace(/\s+/g, ' ').trim()).join('|'))
+  await page.goto('/studio.html?lang=en')
+  await expect(page.locator('.scan-hero h2')).toHaveText('Local multi-view fitting')
+  const english = await read()
+  expect(english).toMatch(/Photo measuring & patterns.*No upload.*Measured height.*Front.*Choose photo.*Build measurements and 3D.*Full-circle skirt/)
+  const seen = new Set([english])
+  for (const code of ['fr', 'de', 'es', 'ja', 'ko', 'ru', 'ar', 'he', 'hi', 'th', 'vi', 'tr', 'sw', 'yue']) {
+    await page.goto(`/studio.html?lang=${code}`)
+    await expect(page.locator('.scan-hero h2')).not.toHaveText('Local multi-view fitting')
+    const words = await read()
+    expect(words).not.toMatch(/Photo measuring|No upload|Measured height|Choose photo|Waiting for a photo|Build measurements|Full-circle skirt|Generate|本地|照片/)
+    seen.add(words)
+  }
+  expect(seen.size).toBe(15)
+  await page.goto('/studio.html?lang=ar')
+  await expect(page.locator('html')).toHaveAttribute('dir', 'rtl')
+  await expect(page.locator('.view-card')).toHaveCount(6)
+  // Status lines written later are translated as well.
+  await page.goto('/studio.html?lang=fr')
+  await page.locator('#scan-consent').check()
+  await attach(page, 'front', 152, /Étalonnée/)
+  await expect(page.locator('#scan-progress')).toContainText('1 / 3–6')
+  expect(errors).toEqual([])
+  expect(outside).toEqual([])
 })
 
 test('comparison notes wrap inside their own cells', async ({ page }) => {

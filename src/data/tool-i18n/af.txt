@@ -1,0 +1,246 @@
+Voorkant
+Regterkant
+Agterkant
+Linkerkant
+Voor 45°
+Agter 45°
+met die hand ingevoer
+verskeie aansigte
+foto van voor
+volgens liggaamslengte
+duimreël
+Wag vir ’n foto
+Ontleed tans…
+Kon nie ontleed nie
+Gehalte in orde
+Gaan die foto na
+Gekalibreer
+A4 nie gekalibreer nie
+Klik op die vier hoeke van die A4-vel
+{0} / 3–6 aansigte gereed
+Borsomtrek
+Onderborsomtrek
+Middelomtrek
+Heupomtrek
+Hoë heupomtrek
+Nekomtrek
+Skouerbreedte
+Ruglengte
+Middel tot heup
+Middel tot vloer
+Moulengte
+Dyomtrek
+Knie-omtrek
+Kuitomtrek
+Kruislengte
+Bevestig
+Verklaarbare klassifikasie
+Gegrond op die verhouding tussen bors, middel en heupe, en op liggaamslengte. Jy kan dit hieronder verander.
+Kies self liggaamsvorm
+Voorpand
+Rugpand
+Rokvoorpand
+Rokrugpand
+Jasvoorpand
+Baadjievoorpand
+Jasrugpand
+Baadjierugpand
+Mou
+Skep tans patroon…
+Die patroon is omtrent {0} cm breed, meer as die stofbreedte van {1} cm; draai die dele of pas hulle inmekaar.
+’n Eerste kontrole teen die stofbreedte van {0} cm het geslaag; lê die dele nogtans behoorlik uit voordat jy sny.
+Patroonkontrole
+’n Naattoelaag van {0} cm is ingesluit.
+Druk teen 100% en meet die vierkant van 5 cm na; maak ’n proefmodel voordat jy die finale stof sny.
+Laai SVG 1:1 af
+Papier
+Druk oor verskeie velle
+Laai mate as JSON af
+Die patroon kon nie geskep word nie. Bevestig alle belangrike mate.
+Gekalibreerde foto’s van voor, van regs en van agter word vereis.
+Plaaslike maatneming uit verskeie aansigte
+Foto’s word slegs in hierdie blaaier ontleed. Die resultate is skattings: bevestig die mate en maak ’n proefmodel.
+Geen oplaai · Geen berging · Geen identifisering
+Stappe vir maatneming
+Voorbereiding
+Foto’s
+Kalibrasie
+Raad
+Patroon
+Voorbereiding en skaal
+Gemete liggaamslengte
+Ek stem in tot verwerking op hierdie toestel en verstaan dat die mate skattings is.
+Vereistes vir die foto’s
+Dra nousluitende, mat klere, staan ontspanne in ’n A-houding, hou kop en voete in die beeld, en hou die kamera se hoogte en afstand dieselfde. Plaas die A4-vel op dieselfde diepte as die liggaam.
+3–6 foto’s en A4-kalibrasie
+Verwyder
+Kies foto
+Merk die A4-vel
+Kanselleer ontleding
+Bereken mate en 3D
+Benaderde 3D, mate en raad
+Sykant
+Draadraam
+Benaderde 3D-liggaam
+Bevestig belangrike mate
+Pas klere in 3D aan
+Skep basispatroon
+Styl
+Volsirkelromp
+Halfsirkelromp
+Potloodromp
+A-lynromp
+Basiese lyfie
+Basiese rok
+Basiese broek
+Ongevoerde baadjie
+Basiese jas
+Lengte
+Ontwerpruimte
+Naattoelaag
+Stofbreedte
+Bevestig eers bors, middel, heupe, skouerbreedte, ruglengte en kruislengte.
+Skep patroon
+Stem eers in tot plaaslike verwerking.
+Plaaslike maatneming uit verskeie aansigte en patrone
+Gebruik 3–6 foto’s, jou gemete liggaamslengte en A4-kalibrasie om ’n benaderde 3D-liggaam, geskatte mate, ontwerpraad en basispatrone te skep. Die foto’s verlaat nooit hierdie blaaier nie.
+Fotomaatneming en patrone
+Virtuele 3D-passing
+Gereedskap
+Liggaamslengte
+Onderstuk
+Bostuk
+Baadjie/jas
+A-houding
+Arms af
+Arms gelig
+T-houding
+Tree
+Wye stand
+Effe
+Strepe
+Ruite
+Kolletjies
+Hondetand
+Beeld
+Rompbaan
+Rompvoorpand
+Rompagterpand
+Broekvoorpand
+Broekagterpand
+Te nou
+Benodig rek
+Noupassend
+Pas goed
+Los
+Baie los
+Middel
+Heup
+Mid-dy
+Knie
+Kuit
+Enkel
+Pols
+Soom
+Avatar
+Kledingstuk
+Stof
+Kleur
+Vertoning
+Drapeer weer
+Draaitafel
+Wind
+Loop
+Sleep die agtergrond om te draai · sleep die stof om daaraan te trek · Ctrl + muiswiel om te zoem
+Liggaamsvorm
+Mate uit foto’s
+Houding
+Grootte
+Op maat
+Beweegruimte
+Soomwydte
+Split
+Halslyn
+Boothals
+V-hals
+Ronde hals
+Voorsluiting
+Toegeknoop
+Oop
+Knope
+Ritssluiter
+Stel patroon terug
+Gewig
+Styfheid
+Rek
+Motief
+Motiefkleur
+Motiefgrootte
+Kies beeld
+Stoor kleurvariant
+Rekkaart
+Paskaart
+Maas
+Wys avatar
+Wys nate
+Selfbotsing van die stof
+Pasvorm
+Alles word in hierdie blaaier bereken; niks word opgelaai nie.
+Slegs ’n benadering: maak ’n proefmodel voordat jy die stof sny.
+Liggaam
+Kledingstuk
+Pouseer
+Simuleer
+Simuleer tans…
+Tot rus gekom
+Gepouseer
+Geen
+Nousluitende bostuk
+Rok
+Broek
+Baadjie
+Jas
+Sysatyn
+Kamstof
+Tweed
+Linne
+Fluweel
+Organza
+Denim
+Leer
+Jerseystof
+Lig die visuele middellyf en vermy oorlang dele.
+Kort baadjies, knielengte-rompe en toon-in-toon vertikale lyne.
+Korrigeer eers die ruglengte, dan die totale lengte.
+Pas eers by die heupe, en versprei dan die vernouing by die middel.
+Gestruktureerde skouers, A-lynrompe en reguit broeke balanseer die verhoudings.
+Kyk of rompe of broeke van die heupe af opkruip.
+Verseker eers genoeg ruimte oor die maag voordat jy lengte voor byvoeg.
+Sagte, reguit baadjies wat oop gedra word, en vertikale nate met lae kontras.
+Kyk vir trekplooie by die knope en ’n voorsoom wat oplig.
+Gebruik prinsesnate of pylnate eerder as net die synate.
+Behou die natuurlike middel en genoeg soomwydte.
+Kontroleer borspunt, lyflyn en beweegruimte van die voering afsonderlik.
+Bou vorm met struktuur en lae, sonder om die middel te veel in te neem.
+Reguit gesnyde baadjies, ’n gordel daaronder en materiaalkontras.
+Lig die arms om die beweegruimte oor die rug te toets.
+Verlaag die moukop of kies ’n verlaagde skouernaat, en voeg onder wydte by.
+Vermy stywe, dik skouerkussings.
+Omhels jouself om die beweegruimte oor die rug en armsgat te toets.
+Pas die lengte van bolyf, mou en onder die middel afsonderlik aan.
+Lang jasse, kleurblokke en besonderhede op groter skaal.
+Bevestig die hoogte van sakke, split en gordel.
+Kies die skouergedeelte volgens die hoë borsomtrek en voeg dan ruimte vir die volle bors by.
+Stewige oorslag, gesteunde halslyne en rekstof wat mooi val.
+Sit en leun vorentoe om te kyk of alles bedek bly.
+Wysig punte
+Stik
+Sleep ’n punt om die patroon te vervorm · dubbelklik op die buitelyn om ’n punt by te voeg · dubbelklik op ’n punt om dit te verwyder
+Sleep die merker langs ’n naat op om dit van die soom af los te torring; sleep dit weer af om die naat toe te stik.
+Linkersynaat
+Regtersynaat
+Middelrugnaat
+{0} cm oop
+toegestik
+Kraag
+Lapelbelegsel

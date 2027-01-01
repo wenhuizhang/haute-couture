@@ -1,0 +1,246 @@
+Forfra
+Høyre side
+Bakfra
+Venstre side
+Forfra 45°
+Bakfra 45°
+lagt inn manuelt
+flere vinkler
+bilde forfra
+ut fra høyde
+tommelfingerregel
+Venter på bilde
+Analyserer…
+Kunne ikke analyseres
+Kvalitet godkjent
+Sjekk bildet
+Kalibrert
+A4 ikke kalibrert
+Klikk på de fire hjørnene av A4-arket
+{0} / 3–6 vinkler klare
+Brystvidde
+Underbrystvidde
+Midjevidde
+Hoftevidde
+Øvre hoftevidde
+Halsvidde
+Skulderbredde
+Rygglengde
+Midje til hofte
+Midje til gulv
+Ermelengde
+Lårvidde
+Knevidde
+Leggvidde
+Skrittsømlengde
+Bekreft
+Forklarbar klassifisering
+Basert på forholdet mellom bryst, midje og hofte samt høyde. Du kan overstyre det nedenfor.
+Velg kroppsform selv
+Forstykke
+Bakstykke
+Forstykke kjole
+Bakstykke kjole
+Forstykke kåpe
+Forstykke jakke
+Bakstykke kåpe
+Bakstykke jakke
+Erme
+Lager mønster…
+Mønsteret er omtrent {0} cm bredt, mer enn stoffbredden på {1} cm; snu delene eller legg dem inn i hverandre.
+En første kontroll mot stoffbredden på {0} cm er bestått; legg likevel delene skikkelig ut før du klipper.
+Mønsterkontroll
+Sømmonn på {0} cm er inkludert.
+Skriv ut i 100% og kontrollmål ruten på 5 cm; sy et prøveplagg før du klipper i det endelige stoffet.
+Last ned SVG 1:1
+Papir
+Utskrift på flere ark
+Last ned mål som JSON
+Mønsteret kunne ikke lages. Bekreft alle viktige mål.
+Kalibrerte bilder forfra, fra høyre side og bakfra kreves.
+Lokal måltaking fra flere vinkler
+Bildene analyseres bare i denne nettleseren. Resultatene er anslag: bekreft målene og sy et prøveplagg.
+Ingen opplasting · Ingen lagring · Ingen identifisering
+Trinn i måltakingen
+Forberedelse
+Bilder
+Kalibrering
+Råd
+Mønster
+Forberedelse og målestokk
+Målt høyde
+Jeg samtykker til behandling på denne enheten og forstår at målene er anslag.
+Krav til bildene
+Bruk tettsittende, matte klær, stå avslappet i A-positur, sørg for at hode og føtter er med, og hold kameraets høyde og avstand uendret. Plasser A4-arket i samme dybde som kroppen.
+3–6 bilder og A4-kalibrering
+Fjern
+Velg bilde
+Marker A4-arket
+Avbryt analysen
+Beregn mål og 3D
+Omtrentlig 3D, mål og råd
+Fra siden
+Trådmodell
+Omtrentlig 3D-kropp
+Bekreft viktige mål
+Prøv plagg i 3D
+Lag grunnmønster
+Modell
+Helsirkelskjørt
+Halvsirkelskjørt
+Blyantskjørt
+A-formet skjørt
+Grunnmønster overdel
+Grunnmønster kjole
+Grunnmønster bukse
+Ufôret jakke
+Grunnmønster kåpe
+Lengde
+Designvidde
+Sømmonn
+Stoffbredde
+Bekreft først bryst, midje, hofte, skulderbredde, rygglengde og skrittsømlengde.
+Lag mønster
+Samtykk først til lokal behandling.
+Lokal måltaking fra flere vinkler og mønstre
+Bruk 3–6 bilder, målt høyde og A4-kalibrering til å lage en omtrentlig 3D-kropp, anslåtte mål, designråd og grunnmønstre. Bildene forlater aldri denne nettleseren.
+Fotomåltaking og mønstre
+Virtuell 3D-prøving
+Verktøy
+Høyde
+Underdel
+Overdel
+Yttertøy
+A-positur
+Armene ned
+Armene løftet
+T-positur
+Midt i steget
+Bredbeint
+Ensfarget
+Striper
+Ruter
+Prikker
+Hanefot
+Bilde
+Skjørtebane
+Forstykke skjørt
+Bakstykke skjørt
+Forstykke bukse
+Bakstykke bukse
+For trang
+Krever strekk
+Tettsittende
+Figursydd
+Ledig
+Svært vid
+Midje
+Hofte
+Midt på låret
+Kne
+Legg
+Ankel
+Håndledd
+Fald
+Avatar
+Plagg
+Stoff
+Farge
+Visning
+Draper på nytt
+Dreieskive
+Vind
+Gå
+Dra i bakgrunnen for å rotere · dra i stoffet for å trekke i det · Ctrl + musehjul for å zoome
+Kroppsform
+Mål fra bilder
+Positur
+Størrelse
+Etter mål
+Bevegelsesvidde
+Faldvidde
+Splitt
+Halsutringning
+Båthals
+V-hals
+Rund hals
+Lukking foran
+Kneppet
+Åpen
+Knapper
+Glidelås
+Tilbakestill mønster
+Vekt
+Stivhet
+Strekk
+Trykk
+Trykkfarge
+Trykkstørrelse
+Velg bilde
+Lagre fargestilling
+Tøyningskart
+Passformkart
+Nett
+Vis avatar
+Vis sømmer
+Stoffets selvkollisjon
+Passform
+Alt beregnes i denne nettleseren; ingenting lastes opp.
+En tilnærming: sy et prøveplagg før du klipper i stoffet.
+Kropp
+Plagg
+Pause
+Simuler
+Simulerer…
+Falt til ro
+På pause
+Ingen
+Figursydd overdel
+Kjole
+Bukse
+Jakke
+Kåpe
+Silkesateng
+Kamgarn
+Tweed
+Lin
+Fløyel
+Organza
+Denim
+Lær
+Jersey
+Hev den visuelle midjen og unngå for lange partier.
+Korte jakker, knelange skjørt og loddrette linjer tone i tone.
+Rett opp rygglengden før totallengden.
+Tilpass først etter hoften, og fordel deretter inntaket i midjen.
+Markerte skuldre, A-formede skjørt og rette bukser balanserer proporsjonene.
+Sjekk om skjørt eller bukser kryper opp fra hoften.
+Sørg for nok vidde over magen før du legger til lengde foran.
+Myke, rette jakker som bæres åpne, og loddrette sømmer med lav kontrast.
+Se etter folder som drar ved knappene, og om falden løfter seg foran.
+Bruk prinsessesømmer eller innsnitt i stedet for bare sidesømmene.
+Behold den naturlige midjen og nok faldvidde.
+Kontroller brystpunkt, midjelinje og bevegelsesvidde i fôret hver for seg.
+Bygg form med konstruksjon og lag uten å ta inn midjen for mye.
+Rette blazere, et belte under jakken og materialkontraster.
+Løft armene for å sjekke bevegelsesvidden over ryggen.
+Senk ermekuppelen eller velg senket skuldersøm, og legg til vidde nederst.
+Unngå stive, tykke skulderputer.
+Gi deg selv en klem for å teste bevegelsesvidden over rygg og ermehull.
+Juster lengden på overkropp, ermer og nedenfor midjen hver for seg.
+Lange kåper, fargeblokker og detaljer i større skala.
+Kontroller høyden på lommer, splitt og belte.
+Velg skulderparti ut fra øvre brystvidde, og legg deretter til vidde over bysten.
+Stabilt omslag, støttede halsutringninger og strekkstoff med mykt fall.
+Sett deg og len deg frem for å sjekke at alt er dekket.
+Rediger punkter
+Sy
+Dra i et punkt for å omforme mønsteret · dobbeltklikk på omrisset for å legge til et punkt · dobbeltklikk på et punkt for å fjerne det
+Dra markeringen opp langs en søm for å sprette den opp fra falden; dra den ned igjen for å sy sømmen sammen igjen.
+Venstre sidesøm
+Høyre sidesøm
+Midtsøm bak
+åpen {0} cm
+sydd sammen
+Krage
+Slagbelegg

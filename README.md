@@ -36,7 +36,7 @@ Build dependencies are installed with `npm install`; Python 3 is used only for t
 
 | Path | Role |
 |------|------|
-| `src/data/` | Editorial source data (atlas, houses, languages, technical copy); `drape-i18n/` holds the 3D fitting labels for 48 languages |
+| `src/data/` | Editorial source data (atlas, houses, languages, technical copy); `tool-i18n/` holds the labels of the photo tool and the 3D fitting tool for 48 languages |
 | `src/client/` | Application logic and styles (`app.js`, `studio.js`, `i18n.js`, …) |
 | `src/client/scan-core.js` | Pure silhouette, calibration, measurement and classification functions |
 | `src/client/drape-core.js` | Pure 3D fitting engine: parametric body, garments, cloth solver, fit report, flat pattern, OBJ export |
@@ -54,7 +54,7 @@ Edit copy in `src/data/`, UI in `src/client/`, then `npm run check` before commi
 
 ## Studio
 
-The local workbench accepts 3–6 full-length JPEG, PNG or WebP photos: front, right side and back are required; left and 45° views are optional. Enter measured height and include A4 paper at the same depth as the body. MediaPipe checks framing and pose; a worker extracts silhouettes, combines front width and side depth, and estimates measurements with confidence ranges. A Three.js parametric avatar visualises the result. Photos stay in memory, EXIF is discarded by Canvas decoding, and nothing is uploaded or persisted.
+The local workbench accepts 3–6 full-length JPEG, PNG or WebP photos: front, right side and back are required; left and 45° views are optional. Enter measured height and include A4 paper at the same depth as the body. MediaPipe checks framing and pose (its model and WebAssembly are fetched from this site only; the page policy allows no other host but the optional translation service); a worker extracts silhouettes, combines front width and side depth, and estimates measurements with confidence ranges. A Three.js parametric avatar visualises the result. Photos stay in memory, EXIF is discarded by Canvas decoding, and nothing is uploaded or persisted.
 
 这是 **Beta 估算工具，不是专业人体扫描仪**。衣物、镜头、姿势和标定会造成数厘米误差。胸、腰、臀、肩宽和后腰节长必须由用户确认，所有纸样都应先制作坯布样衣。
 
@@ -64,18 +64,18 @@ The pattern interface provides circle/A-line/pencil skirts, a bodice block, basi
 
 The second tab of the fitting room (`studio.html?tool=3d`) is a small cloth-simulation studio in the spirit of 3D garment software. Everything runs in the browser; nothing is uploaded or stored.
 
-- **Avatar 人台** — eight body presets or sliders for height, bust, underbust, waist, hips and shoulder width; photo measurements can be sent over with “Try garments on in 3D”. Six poses (A, arms down, arms raised, T, stride, wide stance) and walking on the spot; the cloth follows the body.
-- **Layers 分层** — three slots worn together: bottom (full and half circle, A-line and pencil skirts, trousers), top (bodice, dress) and outer (jacket, coat). Each has its own style, size, fabric, colour and print. A bodice is tucked into the bottom layer; outer layers rest on a shell fitted around the layers underneath.
-- **Garment 服装** — made to measure or a ready-made size XS–XXL; ease, length, flare, side slit, neckline (boat, round, V), open or closed front with lapels and collar, buttons, zipper.
-- **Simulation 模拟** — the garment is cut in 3D, then falls under gravity and collides with the avatar and with itself (XPBD particles with stretch, shear, bending and tether constraints; folds are kept apart through a spatial hash). Drag the cloth to pull it; the wind button keeps it moving.
+- **Avatar 人台** — eight body presets or sliders for height, bust, underbust, waist, hips and shoulder width; photo measurements can be sent over with “Try garments on in 3D”. Six poses (A, arms down, arms raised, T, stride, wide stance) and walking on the spot with bending knees: one leg stands, the other lifts its foot and swings through. The cloth follows the body, and trouser legs ride along with the legs inside them.
+- **Layers 分层** — three slots worn together: bottom (full and half circle, A-line and pencil skirts, trousers), top (bodice, dress) and outer (jacket, coat). Each has its own style, size, fabric, colour and print. A bodice is tucked into the bottom layer; outer layers rest on a shell that follows the layers underneath fold by fold (64 directions per level), and whatever of an inner layer still pokes through a layer worn over it is not drawn.
+- **Garment 服装** — made to measure or a ready-made size XS–XXL; ease, length, flare, side slit, neckline (boat, round, V), open or closed front, buttons, zipper. Jackets and coats carry a collar and two lapels as pieces of their own: sewn on along one edge, simulated as cloth, listed in the flat pattern.
+- **Simulation 模拟** — the garment is cut in 3D, then falls under gravity and collides with the avatar and with itself (XPBD particles with stretch, shear, bending and tether constraints). Folds are kept apart particle against particle and particle against triangle, with each contact remembering which side it started on. Cloth that has come to rest is stepped faster and then left alone: a single garment settles in about 2 s, three layers in 6–9 s in headless Chromium. Drag the cloth to pull it; the wind button keeps it moving.
 - **Fabric 面料** — nine presets (silk, wool, tweed, linen, velvet, organza, denim, leather, jersey) with weight, stiffness and stretch sliders.
 - **Colour and print 颜色与印花** — stripes, checks, dots, houndstooth or a picture of your own, which is decoded in the tab and never sent anywhere; colorways.
 - **Fit 合体度** — strain map (how far the cloth is stretched around the body), fit map (distance from cloth to body) and a table of body girth, garment girth and ease at bust, waist and hips, plus lengths as worn: where the hem ends, sleeve against the wrist, shoulder width.
-- **2D pattern 纸样** — the flat pieces follow every change and are tinted by the 3D strain. Drag the dots to change girth at bust, waist and hips, hem width, length, sleeve length and cuff; the garment is recut and draped again. Seam lines can be shown in matching colours on the pattern and in 3D.
+- **2D pattern 纸样** — the flat pieces follow every change and are tinted by the 3D strain. Drag the dots to change girth at bust, waist and hips, hem width, length, sleeve length and cuff; double-click the side seam to add a point of your own (up to eight), drag it along and across the seam, double-click it to remove it. The sewing tool unpicks the left side seam, the right side seam or the centre back seam from the hem upwards and sews them up again. The garment is recut and draped after every change. Seam lines can be shown in matching colours on the pattern and in 3D.
 - **Output 输出** — image-based lighting with soft shadows, 2× PNG snapshot and OBJ export of all layers and the avatar (units: cm).
-- **Languages 语言** — the tool speaks all fifty site languages. Its labels come from `src/data/drape-i18n/` (one block per language), which the build turns into one small same-origin script per language; nothing is requested from a translation service.
+- **Languages 语言** — the photo tool and the 3D tool speak all fifty site languages, pose names included. Their labels live in `src/data/tool-i18n/`: `source.tsv` lists every string (key, Chinese, English) and `<code>.txt` holds one translation per line. The build turns each into a small same-origin script that is loaded on demand; nothing is requested from a translation service. `node scripts/check-tool-words.mjs` checks completeness, placeholders and fixed terms.
 
-这是示意性的近似模拟，不是专业 3D 服装软件：布料自碰撞按粒子计算，分层靠包络面加深度偏移，驳头和领子贴在衣身上而不是独立裁片，行走是原地直腿摆动，纸样编辑限于各围度、下摆和长度的控制点，没有任意点线编辑和缝纫工具。除中文、英文外的界面文字为机器翻译。裁剪前仍需制作坯布样衣。
+这是示意性的近似模拟，不是专业 3D 服装软件：自碰撞做到“粒子对三角面”，没有“边对边”，且衣服穿上约 0.8 秒后才启用；内层穿出外层的部分是在绘制时隐藏，而不是物理上挡住；行走时裤腿大部分随腿带动，惯性摆动偏小；自由控制点只能加在侧缝上，缝纫工具只能从下摆拆开侧缝和后中缝（整圆裙、半圆裙和裤子没有），不是完整的纸样 CAD。除中文、英文外的界面文字由 AI 翻译并经 AI 复核，未经母语者校对。裁剪前仍需制作坯布样衣。
 
 ## Generated bundles
 
@@ -85,7 +85,7 @@ The second tab of the fitting room (`studio.html?tool=3d`) is a small cloth-simu
 - `dist/scan-workbench.js` — bundled local vision, 3D and pattern workbench
 - `dist/scan-core.js`, `dist/scan-worker.js` — local measurement engine and worker
 - `dist/drape-core.js` — 3D fitting engine (body and poses, garments, layers, cloth solver, fit report, flat pattern)
-- `dist/drape-i18n/<code>.js` — labels of the 3D fitting tool, one file per language, loaded on demand
+- `dist/tool-i18n/<code>.js` — labels of the photo tool and the 3D fitting tool, one file per language, loaded on demand
 - `dist/models/` — same-origin MediaPipe WASM and pose model
 - `dist/studio.js` — studio entry plus backwards-compatible geometry functions
 - `dist/fig.js` — schematic alteration diagrams

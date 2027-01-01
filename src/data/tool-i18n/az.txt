@@ -1,0 +1,246 @@
+Öndən
+Sağdan
+Arxadan
+Soldan
+Öndən 45°
+Arxadan 45°
+əl ilə daxil edilib
+bir neçə görünüşdən
+ön şəkildən
+boya görə
+təcrübi təxmin
+Şəkil gözlənilir
+Təhlil edilir…
+Təhlil alınmadı
+Keyfiyyət uyğundur
+Şəkli yoxlayın
+Kalibrlənib
+A4 kalibrlənməyib
+A4 vərəqinin dörd küncünə klikləyin
+{0} / 3–6 görünüş hazırdır
+Sinə çevrəsi
+Sinəaltı çevrə
+Bel çevrəsi
+Omba çevrəsi
+Yuxarı omba çevrəsi
+Boyun çevrəsi
+Çiyin eni
+Belə qədər kürək uzunluğu
+Beldən ombaya
+Beldən yerə
+Qolun uzunluğu
+Bud çevrəsi
+Diz çevrəsi
+Baldır çevrəsi
+Paça uzunluğu
+Təsdiqlə
+İzahlı təsnifat
+Sinə, bel və omba nisbətlərinə və boya əsaslanır. Özünüz dəyişə bilərsiniz.
+Bədən tipini dəyiş
+Ön hissə
+Arxa hissə
+Donun ön hissəsi
+Donun arxa hissəsi
+Paltonun ön hissəsi
+Jaketin ön hissəsi
+Paltonun arxa hissəsi
+Jaketin arxa hissəsi
+Qol
+Ülgü hazırlanır…
+Ülgünün ümumi eni təxminən {0} cm-dir və {1} cm-lik parça enindən çoxdur; hissələri çevirin və ya bir-birinin arasına yerləşdirin.
+{0} cm parça eni üzrə ilkin yoxlama uğurludur; biçməzdən əvvəl hissələri parçanın üstünə səliqə ilə düzün.
+Ülgü yoxlamaları
+{0} cm tikiş payı daxildir.
+100% miqyasda çap edin və 5 cm-lik kvadratı ölçün; əsas parçanı biçməzdən əvvəl sınaq nümunəsi tikin.
+1:1 SVG endir
+Kağız
+Vərəqlərə bölərək çap
+Ölçüləri JSON kimi endir
+Ülgü hazırlanmadı. Bütün əsas ölçüləri təsdiqləyin.
+Kalibrlənmiş ön, sağ yan və arxa şəkillər tələb olunur.
+Bir neçə görünüşdən lokal ölçü götürmə
+Şəkillər yalnız bu brauzerdə təhlil edilir. Nəticələr təxminidir: ölçüləri təsdiqləyin və sınaq nümunəsi tikin.
+Göndərilmir · Saxlanılmır · Şəxsiyyət tanınmır
+Ölçü götürmə addımları
+Hazırlıq
+Şəkillər
+Kalibrləmə
+Məsləhətlər
+Ülgü
+Hazırlıq və miqyas
+Ölçülmüş boy
+Şəkillərin bu cihazda emalına razıyam və ölçülərin təxmini olduğunu başa düşürəm.
+Çəkiliş tələbləri
+Bədənə kip oturan tutqun geyim geyinin, təbii A-pozada durun, baş və ayaqlar kadra tam düşsün, kameranın hündürlüyünü və məsafəsini dəyişməyin. A4 vərəqini bədənlə eyni dərinlikdə yerləşdirin.
+3–6 şəkil və A4 kalibrləməsi
+Sil
+Şəkil seç
+A4 vərəqini işarələ
+Təhlili ləğv et
+Ölçüləri və 3D modeli qur
+Təxmini 3D model, ölçülər və məsləhətlər
+Yandan
+Karkas
+Təxmini 3D bədən
+Əsas ölçüləri təsdiqləyin
+Geyimləri 3D-də sınayın
+Əsas ülgünün hazırlanması
+Fason
+Tam dairəvi ətək
+Yarımdairəvi ətək
+Karandaş ətək
+A-siluetli ətək
+Gövdə əsas ülgüsü
+Sadə don
+Şalvar əsas ülgüsü
+Astarsız jaket
+Sadə palto
+Uzunluq
+Model sərbəstliyi
+Tikiş payı
+Parçanın eni
+Əvvəlcə sinə, bel, omba, çiyin eni, belə qədər kürək uzunluğu və paça uzunluğunu təsdiqləyin.
+Ülgü hazırla
+Əvvəlcə cihazda emala razılıq verin.
+Bir neçə görünüşdən lokal ölçü götürmə və ülgülər
+3–6 şəkil, ölçülmüş boy və A4 kalibrləməsi əsasında təxmini 3D bədən, təxmini ölçülər, dizayn məsləhətləri və əsas ülgülər hazırlanır. Şəkillər bu brauzerdən kənara çıxmır.
+Şəkildən ölçü və ülgülər
+3D virtual geyim sınağı
+Alətlər
+Boy
+Aşağı geyim
+Yuxarı geyim
+Üst geyim
+A-poza
+Qollar aşağıda
+Qollar yuxarıda
+T-poza
+Addım
+Ayaqlar aralı
+Saya
+Zolaqlı
+Damalı
+Xallı
+Qaz ayağı
+Şəkil
+Ətək hissəsi
+Ətəyin ön hissəsi
+Ətəyin arxa hissəsi
+Şalvarın ön hissəsi
+Şalvarın arxa hissəsi
+Çox dar
+Elastiklik tələb edir
+Kip oturan
+Tam oturan
+Sərbəst
+Gen
+Bel
+Omba
+Budun ortası
+Diz
+Baldır
+Topuq
+Bilək
+Alt kənar
+Maneken
+Geyim
+Parça
+Rəng
+Görünüş
+Yenidən geyindir
+Fırlanan altlıq
+Külək
+Yeriş
+Fırlatmaq üçün fonu sürükləyin · dartmaq üçün parçanı sürükləyin · böyütmək üçün Ctrl + təkərcik
+Bədən tipi
+Şəkildən alınan ölçülər
+Poza
+Ölçü
+Fərdi ölçü ilə
+Sərbəstlik
+Genişlənmə
+Yırtmac
+Yaxa kəsiyi
+Qayıqvari yaxa
+V-şəkilli yaxa
+Dairəvi yaxa
+Ön bağlama
+Düymələnib
+Açıq
+Düymələr
+Zəncirbənd
+Ülgünü bərpa et
+Sıxlıq
+Sərtlik
+Elastiklik
+Naxış
+Naxışın rəngi
+Naxışın ölçüsü
+Şəkil seç
+Rəng variantını saxla
+Dartılma xəritəsi
+Oturuş xəritəsi
+Tor
+Manekeni göstər
+Tikişləri göstər
+Parçanın öz-özünə toqquşması
+Oturuş
+Hər şey bu brauzerdə hesablanır; heç nə göndərilmir.
+Təxmini modeldir: parçanı biçməzdən əvvəl sınaq nümunəsi tikin.
+Bədən
+Geyim
+Fasilə
+Simulyasiya et
+Simulyasiya gedir…
+Sabitləşib
+Fasilədə
+Yoxdur
+Bədənə oturan kofta
+Don
+Şalvar
+Jaket
+Palto
+İpək atlas
+Kamvol yun
+Tvid
+Kətan
+Məxmər
+Orqanza
+Cins parça
+Dəri
+Cersi trikotaj
+Bel xəttini vizual olaraq qaldırın və həddən artıq uzun hissələrdən qaçın.
+Qısa jaketlər, dizə qədər ətəklər və eyni tonda şaquli xətlər.
+Ümumi uzunluqdan əvvəl belə qədər kürək uzunluğunu düzəldin.
+Əvvəlcə ombaya görə oturdun, sonra bel artığını vıtaçkalara və yan tikişlərə paylayın.
+Formalı çiyinlər, A-siluetli ətəklər və düz şalvarlar nisbətləri tarazlayır.
+Ətəyin və ya şalvarın ombadan yuxarı sürüşüb-sürüşmədiyini yoxlayın.
+Əvvəlcə qarın nahiyəsində sərbəstliyi təmin edin, sonra ön uzunluğu artırın.
+Yumşaq düz jaketlər, açıq geyinilən önlər və az kontrastlı şaquli tikişlər.
+Düymələrin ətrafında dartılma qırışlarının olub-olmadığını və ön alt kənarın qalxıb-qalxmadığını yoxlayın.
+Yalnız yan tikişlərlə kifayətlənməyin: relyef tikişlərindən və ya vıtaçkalardan istifadə edin.
+Təbii bel xəttini saxlayın və alt kənarda addım üçün kifayət qədər genişlik qoyun.
+Sinə nöqtəsini, bel xəttini və astarın sərbəstliyini ayrı-ayrılıqda yoxlayın.
+Formanı beli həddən artıq daraltmadan, konstruksiya və qatlarla qurun.
+Düz biçimli jaketlər, içəridən bağlanan kəmər və faktura kontrastı.
+Kürəkdəki sərbəstliyi yoxlamaq üçün qolları qaldırın.
+Qolun yuxarı qövsünü alçaldın və ya aşağı salınmış çiyin seçin, aşağı hissəyə en əlavə edin.
+Sərt və qalın çiyinliklərdən qaçın.
+Kürəyin və qol oyuğunun sərbəstliyini özünüzü qucaqlayaraq yoxlayın.
+Gövdənin, qolun və beldən aşağı hissənin uzunluqlarını ayrı-ayrılıqda tənzimləyin.
+Uzun paltolar, rəng blokları və daha iri miqyaslı detallar.
+Cib, yırtmac və kəmər hündürlüyünü təsdiqləyin.
+Çiyin ölçüsünü yuxarı sinə çevrəsinə görə seçin, sonra sinə üçün həcm əlavə edin.
+Etibarlı çarpaz ön, bərkidilmiş yaxa kəsikləri və axıcı elastik parça.
+Örtümü yoxlamaq üçün oturun və önə əyilin.
+Nöqtələri redaktə et
+Tik
+Ülgünün formasını dəyişmək üçün nöqtəni sürükləyin · nöqtə əlavə etmək üçün kontura iki dəfə klikləyin · silmək üçün nöqtəyə iki dəfə klikləyin
+Tikişi alt kənardan sökmək üçün işarəni tikiş boyunca yuxarı sürükləyin; yenidən tikmək üçün aşağı qaytarın.
+Sol yan tikiş
+Sağ yan tikiş
+Arxa orta tikişi
+{0} cm açıq
+tikilib
+Yaxalıq
+Latskan üzlüyü

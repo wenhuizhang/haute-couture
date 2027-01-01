@@ -5,34 +5,10 @@
 // The physics lives in src/client/drape-core.js; this file is the interface.
 import * as THREE from 'three'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
+import { text, fill, loadWords } from './words.js'
 
 const core = globalThis.DrapeCore
 const runtime = () => globalThis.FormStyleRuntime || {}
-const language = () => runtime().lang || document.documentElement.lang || 'zh'
-// Interface words for the current language, loaded from drape-i18n/<code>.js.
-let words = null
-// zh and en are written in place. Other languages look the English up in the
-// 3D dictionary, then in the site dictionary, and fall back to English. `key`
-// names the dictionary entry when it is worded differently from the label.
-function text(zh, en, key = en) {
-  const lang = language()
-  if (lang.startsWith('zh')) return zh
-  if (lang === 'en') return en
-  if (words && words[key]) return words[key]
-  const site = runtime().T ? runtime().T('', key) : ''
-  return site && site !== key ? site : en
-}
-function loadWords() {
-  const lang = language()
-  if (lang.startsWith('zh') || lang === 'en') return Promise.resolve()
-  return new Promise(resolve => {
-    const script = document.createElement('script')
-    script.src = 'drape-i18n/' + lang + '.js?v=' + DRAPE_WORDS_VERSION
-    script.onload = () => { words = globalThis.DrapeWords?.[lang] || null; resolve() }
-    script.onerror = () => resolve()
-    document.head.append(script)
-  })
-}
 const esc = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
 
 // Starting measurements for the eight silhouettes of the atlas (cm).
@@ -53,7 +29,7 @@ const SLOTS = [
   { id: 'outer', kinds: ['jacket', 'coat'], fabric: 'tweed', color: '#736d63' }
 ]
 const PALETTE = ['64172c', 'a85c65', 'd8b0a6', 'f2e6d8', '2a2020', '111827', '26354a', '667085', '736d63', 'd8d0c3', '7f9b86', '173f35', '204b7a', '5b2b66', 'b58b2a', 'faf8f3']
-const SEAM_COLORS = { side: '#2f7fa8', inseam: '#3f9a62', underarm: '#3f9a62', armhole: '#d07a1f', crotch: '#8d55a8' }
+const SEAM_COLORS = { side: '#2f7fa8', inseam: '#3f9a62', underarm: '#3f9a62', armhole: '#d07a1f', crotch: '#8d55a8', collar: '#c2467f' }
 const LIMIT = { girth: 30, hem: 70, sleeve: 25, cuff: 15 }
 
 // Strain 0 … 10 % and cloth-to-body gap 0 … 6 cm, as colour ramps.
@@ -67,6 +43,7 @@ function ramp(stops, t, out, k) {
 }
 const css = stops => 'linear-gradient(90deg,' + stops.map(([t, c]) => `rgb(${c.map(v => Math.round(v * 255)).join(',')}) ${t * 100}%`).join(',') + ')'
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v))
+const lerp = (a, b, t) => a + (b - a) * t
 
 // ------------------------------------------------------------------ textures
 // The weave of a fabric as brightness 0 … 1 at pixel (x, y) of a 128 px tile.
@@ -126,7 +103,7 @@ export async function mountDrape(host, scan) {
     const spec = kind ? core.GARMENTS[kind] : null, def = SLOTS[slot]
     return {
       slot, kind: kind || '', size: '', ease: spec?.ease ?? 0, length: spec?.length ?? 60, flare: spec?.flare ?? 0,
-      slit: 0, neck: 'boat', front: 'closed', buttons: kind === 'coat' ? 4 : 3, trims: true, adjust: {},
+      slit: 0, slitRight: 0, vent: 0, neck: 'boat', front: 'closed', buttons: kind === 'coat' ? 4 : 3, trims: true, adjust: {}, points: [],
       fabricKey: def.fabric, fabric: Object.assign({}, core.FABRICS[def.fabric]), color: def.color,
       print: { type: 'solid', color: '#f2e6d8', size: 8, image: null },
       cloth: null, sim: null, mesh: null, material: null, trim: null, extras: null, colors: null, started: false, frame: 0, calm: 0, strain: null
@@ -137,7 +114,7 @@ export async function mountDrape(host, scan) {
     layers: [newLayer(0, ''), newLayer(1, 'dress'), newLayer(2, '')], active: 1, colorways: [],
     mode: 'fabric', avatar: true, seams: false, selfCollide: true, running: true, settled: false, turntable: false, wind: false,
     poseKey: 'a', pose: Object.assign({}, core.DEFAULT_POSE), blend: null, walking: false, phase: 0,
-    body: null, frame: 0, visible: true, slow: 0, lite: false
+    body: null, frame: 0, visible: true, slow: 0, lite: false, drawn: 0
   }
   const layer = () => state.layers[state.active]
   const worn = () => state.layers.filter(l => l.cloth)
@@ -148,7 +125,7 @@ export async function mountDrape(host, scan) {
   const choice = (id, label, options) => `<label class="drape-field"><span>${label}</span><select id="${id}">${options.map(([value, title]) => `<option value="${value}">${esc(title)}</option>`).join('')}</select></label>`
   const BODY_FIELDS = [
     ['height', text('身高', 'Height')], ['chest', text('胸围', 'Bust')], ['underbust', text('下胸围', 'Underbust')],
-    ['waist', text('腰围', 'Waist')], ['hips', text('臀围', 'Hip')], ['shoulder', text('肩宽', 'Shoulder width', 'Shoulders')]
+    ['waist', text('腰围', 'Waist')], ['hips', text('臀围', 'Hips', 'Hip')], ['shoulder', text('肩宽', 'Shoulder width')]
   ]
   const SLOT_NAMES = [text('下装', 'Bottom'), text('上装', 'Top'), text('外套', 'Outerwear')]
   const POSE_NAMES = { a: text('A 字站姿', 'A-pose'), relaxed: text('自然垂臂', 'Arms down'), open: text('抬臂', 'Arms raised'), t: text('平举', 'T-pose'), stride: text('迈步', 'Stride'), wide: text('分腿站立', 'Wide stance') }
@@ -156,19 +133,26 @@ export async function mountDrape(host, scan) {
   const PIECES = {
     'skirt-panel': text('裙片', 'Skirt panel'), 'skirt-front': text('前裙片', 'Skirt front'), 'skirt-back': text('后裙片', 'Skirt back'),
     front: text('前片', 'Front'), back: text('后片', 'Back'), sleeve: text('袖片', 'Sleeve'),
-    'trouser-front': text('前裤片', 'Trouser front'), 'trouser-back': text('后裤片', 'Trouser back')
+    'trouser-front': text('前裤片', 'Trouser front'), 'trouser-back': text('后裤片', 'Trouser back'),
+    collar: text('领子', 'Collar'), lapel: text('驳头挂面', 'Lapel facing')
+  }
+  // Seams that the sewing tool can unpick from the hem, and where each is kept.
+  const SEAMS = [['slit', text('左侧缝', 'Left side seam')], ['slitRight', text('右侧缝', 'Right side seam')], ['vent', text('后中缝', 'Centre back seam')]]
+  const HINTS = {
+    edit: text('拖动圆点修改纸样 · 双击轮廓线添加控制点 · 双击控制点删除', 'Drag a dot to reshape the pattern · double-click the outline to add a point · double-click a point to remove it'),
+    sew: text('沿缝线向上拖动标记，从下摆拆开缝线；向下拖回即重新缝合。', 'Drag the marker up a seam to unpick it from the hem; drag it back down to sew it up again.')
   }
   const VERDICTS = {
     'too-tight': text('过紧', 'Too tight'), stretched: text('需拉伸', 'Needs stretch'), close: text('贴体', 'Close'),
     fitted: text('合体', 'Fitted'), relaxed: text('宽松', 'Relaxed'), loose: text('很宽松', 'Loose')
   }
-  const LEVELS = { chest: text('胸围', 'Bust'), waist: text('腰围', 'Waist'), hips: text('臀围', 'Hip') }
+  const LEVELS = { chest: text('胸围', 'Bust'), waist: text('腰围', 'Waist'), hips: text('臀围', 'Hips', 'Hip') }
   const MARKS = {
-    waist: text('腰', 'Waist'), hips: text('臀', 'Hip'), midThigh: text('大腿中部', 'Mid-thigh'), knee: text('膝', 'Knee'),
-    calf: text('小腿', 'Calf'), ankle: text('脚踝', 'Ankle'), floor: text('脚踝', 'Ankle'), wrist: text('手腕', 'Wrist'), shoulder: text('肩宽', 'Shoulder width', 'Shoulders')
+    waist: text('腰', 'Waist', 'Waist level'), hips: text('臀', 'Hip', 'Hip level'), midThigh: text('大腿中部', 'Mid-thigh'), knee: text('膝', 'Knee'),
+    calf: text('小腿', 'Calf'), ankle: text('脚踝', 'Ankle'), floor: text('脚踝', 'Ankle'), wrist: text('手腕', 'Wrist'), shoulder: text('肩宽', 'Shoulder width')
   }
-  const LENGTHS = { hem: text('下摆', 'Hem'), sleeve: text('袖长', 'Sleeve'), shoulder: text('肩宽', 'Shoulder width', 'Shoulders') }
-  const TABS = [['avatar', text('人台', 'Avatar')], ['garment', text('服装', 'Garment')], ['fabric', text('面料', 'Fabric', 'Fabrics')], ['color', text('颜色', 'Color')], ['view', text('显示', 'Display')]]
+  const LENGTHS = { hem: text('下摆', 'Hem'), sleeve: text('袖长', 'Sleeve', 'Sleeve length'), shoulder: text('肩宽', 'Shoulder width') }
+  const TABS = [['avatar', text('人台', 'Avatar')], ['garment', text('服装', 'Garment')], ['fabric', text('面料', 'Fabric')], ['color', text('颜色', 'Color')], ['view', text('显示', 'Display')]]
 
   host.innerHTML = `
     <div class="drape">
@@ -201,7 +185,7 @@ export async function mountDrape(host, scan) {
           </div>
           <div class="drape-layers" id="drape-layers" role="tablist"></div>
           <div class="drape-pane" data-drape-pane="avatar" hidden>
-            <label class="drape-field"><span>${text('身形', 'Body shape', 'Body shapes')}</span><select id="drape-preset">
+            <label class="drape-field"><span>${text('身形', 'Body shape')}</span><select id="drape-preset">
               ${PRESETS.map((_, i) => `<option value="${i}" ${i === 4 ? 'selected' : ''}>${esc(atlas[i]?.[0] || 'Profile ' + (i + 1))}</option>`).join('')}
               <option value="scan" hidden>${text('照片量体结果', 'Photo measurements')}</option>
               <option value="custom" hidden>—</option>
@@ -214,8 +198,8 @@ export async function mountDrape(host, scan) {
             ${choice('drape-kind', text('款式', 'Style'), [])}
             <div id="drape-design">
               <label class="drape-field"><span>${text('尺码', 'Size')}</span><select id="drape-size"><option value="">${text('量身定制', 'Made to measure')}</option>${Object.entries(core.SIZES).map(([size, g]) => `<option value="${size}">${size} · ${g.join(' / ')}</option>`).join('')}</select></label>
-              ${slider('drape-ease', text('松量', 'Ease', 'Pull-on ease'), -10, 30, .5, 0)}
-              ${slider('drape-length', text('衣长', 'Length'), 30, 140, 1, 60)}
+              ${slider('drape-ease', text('松量', 'Ease'), -10, 30, .5, 0)}
+              ${slider('drape-length', text('衣长', 'Length', 'Garment length'), 30, 140, 1, 60)}
               ${slider('drape-flare', text('摆量', 'Flare'), 0, 100, 5, 0, '%')}
               ${slider('drape-slit', text('开衩', 'Slit'), 0, 60, 1, 0)}
               ${choice('drape-neck', text('领型', 'Neckline'), [['boat', text('一字领', 'Boat neck')], ['v', text('V 领', 'V-neck')], ['round', text('圆领', 'Round neck')]])}
@@ -238,14 +222,14 @@ export async function mountDrape(host, scan) {
             <div id="drape-print-options" hidden>
               <label class="drape-field" id="drape-print-color-field"><span>${text('印花颜色', 'Print color')}</span><input type="color" id="drape-print-color" value="#f2e6d8"></label>
               ${slider('drape-print-size', text('花型大小', 'Print size'), 2, 40, 1, 8)}
-              <label class="drape-file" id="drape-print-file" hidden>${text('选择图片', 'Choose image', 'Choose photo')} ↑<input type="file" id="drape-print-image" accept="image/jpeg,image/png,image/webp" hidden></label>
+              <label class="drape-file" id="drape-print-file" hidden>${text('选择图片', 'Choose image')} ↑<input type="file" id="drape-print-image" accept="image/jpeg,image/png,image/webp" hidden></label>
             </div>
             <button type="button" id="drape-save-way">＋ ${text('保存配色', 'Save colorway')}</button>
             <div class="drape-ways" id="drape-ways"></div>
           </div>
           <div class="drape-pane" data-drape-pane="view" hidden>
             <div class="drape-modes" id="drape-modes" role="radiogroup">
-              ${[['fabric', text('面料', 'Fabric', 'Fabrics')], ['strain', text('应变图', 'Strain map')], ['gap', text('贴体图', 'Fit map')], ['mesh', text('网格', 'Mesh')]].map(([id, label]) => `<button type="button" role="radio" data-mode="${id}" aria-checked="${id === 'fabric'}" class="${id === 'fabric' ? 'on' : ''}">${label}</button>`).join('')}
+              ${[['fabric', text('面料', 'Fabric')], ['strain', text('应变图', 'Strain map')], ['gap', text('贴体图', 'Fit map')], ['mesh', text('网格', 'Mesh')]].map(([id, label]) => `<button type="button" role="radio" data-mode="${id}" aria-checked="${id === 'fabric'}" class="${id === 'fabric' ? 'on' : ''}">${label}</button>`).join('')}
             </div>
             <label class="drape-check"><input type="checkbox" id="drape-avatar" checked> ${text('显示人台', 'Show avatar')}</label>
             <label class="drape-check"><input type="checkbox" id="drape-seams"> ${text('显示缝线', 'Show seams')}</label>
@@ -254,8 +238,13 @@ export async function mountDrape(host, scan) {
         </aside>
       </div>
       <div class="drape-lower">
-        <div class="drape-card"><h4>2D · ${text('纸样', 'Pattern')}</h4><canvas id="drape-pattern" width="1800" height="840"></canvas><p class="drape-note">${text('拖动圆点修改纸样，3D 同步更新。', 'Drag the dots to edit the pattern; the 3D garment follows.')}</p></div>
-        <div class="drape-card"><h4>${text('合体度', 'Fit', 'Fit test')}</h4><table class="drape-fit" id="drape-fit"></table><p class="drape-note">${text('全部在浏览器内计算，不上传。', 'Computed entirely in this browser; nothing is uploaded.')} ${text('示意模拟，裁剪前仍需试做坯布样衣。', 'An approximation: make a toile before cutting cloth.')}</p></div>
+        <div class="drape-card">
+          <div class="drape-card-head"><h4>2D · ${text('纸样', 'Pattern')}</h4><div class="drape-tools" role="group" aria-label="${text('纸样', 'Pattern')}"><button type="button" data-pattern-tool="edit" class="on" aria-pressed="true">${text('改点', 'Edit points')}</button><button type="button" data-pattern-tool="sew" aria-pressed="false">${text('缝合', 'Sew', 'Sewing tool')}</button></div></div>
+          <canvas id="drape-pattern" width="1800" height="840"></canvas>
+          <p class="drape-note" id="drape-pattern-hint">${HINTS.edit}</p>
+          <p class="drape-seams" id="drape-seam-list" hidden></p>
+        </div>
+        <div class="drape-card"><h4>${text('合体度', 'Fit')}</h4><table class="drape-fit" id="drape-fit"></table><p class="drape-note">${text('全部在浏览器内计算，不上传。', 'Computed entirely in this browser; nothing is uploaded.')} ${text('示意模拟，裁剪前仍需试做坯布样衣。', 'An approximation: make a toile before cutting cloth.')}</p></div>
       </div>
     </div>`
 
@@ -365,15 +354,16 @@ export async function mountDrape(host, scan) {
   }
 
   // ----------------------------------------------------------------- layers
-  const designOf = l => ({ kind: l.kind, ease: l.ease, length: l.length, flare: l.flare, slit: l.slit, neck: l.neck, front: l.front, buttons: l.buttons, adjust: l.adjust })
+  const designOf = l => ({ kind: l.kind, ease: l.ease, length: l.length, flare: l.flare, slit: l.slit, slitRight: l.slitRight, vent: l.vent, neck: l.neck, front: l.front, buttons: l.buttons, adjust: l.adjust, points: l.points.map(pt => [pt.level, pt.delta]) })
   const fabricOf = l => Object.assign({}, core.FABRICS[l.fabricKey], l.fabric)
   function clothMaterial() {
     const material = new THREE.MeshPhysicalMaterial({ side: THREE.DoubleSide, roughness: .8, envMapIntensity: .9 })
     // Armholes and necklines are trimmed in the shader along the zero line of
-    // the `cut` field, which gives a smooth edge on a coarse mesh.
+    // the `cut` field, which gives a smooth edge on a coarse mesh. `under` does
+    // the same for cloth that pokes through a garment worn over it.
     material.onBeforeCompile = shader => {
-      shader.vertexShader = 'attribute float cut;\nvarying float vCut;\n' + shader.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvCut = cut;')
-      shader.fragmentShader = 'varying float vCut;\n' + shader.fragmentShader.replace('#include <clipping_planes_fragment>', 'if (vCut > 0.0) discard;\n#include <clipping_planes_fragment>')
+      shader.vertexShader = 'attribute float cut;\nattribute float under;\nvarying float vCut;\nvarying float vUnder;\n' + shader.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvCut = cut;\nvUnder = under;')
+      shader.fragmentShader = 'varying float vCut;\nvarying float vUnder;\n' + shader.fragmentShader.replace('#include <clipping_planes_fragment>', 'if (vCut > 0.0 || vUnder > 0.0) discard;\n#include <clipping_planes_fragment>')
     }
     return material
   }
@@ -402,6 +392,7 @@ export async function mountDrape(host, scan) {
       geometry.setAttribute('position', new THREE.BufferAttribute(cloth.pos, 3))
       geometry.setAttribute('uv', new THREE.BufferAttribute(cloth.uv, 2))
       geometry.setAttribute('cut', new THREE.BufferAttribute(cloth.cut, 1))
+      geometry.setAttribute('under', new THREE.BufferAttribute(new Float32Array(cloth.n).fill(-1), 1))
       l.colors = new Float32Array(cloth.n * 3).fill(1)
       geometry.setAttribute('color', new THREE.BufferAttribute(l.colors, 3))
       geometry.setIndex(new THREE.BufferAttribute(cloth.tris, 1)); geometry.computeVertexNormals()
@@ -428,6 +419,17 @@ export async function mountDrape(host, scan) {
   // The layers a garment lies on. A tucked top and the skirt over it meet only at the waist.
   const below = l => tucked(l) ? [] : state.layers.slice(0, l.slot).filter(x => x.cloth)
   const shellFor = l => { const under = below(l); return under.length ? core.envelope(under.map(x => x.cloth), state.body, .35 + Math.max(...under.map(x => fabricOf(x).thickness)), l.cloth) : null }
+  // Folds of an inner garment that stand out through the garment over it are
+  // not drawn: every layer is trimmed against the visible cloth of the layers above.
+  function trimLayers() {
+    const covers = state.layers.map(l => l.started && !tucked(l) && state.mode !== 'mesh' ? core.cover(l.cloth, state.body) : null)
+    state.layers.forEach((l, i) => {
+      if (!l.started) return
+      const under = l.mesh.geometry.attributes.under, over = covers.slice(i + 1).filter(Boolean)
+      if (over.length) core.pokeThrough(l.cloth, state.body, over, under.array); else if (l.trimmed) under.array.fill(-1); else return
+      l.trimmed = over.length > 0; under.needsUpdate = true
+    })
+  }
   // A layer starts to fall once the layers under it have found their shape.
   function startLayer(l) {
     l.sim = core.createSim(l.cloth, state.body, fabricOf(l), { shell: shellFor(l), selfCollide: state.selfCollide })
@@ -553,61 +555,6 @@ export async function mountDrape(host, scan) {
       buttons.castShadow = true; buttons.frustumCulled = false
       group.add(buttons)
     }
-    // Collar and lapels: strips of the same cloth laid on the garment along the
-    // edge of the V and round the back of the neck.
-    let lapel = null
-    const rows = d.rows, N = rows ? rows[0].length : 0, twin = tube.splits?.find(sp => sp.column === N / 2)?.twin
-    const spots = []                       // [row, column, lift, side] of every strip vertex, in pairs
-    if (d.lapel) {
-      const wide = l.kind === 'coat' ? 9 : 7.5, STEPS = 14
-      for (const side of [1, -1]) {
-        for (let k = 0; k <= STEPS; k++) {
-          const t = k / STEPS, row = d.breakAt * (1 - t), spacing = tube.circ[Math.round(row)] / N
-          const width = wide * Math.sin(Math.min(1, t * 1.3) * Math.PI / 2) * (t > .8 ? .72 : 1)
-          const inner = N / 2 + side * Math.max(0, d.neckWide * t - .35)
-          spots.push([row, inner, .3, side], [row, inner + side * width / spacing, .75, side])
-        }
-        spots.push(null)
-      }
-      // The collar follows the neck edge: deepest at centre back, narrowing
-      // towards the fronts where it meets the lapels.
-      const reachBack = N / 2 - d.neckWide
-      for (let c = N / 2 + d.neckWide; c <= N / 2 - d.neckWide + N + .01; c += 1) {
-        const back = 1 - Math.abs(c - N) / reachBack
-        spots.push([0, c, .45, 0], [.9 + 1.1 * back * back, c, .7, 0])
-      }
-      spots.push(null)
-      const vertices = spots.filter(Boolean).length, geometry = new THREE.BufferGeometry(), index = []
-      let v = 0
-      for (let i = 0; i < spots.length; i += 2) {
-        if (!spots[i]) { i--; continue }
-        if (spots[i + 2]) index.push(v, v + 1, v + 2, v + 1, v + 3, v + 2)
-        v += 2
-      }
-      const uv = new Float32Array(vertices * 2)
-      spots.filter(Boolean).forEach(([row, column], i) => { uv[i * 2] = column * tube.circ[Math.round(row)] / N; uv[i * 2 + 1] = d.levels[0] - d.levels[Math.round(row)] })
-      geometry.setAttribute('position', new THREE.BufferAttribute(new Float32Array(vertices * 3), 3))
-      geometry.setAttribute('uv', new THREE.BufferAttribute(uv, 2))
-      geometry.setAttribute('cut', new THREE.BufferAttribute(new Float32Array(vertices).fill(-1), 1))
-      geometry.setAttribute('color', new THREE.BufferAttribute(new Float32Array(vertices * 3).fill(1), 3))
-      geometry.setIndex(index)
-      lapel = new THREE.Mesh(geometry, l.material); lapel.castShadow = true; lapel.frustumCulled = false
-      group.add(lapel)
-    }
-    // The particle at (row, column) of the body grid; the wearer's left front
-    // edge has its own particles when the front is open.
-    const grid = (r, c, side) => { const column = ((c % N) + N) % N; return column === N / 2 && side > 0 && twin && twin[r] >= 0 ? twin[r] : rows[r][column] }
-    const sample = (row, column, lift, side, out) => {
-      const r0 = Math.min(rows.length - 2, Math.floor(row)), fr = row - r0, c0 = Math.floor(column), fc = column - c0
-      out.set(0, 0, 0); Nv.set(0, 0, 0)
-      for (const [r, c, w] of [[r0, c0, (1 - fr) * (1 - fc)], [r0, c0 + 1, (1 - fr) * fc], [r0 + 1, c0, fr * (1 - fc)], [r0 + 1, c0 + 1, fr * fc]]) {
-        if (w <= 0) continue
-        const i = grid(r, c, side), k = i * 3
-        out.x += pos[k] * w; out.y += pos[k + 1] * w; out.z += pos[k + 2] * w
-        Nv.addScaledVector(outward(i, T), w)
-      }
-      return out.addScaledVector(Nv.normalize(), lift)
-    }
     const matrix = new THREE.Matrix4(), turn = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), one = new THREE.Vector3(1, 1, 1)
     function update() {
       if (ribbonMesh) {
@@ -637,22 +584,11 @@ export async function mountDrape(host, scan) {
         })
         buttons.instanceMatrix.needsUpdate = true
       }
-      if (lapel) {
-        const array = lapel.geometry.attributes.position.array
-        let v = 0
-        for (const spot of spots) {
-          if (!spot) continue
-          sample(spot[0], spot[1], spot[2], spot[3], Q)
-          array[v * 3] = Q.x; array[v * 3 + 1] = Q.y; array[v * 3 + 2] = Q.z; v++
-        }
-        lapel.geometry.attributes.position.needsUpdate = true
-        lapel.geometry.computeVertexNormals()
-      }
     }
     return {
       group, update,
       bias(units) { if (buttons) { buttons.material.polygonOffset = true; buttons.material.polygonOffsetUnits = units } },
-      dispose() { ribbonMesh?.geometry.dispose(); lapel?.geometry.dispose(); buttons?.material.dispose() }
+      dispose() { ribbonMesh?.geometry.dispose(); buttons?.material.dispose() }
     }
   }
   function refreshExtras(l) {
@@ -666,25 +602,51 @@ export async function mountDrape(host, scan) {
 
   // ------------------------------------------------------- 2D pattern + fit
   const canvas = $('#drape-pattern'), ctx = canvas.getContext('2d'), VIEW = { w: 900, h: 420 }
-  let handles = []
+  // handles: the dots that can be dragged. edges: the side-seam outline of the
+  // first piece, where a double-click adds a point.
+  let handles = [], edges = [], patternTool = 'edit'
+  const edited = l => Object.values(l.adjust).some(Boolean) || l.points.length > 0 || SEAMS.some(([key]) => l[key] > 0)
+  // How far each seam is really open, read from the cloth (a zipper or an armhole can stop it short).
+  function openSeams(l) {
+    const tube = l.cloth?.tubes[0], out = {}
+    if (!tube || !['skirt', 'body'].includes(tube.name) || tube.piece === 'sector') return null
+    const N = tube.rows[0].length, columns = { slit: 3 * N / 4, slitRight: N / 4, vent: 0 }, hem = tube.levels[tube.levels.length - 1]
+    for (const [key] of SEAMS) { const split = tube.splits.find(sp => sp.column === columns[key]); out[key] = split ? tube.levels[split.from] - hem : 0 }
+    return out
+  }
   function drawPattern() {
     const l = layer()
-    ctx.setTransform(2, 0, 0, 2, 0, 0); ctx.clearRect(0, 0, VIEW.w, VIEW.h); handles = []
-    if (!l.cloth) { host.dataset.pieces = 0; return }
-    const pieces = core.patternPieces(l.cloth, l.strain), body = state.body
-    const W = VIEW.w, H = VIEW.h, pad = 26, gapX = 34, label = 34
-    const total = pieces.reduce((sum, p) => sum + p.width, 0), tall = Math.max(...pieces.map(p => p.height))
-    const scale = Math.min((W - pad * 2 - gapX * (pieces.length - 1)) / total, (H - pad - label - 8) / tall)
+    ctx.setTransform(2, 0, 0, 2, 0, 0); ctx.clearRect(0, 0, VIEW.w, VIEW.h); handles = []; edges = []
+    const seamList = $('#drape-seam-list')
+    if (!l.cloth) { host.dataset.pieces = 0; host.dataset.handles = ''; seamList.hidden = true; return }
+    const pieces = core.patternPieces(l.cloth, l.strain), body = state.body, sewing = patternTool === 'sew', open = openSeams(l)
+    const W = VIEW.w, H = VIEW.h, pad = 26, gapX = pieces.length > 3 ? 20 : 34, label = 34
+    // Collar and lapel are long and narrow: they stand upright, each in a slot wide enough for its label.
+    const slim = pieces.filter(p => p.kind === 'outline'), SLOT = 104
+    const wideOf = p => p.kind === 'outline' ? Math.min(p.width, p.height) : p.width, tallOf = p => p.kind === 'outline' ? Math.max(p.width, p.height) : p.height
+    const total = pieces.reduce((sum, p) => sum + (p.kind === 'outline' ? 0 : p.width), 0), tall = Math.max(...pieces.map(tallOf))
+    const scale = Math.min((W - pad * 2 - gapX * (pieces.length - 1) - SLOT * slim.length) / total, (H - pad - label - 8) / tall)
+    const slot = p => p.kind === 'outline' ? Math.max(SLOT, wideOf(p) * scale) : p.width * scale
     const tint = [0, 0, 0], shade = s => { ramp(STRAIN_RAMP, s / .1, tint, 0); return `rgb(${tint.map(v => Math.round(v * 255)).join(',')})` }
     const showStrain = state.mode === 'strain', seamColor = state.seams ? SEAM_COLORS.side : null
-    const handle = (id, x, y, axis, factor) => handles.push({ id, x, y, axis, factor, scale })
-    let x = (W - (total * scale + gapX * (pieces.length - 1))) / 2
+    const handle = (id, x, y, axis, factor, more) => handles.push(Object.assign({ id, x, y, axis, factor, scale }, more))
+    let x = (W - (pieces.reduce((sum, p) => sum + slot(p), 0) + gapX * (pieces.length - 1))) / 2
     ctx.lineJoin = 'round'; ctx.font = '13px sans-serif'; ctx.textAlign = 'center'
     pieces.forEach((piece, index) => {
-      const cx = x + piece.width * scale / 2, top = pad, editable = index === 0 || piece.name === 'sleeve'
+      const cx = x + slot(piece) / 2, top = pad, editable = !sewing && (index === 0 || piece.name === 'sleeve')
       ctx.save(); ctx.translate(cx, top)
       const outline = new Path2D(), bands = piece.bands, last = bands[bands.length - 1]
-      if (piece.kind === 'sector') {
+      if (piece.kind === 'outline') {
+        // Collar and lapels: drawn from their outline; the first `sewn` points are the seam.
+        const turned = piece.width > piece.height, pts = turned ? piece.points.map(([px, py]) => [py - piece.height / 2, px + piece.width / 2]) : piece.points
+        pts.forEach(([px, py], i) => outline[i ? 'lineTo' : 'moveTo'](px * scale, py * scale))
+        outline.closePath()
+        ctx.fillStyle = showStrain ? shade(piece.strain) : '#fbf3e7'; ctx.fill(outline)
+        if (state.seams) {
+          ctx.strokeStyle = SEAM_COLORS.collar; ctx.lineWidth = 4; ctx.beginPath()
+          pts.slice(0, piece.sewn).forEach(([px, py], i) => ctx[i ? 'lineTo' : 'moveTo'](px * scale, py * scale)); ctx.stroke()
+        }
+      } else if (piece.kind === 'sector') {
         const a0 = Math.PI / 2 - piece.angle / 2, a1 = Math.PI / 2 + piece.angle / 2, oy = -piece.r0 * Math.cos(piece.angle / 2) * scale
         const ring = (inner, outer) => { const p = new Path2D(); p.arc(0, oy, outer * scale, a0, a1); p.arc(0, oy, inner * scale, a1, a0, true); p.closePath(); return p }
         for (let r = 0; r < bands.length - 1; r++) {
@@ -714,17 +676,41 @@ export async function mountDrape(host, scan) {
           ctx.strokeStyle = piece.name === 'sleeve' ? SEAM_COLORS.underarm : seamColor; ctx.lineWidth = 4
           for (const edgeKey of ['x0', 'x1']) { ctx.beginPath(); bands.forEach((b, r) => ctx[r ? 'lineTo' : 'moveTo']((b[edgeKey] + mid) * scale, b.y * scale)); ctx.stroke() }
         }
+        // The band nearest to a height on the body, and the point `cm` up an edge from the hem.
+        const bandAt = level => bands.reduce((best, b) => Math.abs(b.level - level) < Math.abs(best.level - level) ? b : best)
+        const upFromHem = (cm, edgeKey) => {
+          const y = Math.max(bands[0].y, last.y - cm)
+          for (let r = bands.length - 1; r > 0; r--) if (y >= bands[r - 1].y) { const f = (y - bands[r - 1].y) / (bands[r].y - bands[r - 1].y || 1); return [edgeKey ? (lerp(bands[r - 1][edgeKey], bands[r][edgeKey], f) + mid) * scale : 0, y * scale] }
+          return [edgeKey ? (bands[0][edgeKey] + mid) * scale : 0, y * scale]
+        }
         if (editable) {
-          const at = (id, band, factor) => handle(id, cx + (band.x1 + mid) * scale, top + band.y * scale, 'x', factor)
+          const at = (id, band, factor, more) => handle(id, cx + (band.x1 + mid) * scale, top + band.y * scale, 'x', factor, more)
           if (piece.name === 'sleeve') { at('cuff', last, 2); handle('sleeve', cx, top + last.y * scale, 'y', 1) }
           else {
             for (const key of ['chest', 'waist', 'hips']) {
               const level = body.L[key]
               if (level > bands[0].level + 1 || level < last.level + 3 || (key === 'chest' && l.cloth.top !== 'neck')) continue
-              at(key, bands.reduce((best, b) => Math.abs(b.level - level) < Math.abs(best.level - level) ? b : best), 4)
+              at(key, bandAt(level), 4)
             }
             at('hem', last, 4)
             handle('length', cx, top + last.y * scale, 'y', 1)
+            // Points added by hand sit on the side seam at their own height.
+            l.points.forEach((pt, i) => at('p' + i, bandAt(pt.level), 4, { point: i, axis: 'xy' }))
+            edges.push({ cx, top, mid, scale, bands })
+          }
+        }
+        if (sewing && open && piece.kind === 'panel' && index < 2) {
+          // Seam markers: the front piece carries both side seams, the back piece the centre back seam.
+          const marks = index === 0 ? [['slit', 'x1'], ['slitRight', 'x0']] : [['vent', null]]
+          for (const [key, edgeKey] of marks) {
+            const cm = drag2d?.id === key ? l[key] : open[key], [mx, my] = upFromHem(cm, edgeKey), [hx, hy] = upFromHem(0, edgeKey)
+            if (!edgeKey) { ctx.strokeStyle = SEAM_COLORS.side; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(0, bands[0].y * scale); ctx.lineTo(mx, my); ctx.stroke() }
+            if (cm > 0) {
+              ctx.strokeStyle = '#c0392b'; ctx.lineWidth = 3; ctx.setLineDash([6, 5]); ctx.beginPath()
+              if (edgeKey) { ctx.moveTo(mx, my); for (const b of bands) if (b.y * scale > my) ctx.lineTo((b[edgeKey] + mid) * scale, b.y * scale) } else { ctx.moveTo(mx, my); ctx.lineTo(hx, hy) }
+              ctx.stroke(); ctx.setLineDash([])
+            }
+            handle(key, cx + mx, top + my, 'y', -1, { seam: true })
           }
         }
       }
@@ -734,44 +720,82 @@ export async function mountDrape(host, scan) {
       ctx.fillText(`${PIECES[piece.name] || piece.name} × ${piece.count}`, cx, H - 20)
       ctx.fillStyle = '#806e5f'
       ctx.fillText(`${piece.width.toFixed(0)} × ${piece.height.toFixed(0)} cm`, cx, H - 5)
-      x += piece.width * scale + gapX
+      x += slot(piece) + gapX
     })
     for (const h of handles) {
-      ctx.beginPath(); ctx.arc(h.x, h.y, 6.5, 0, Math.PI * 2)
-      ctx.fillStyle = h.id === drag2d?.id ? '#d07a1f' : '#68182d'; ctx.fill()
+      ctx.beginPath()
+      if (h.seam) { ctx.moveTo(h.x, h.y - 9); ctx.lineTo(h.x + 8, h.y); ctx.lineTo(h.x, h.y + 9); ctx.lineTo(h.x - 8, h.y); ctx.closePath() } else ctx.arc(h.x, h.y, h.point === undefined ? 6.5 : 5.5, 0, Math.PI * 2)
+      ctx.fillStyle = h.id === drag2d?.id ? '#d07a1f' : h.seam ? '#c0392b' : h.point === undefined ? '#68182d' : '#2f7fa8'; ctx.fill()
       ctx.lineWidth = 2; ctx.strokeStyle = '#fff'; ctx.stroke()
     }
     host.dataset.pieces = pieces.length
     // Where the dots are, as fractions of the drawing (read by keyboard-free tests and tools).
     host.dataset.handles = handles.map(h => `${h.id}:${(h.x / VIEW.w).toFixed(3)},${(h.y / VIEW.h).toFixed(3)}`).join(' ')
+    host.dataset.edge = edges.length ? (() => { const e = edges[0], b = e.bands[Math.round(e.bands.length * .45)]; return `${((e.cx + (b.x1 + e.mid) * e.scale) / VIEW.w).toFixed(3)},${((e.top + b.y * e.scale) / VIEW.h).toFixed(3)}` })() : ''
+    seamList.hidden = !sewing || !open
+    if (sewing && open) seamList.innerHTML = SEAMS.map(([key, title]) => `<span data-seam="${key}" data-open="${open[key].toFixed(0)}">${esc(title)} · ${open[key] > .5 ? esc(fill(text('拆开 {0} cm', 'open {0} cm'), open[key].toFixed(0))) : esc(text('已缝合', 'sewn'))}</span>`).join('')
   }
-  // Dragging a dot changes the cut: girth at that level, hem width or length.
+  // Dragging a dot changes the cut: girth at that level, hem width or length;
+  // a point added by hand also moves up and down the seam; a seam marker
+  // unpicks its seam from the hem.
   let drag2d = null
   const canvasPoint = event => { const box = canvas.getBoundingClientRect(); return [(event.clientX - box.left) * VIEW.w / box.width, (event.clientY - box.top) * VIEW.h / box.height] }
+  const nearest = (x, y) => handles.map(h => [Math.hypot(h.x - x, h.y - y), h]).filter(([d]) => d < 18).sort((a, b) => a[0] - b[0])[0]?.[1]
   canvas.addEventListener('pointerdown', event => {
-    const [x, y] = canvasPoint(event)
-    const hit = handles.map(h => [Math.hypot(h.x - x, h.y - y), h]).filter(([d]) => d < 18).sort((a, b) => a[0] - b[0])[0]
-    if (!hit) return
-    const h = hit[1], l = layer()
-    drag2d = { id: h.id, axis: h.axis, start: h.axis === 'x' ? x : y, factor: h.factor / h.scale, from: h.id === 'length' ? l.length : l.adjust[h.id] || 0 }
+    const [x, y] = canvasPoint(event), h = nearest(x, y)
+    if (!h) return
+    const l = layer(), pt = l.points[h.point]
+    drag2d = { id: h.id, axis: h.axis, point: pt, x, y, per: 1 / h.scale, factor: h.factor / h.scale, from: pt ? pt.delta : h.id === 'length' ? l.length : h.seam ? l[h.id] : l.adjust[h.id] || 0, level: pt?.level }
     canvas.setPointerCapture(event.pointerId); event.preventDefault(); drawPattern()
   })
   canvas.addEventListener('pointermove', event => {
     const [x, y] = canvasPoint(event)
-    if (!drag2d) { canvas.style.cursor = handles.some(h => Math.hypot(h.x - x, h.y - y) < 18) ? 'grab' : ''; return }
-    const l = layer(), value = drag2d.from + ((drag2d.axis === 'x' ? x : y) - drag2d.start) * drag2d.factor
-    if (drag2d.id === 'length') { const range = core.GARMENTS[l.kind].range; l.length = Math.round(clamp(value, range[0], range[1])); setSlider('drape-length', l.length) }
-    else { const limit = LIMIT[drag2d.id] || LIMIT.girth; l.adjust[drag2d.id] = Math.round(clamp(value, -limit, limit) * 2) / 2 }
-    $('#drape-unedit').hidden = !Object.values(l.adjust).some(Boolean)
-    recut()
+    if (!drag2d) { canvas.style.cursor = nearest(x, y) ? 'grab' : ''; return }
+    const l = layer(), d = drag2d, value = d.from + (d.axis === 'y' ? y - d.y : x - d.x) * d.factor
+    if (d.point) {
+      const tube = l.cloth.tubes.find(t => t.levels.length), hem = Math.min(...l.cloth.tubes.flatMap(t => t.levels))
+      d.point.delta = Math.round(clamp(value, -LIMIT.girth, LIMIT.girth) * 2) / 2
+      d.point.level = Math.round(clamp(d.level - (y - d.y) * d.per, hem + 1, tube.levels[0] - 1) * 2) / 2
+    } else if (d.id === 'length') { const range = core.GARMENTS[l.kind].range; l.length = Math.round(clamp(value, range[0], range[1])); setSlider('drape-length', l.length) }
+    else if (SEAMS.some(([key]) => key === d.id)) { l[d.id] = Math.round(clamp(value, 0, 80)); if (d.id === 'slit') setSlider('drape-slit', Math.min(60, l.slit)) }
+    else { const limit = LIMIT[d.id] || LIMIT.girth; l.adjust[d.id] = Math.round(clamp(value, -limit, limit) * 2) / 2 }
+    $('#drape-unedit').hidden = !edited(l)
+    drawPattern(); recut()
   })
   const drop2d = () => { if (drag2d) { drag2d = null; drawPattern() } }
   canvas.addEventListener('pointerup', drop2d)
   canvas.addEventListener('pointercancel', drop2d)
+  // A double-click on the side seam adds a point there; on a point, it takes the point away.
+  canvas.addEventListener('dblclick', event => {
+    const [x, y] = canvasPoint(event), l = layer(), h = nearest(x, y)
+    if (patternTool !== 'edit' || !l.cloth) return
+    if (h && h.point !== undefined) l.points.splice(h.point, 1)
+    else if (!h) {
+      const found = edges.map(e => {
+        const py = (y - e.top) / e.scale, r = e.bands.findIndex((b, i) => i > 0 && py <= b.y && py >= e.bands[i - 1].y)
+        if (r < 1) return null
+        const a = e.bands[r - 1], b = e.bands[r], f = (py - a.y) / (b.y - a.y || 1)
+        const near = Math.min(...['x0', 'x1'].map(k => Math.abs(x - e.cx - (lerp(a[k], b[k], f) + e.mid) * e.scale)))
+        return near < 14 ? lerp(a.level, b.level, f) : null
+      }).find(level => level !== null && level !== undefined)
+      if (found === undefined || l.points.length >= 8) return
+      l.points.push({ level: Math.round(found * 2) / 2, delta: 0 })
+    } else return
+    event.preventDefault()
+    $('#drape-unedit').hidden = !edited(l)
+    buildLayer(state.active)
+  })
+  for (const button of host.querySelectorAll('[data-pattern-tool]')) button.onclick = () => {
+    patternTool = button.dataset.patternTool
+    for (const other of host.querySelectorAll('[data-pattern-tool]')) { const on = other === button; other.classList.toggle('on', on); other.setAttribute('aria-pressed', on) }
+    $('#drape-pattern-hint').textContent = HINTS[patternTool]
+    host.dataset.patternTool = patternTool
+    drawPattern()
+  }
 
   function report() {
     const l = layer(), table = $('#drape-fit')
-    const head = `<tr><th></th><th>${text('身体', 'Body')}</th><th>${text('成衣', 'Garment')}</th><th>${text('松量', 'Ease', 'Pull-on ease')}</th><th></th></tr>`
+    const head = `<tr><th></th><th>${text('身体', 'Body')}</th><th>${text('成衣', 'Garment', 'Garment measurement')}</th><th>${text('松量', 'Ease')}</th><th></th></tr>`
     if (!l.cloth) { table.innerHTML = head; drawPattern(); return }
     const rows = core.fitReport(l.cloth, state.body, fabricOf(l), l.strain)
     const arrow = offset => (offset >= 0 ? '↑ ' : '↓ ') + Math.abs(offset).toFixed(1) + ' cm'
@@ -789,12 +813,12 @@ export async function mountDrape(host, scan) {
     const button = $('#drape-play')
     button.textContent = on ? '⏸ ' + text('暂停', 'Pause') : '▶ ' + text('模拟', 'Simulate')
     button.classList.toggle('on', on); host.dataset.sim = on ? 'running' : 'paused'
-    if (!on) { paintMaps(); report() }
+    if (!on) { trimLayers(); paintMaps(); report() }
     $('#drape-status').textContent = on ? text('模拟中…', 'Simulating…') : settled ? text('已稳定', 'Settled') : text('已暂停', 'Paused')
   }
   // Anything that can move the cloth again starts the count to rest from zero.
   function stir() { state.frame = 0; for (const l of state.layers) l.calm = 0 }
-  const resting = l => l.started && l.calm >= 45 && l.frame > 90 && below(l).every(resting)
+  const resting = l => l.started && l.calm >= 30 && l.frame > 75 && below(l).every(resting)
   const wake = () => { stir(); if (!state.running) setRunning(true) }
 
   const ray = new THREE.Raycaster(), pointer = new THREE.Vector2(), plane = new THREE.Plane(), hit = new THREE.Vector3(), local = new THREE.Vector3()
@@ -862,37 +886,52 @@ export async function mountDrape(host, scan) {
     if (!state.visible || document.hidden) return
     if (state.turntable && !drag) { turntable.rotation.y += .008; dirty = true }
     if (state.running) {
-      const started = performance.now(), moving = poseStep(), quiet = !drag?.sim && !state.wind && !moving, single = worn().length === 1
-      let waiting = false
-      for (const l of state.layers) {
-        if (!l.cloth) continue
-        if (!l.started) {
-          if (below(l).every(x => x.started && x.frame >= 40)) startLayer(l); else { waiting = true; continue }
+      // Where drawing takes most of a frame there is time for more steps in between.
+      const started = performance.now(), stepped = new Set(), budget = Math.max(9, Math.min(30, (started - state.drawn) * .5))
+      state.drawn = started
+      // Cloth that is only settling is stepped up to three times per drawn
+      // frame, as far as the time allows; anything the viewer is watching move
+      // (a pull, wind, a pose, walking) keeps to real time.
+      for (let round = 0, still = true; round < 3 && state.running; round++) {
+        // Decided before the pose moves on: each pose is simulated exactly once.
+        if (round && (!still || performance.now() - started > budget)) break
+        const moving = poseStep(), quiet = still = !drag?.sim && !state.wind && !moving, single = worn().length === 1
+        let waiting = false
+        for (const l of state.layers) {
+          if (!l.cloth) continue
+          if (!l.started) {
+            if (below(l).every(x => x.started && x.frame >= 30)) startLayer(l); else { waiting = true; continue }
+          }
+          // A layer that has come to rest on resting layers is left alone until something stirs.
+          if (quiet && resting(l)) continue
+          l.sim.passes = state.lite && single ? 1 : 2
+          // Once it has fallen into place, cloth nobody is moving is calmed down.
+          l.sim.calming = quiet && l.frame > 60 ? 3 : 1
+          // Follow the shape of the layers underneath while they find their place.
+          // While the avatar itself moves, the shape they had at rest is kept:
+          // cloth swinging underneath would otherwise throw this layer about.
+          if (l.slot && !moving && l.frame % 8 === 0 && !below(l).every(resting)) l.sim.setBody(state.body, shellFor(l))
+          l.sim.step(1 / 60, 6)
+          // At rest: no particle is getting anywhere, or the cloth as a whole is still while a few folds tremble.
+          l.calm = quiet && (l.sim.drift < 6 || l.sim.motion < .5) ? l.calm + 1 : 0
+          l.frame++; stepped.add(l)
         }
-        // A layer that has come to rest on resting layers is left alone until something stirs.
-        if (quiet && resting(l)) continue
-        l.sim.passes = state.lite && single ? 1 : 2
-        // Follow the shape of the layers underneath while they find their place.
-        // While the avatar itself moves, the shape they had at rest is kept:
-        // cloth swinging underneath would otherwise throw this layer about.
-        if (l.slot && !moving && l.frame % 8 === 0 && !below(l).every(resting)) l.sim.setBody(state.body, shellFor(l))
-        const moved = l.sim.step(1 / 60, 6)
-        l.calm = quiet && moved < 9 ? l.calm + 1 : 0
-        l.frame++
+        // On a slow device a single garment gives up the second solver pass rather
+        // than the frame rate. Layered outfits need both passes to lie still.
+        if (!round) { if (performance.now() - started > 15) { if (++state.slow > 20) state.lite = true } else state.slow = Math.max(0, state.slow - 1) }
+        state.frame++
+        if (state.frame % 3 === 0) trimLayers()
+        if (state.frame % 8 === 0 && (state.mode === 'strain' || state.mode === 'gap')) paintMaps()
+        if (state.frame % 45 === 0 && state.mode === 'strain') drawPattern()
+        // Stop once the cloth rests, or after 12 s on devices where it never
+        // quite does, so the page does not keep the CPU busy.
+        if (quiet && !waiting && (worn().every(resting) || state.frame > 720)) setRunning(false, true)
+      }
+      for (const l of stepped) {
         l.mesh.geometry.attributes.position.needsUpdate = true
         l.mesh.geometry.computeVertexNormals()
         if (l.extras.group.visible) l.extras.update()
       }
-      // On a slow device a single garment gives up the second solver pass rather
-      // than the frame rate. Layered outfits need both passes to lie still.
-      if (performance.now() - started > 15) { if (++state.slow > 20) state.lite = true } else state.slow = Math.max(0, state.slow - 1)
-      state.frame++
-      if (state.frame % 8 === 0 && (state.mode === 'strain' || state.mode === 'gap')) paintMaps()
-      if (state.frame % 45 === 0 && state.mode === 'strain') drawPattern()
-      // Stop once the cloth rests, or after 12 s on devices where it never
-      // quite does, so the page does not keep the CPU busy.
-      const idle = quiet && !waiting
-      if (idle && (worn().every(resting) || state.frame > 720)) setRunning(false, true)
       dirty = true
     }
     if (dirty) { renderer.render(scene, camera); dirty = false }
@@ -921,14 +960,14 @@ export async function mountDrape(host, scan) {
       length.min = spec.range[0]; length.max = spec.range[1]
       $('#drape-size').value = l.size
       setSlider('drape-ease', l.ease); setSlider('drape-length', l.length); setSlider('drape-flare', Math.round(l.flare * 100), '%')
-      setSlider('drape-slit', l.slit); setSlider('drape-buttons', l.buttons, '')
+      setSlider('drape-slit', Math.min(60, l.slit)); setSlider('drape-buttons', l.buttons, '')
       $('#drape-neck').value = l.neck; $('#drape-front').value = l.front; $('#drape-trims').checked = l.trims
       field('drape-flare').hidden = !['aline', 'dress', 'trousers', 'coat'].includes(l.kind)
-      field('drape-slit').hidden = !['aline', 'pencil', 'dress', 'coat'].includes(l.kind)
+      field('drape-slit').hidden = !['aline', 'pencil', 'bodice', 'dress', 'jacket', 'coat'].includes(l.kind)
       field('drape-neck').hidden = !top
       field('drape-front').hidden = field('drape-buttons').hidden = !outer
       field('drape-trims').hidden = outer
-      $('#drape-unedit').hidden = !Object.values(l.adjust).some(Boolean)
+      $('#drape-unedit').hidden = !edited(l)
     }
     host.dataset.garment = l.kind || 'none'
     syncFabric()
@@ -1001,12 +1040,12 @@ export async function mountDrape(host, scan) {
   design('drape-ease', (l, input) => { l.ease = +input.value })
   design('drape-length', (l, input) => { l.length = +input.value })
   design('drape-flare', (l, input) => { l.flare = input.value / 100 }, '%')
-  design('drape-slit', (l, input) => { l.slit = +input.value })
+  design('drape-slit', (l, input) => { l.slit = +input.value; $('#drape-unedit').hidden = !edited(l) })
   design('drape-buttons', (l, input) => { l.buttons = +input.value }, '')
   $('#drape-neck').onchange = event => { layer().neck = event.target.value; buildLayer(state.active) }
   $('#drape-front').onchange = event => { layer().front = event.target.value; buildLayer(state.active) }
   $('#drape-trims').onchange = event => { layer().trims = event.target.checked; refreshExtras(layer()) }
-  $('#drape-unedit').onclick = () => { layer().adjust = {}; $('#drape-unedit').hidden = true; buildLayer(state.active) }
+  $('#drape-unedit').onclick = () => { const l = layer(); l.adjust = {}; l.points = []; for (const [key] of SEAMS) l[key] = 0; setSlider('drape-slit', 0); $('#drape-unedit').hidden = true; buildLayer(state.active) }
   host.querySelectorAll('[data-fabric]').forEach(button => button.onclick = () => {
     const l = layer()
     l.fabricKey = button.dataset.fabric; l.fabric = Object.assign({}, core.FABRICS[l.fabricKey])

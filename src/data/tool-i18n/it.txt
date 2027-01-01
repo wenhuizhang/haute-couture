@@ -1,0 +1,246 @@
+Fronte
+Profilo destro
+Retro
+Profilo sinistro
+Fronte 45°
+Retro 45°
+inserita a mano
+multivista
+foto frontale
+dalla statura
+stima empirica
+In attesa di una foto
+Analisi in corso…
+Analisi non riuscita
+Qualità adeguata
+Controlla la foto
+Calibrata
+A4 da calibrare
+Fai clic sui quattro angoli del foglio A4
+{0} / 3–6 viste pronte
+Seno
+Sottoseno
+Vita
+Fianchi
+Fianchi alti
+Giro collo
+Larghezza spalle
+Lunghezza vita dietro
+Altezza vita-fianchi
+Altezza vita-terra
+Lunghezza manica
+Coscia
+Ginocchio
+Polpaccio
+Giro cavallo
+Conferma
+Classificazione spiegabile
+In base ai rapporti tra seno, vita e fianchi e alla statura. Puoi modificarla.
+Cambia figura
+Davanti
+Dietro
+Davanti abito
+Dietro abito
+Davanti cappotto
+Davanti giacca
+Dietro cappotto
+Dietro giacca
+Manica
+Creazione del cartamodello…
+Il cartamodello è largo circa {0} cm, più dell’altezza del tessuto di {1} cm; ruota o incastra i pezzi.
+Primo controllo superato con un’altezza del tessuto di {0} cm; fai un piazzamento accurato prima di tagliare.
+Controlli del cartamodello
+È incluso un margine di cucitura di {0} cm.
+Stampa al 100% e verifica il quadrato di 5 cm; fai una tela di prova prima di tagliare il tessuto definitivo.
+Scarica SVG 1:1
+Carta
+Stampa su più fogli
+Scarica misure (JSON)
+Creazione del cartamodello non riuscita. Conferma tutte le misure essenziali.
+Servono foto calibrate di fronte, profilo destro e retro.
+Rilevamento misure multivista in locale
+Le foto vengono analizzate solo in questo browser. I risultati sono stime: conferma le misure e fai una tela di prova.
+Nessun caricamento · Nessun salvataggio · Nessuna identificazione
+Fasi del rilevamento misure
+Preparazione
+Foto
+Calibrazione
+Consigli
+Cartamodello
+Preparazione e scala
+Statura misurata
+Acconsento all’elaborazione su questo dispositivo e comprendo che le misure sono stime.
+Requisiti per lo scatto
+Indossa abiti aderenti e opachi, assumi una posa ad A naturale con testa e piedi visibili e mantieni fisse altezza e distanza della fotocamera. Metti il foglio A4 alla stessa profondità del corpo.
+3–6 foto e calibrazione A4
+Rimuovi
+Scegli foto
+Segna il foglio A4
+Annulla analisi
+Calcola misure e 3D
+3D approssimativo, misure e consigli
+Profilo
+Fil di ferro
+Corpo 3D approssimativo
+Conferma le misure essenziali
+Prova i capi in 3D
+Creazione dei cartamodelli base
+Modello
+Gonna a ruota intera
+Gonna a mezza ruota
+Gonna a tubino
+Gonna svasata
+Corpino base
+Abito base
+Pantalone base
+Giacca sfoderata
+Cappotto base
+Lunghezza
+Agio di modello
+Margine di cucitura
+Altezza tessuto
+Conferma prima seno, vita, fianchi, larghezza spalle, lunghezza vita dietro e giro cavallo.
+Crea cartamodello
+Acconsenti prima all’elaborazione locale.
+Rilevamento misure multivista e cartamodelli in locale
+Con 3–6 foto, la statura misurata e la calibrazione A4 ottieni un corpo 3D approssimativo, misure stimate, consigli di stile e cartamodelli base. Le foto non lasciano mai questo browser.
+Misure da foto e cartamodelli
+Prova virtuale 3D
+Strumenti
+Statura
+Parte inferiore
+Parte superiore
+Capospalla
+Posa ad A
+Braccia abbassate
+Braccia alzate
+Posa a T
+Passo
+Gambe divaricate
+Tinta unita
+Righe
+Quadri
+Pois
+Pied-de-poule
+Immagine
+Telo gonna
+Davanti gonna
+Dietro gonna
+Davanti pantalone
+Dietro pantalone
+Troppo stretto
+Richiede elasticità
+Aderente
+Giusto
+Comodo
+Ampio
+Vita
+Fianchi
+Metà coscia
+Ginocchio
+Polpaccio
+Caviglia
+Polso
+Orlo
+Manichino
+Capo
+Tessuto
+Colore
+Vista
+Ridrappeggia
+Base girevole
+Vento
+Camminata
+Trascina lo sfondo per ruotare la vista · trascina il tessuto per tirarlo · Ctrl + rotellina per lo zoom
+Figura
+Misure da foto
+Posa
+Taglia
+Su misura
+Agio
+Svasatura
+Spacco
+Scollo
+Scollo a barca
+Scollo a V
+Scollo tondo
+Chiusura davanti
+Abbottonato
+Aperto
+Bottoni
+Cerniera
+Ripristina cartamodello
+Grammatura
+Rigidità
+Elasticità
+Fantasia
+Colore della fantasia
+Dimensione della fantasia
+Scegli immagine
+Salva variante colore
+Mappa delle tensioni
+Mappa di vestibilità
+Reticolo
+Mostra manichino
+Mostra cuciture
+Autocollisione del tessuto
+Vestibilità
+Tutto viene calcolato in questo browser; non viene caricato nulla.
+È un’approssimazione: fai una tela di prova prima di tagliare il tessuto.
+Corpo
+Capo
+Pausa
+Simula
+Simulazione in corso…
+Assestato
+In pausa
+Nessuno
+Top sfiancato
+Abito
+Pantaloni
+Giacca
+Cappotto
+Raso di seta
+Lana pettinata
+Tweed
+Lino
+Velluto
+Organza
+Denim
+Pelle
+Jersey
+Alza visivamente il punto vita ed evita sezioni troppo lunghe.
+Giacche corte, gonne al ginocchio e linee verticali tono su tono.
+Correggi la lunghezza vita dietro prima della lunghezza totale.
+Adatta prima i fianchi, poi distribuisci la sfiancatura in vita.
+Spalle strutturate, gonne svasate e pantaloni dritti equilibrano le proporzioni.
+Controlla se gonne o pantaloni risalgono dai fianchi.
+Assicura l’agio sull’addome prima di aggiungere lunghezza al davanti.
+Giacche dritte e morbide, davanti aperti e cuciture verticali a basso contrasto.
+Controlla le pieghe di tensione ai bottoni e l’orlo davanti che sale.
+Usa tagli principessa o pince, non solo le cuciture dei fianchi.
+Mantieni il punto vita naturale e un’ampiezza sufficiente all’orlo.
+Verifica separatamente l’apice del seno, la linea di vita e l’agio della fodera.
+Costruisci la forma con struttura e strati, senza sfiancare troppo.
+Linea sartoriale dritta, cintura interna e contrasto di materiali.
+Alza le braccia per verificare l’agio sulla schiena.
+Abbassa il colmo della manica o scegli una spalla scesa e aggiungi ampiezza nella parte inferiore.
+Evita spalline spesse e rigide.
+Abbracciati per verificare l’agio di schiena e giromanica.
+Regola separatamente le lunghezze di busto, manica e sotto la vita.
+Cappotti lunghi, colore a blocchi e dettagli in scala più grande.
+Verifica l’altezza di tasche, spacco e cintura.
+Scegli la struttura delle spalle in base al giro torace sopra il seno, poi aggiungi il volume del seno.
+Sormonto stabile, scolli sostenuti e tessuti elasticizzati dalla bella caduta.
+Siediti e piegati in avanti per verificare che lo scollo copra bene.
+Modifica punti
+Cuci
+Trascina un punto per rimodellare il cartamodello · doppio clic sul contorno per aggiungere un punto · doppio clic su un punto per rimuoverlo
+Trascina il marcatore verso l’alto lungo una cucitura per scucirla dall’orlo; riportalo in basso per ricucirla.
+Cucitura fianco sinistro
+Cucitura fianco destro
+Cucitura centro dietro
+aperta per {0} cm
+cucita
+Collo
+Paramontura del revers

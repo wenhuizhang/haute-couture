@@ -1,0 +1,246 @@
+Face
+Profil droit
+Dos
+Profil gauche
+Face 45°
+Dos 45°
+saisie manuelle
+multi-vues
+photo de face
+d’après la stature
+estimation empirique
+En attente d’une photo
+Analyse en cours…
+Analyse impossible
+Qualité validée
+Photo à vérifier
+Étalonnée
+A4 à étalonner
+Cliquez sur les quatre coins de la feuille A4
+{0} / 3–6 vues prêtes
+Tour de poitrine
+Dessous de poitrine
+Tour de taille
+Tour de hanches
+Petites hanches
+Tour de cou
+Largeur d’épaules
+Longueur taille dos
+Hauteur taille-hanches
+Hauteur taille-sol
+Longueur de manche
+Tour de cuisse
+Tour de genou
+Tour de mollet
+Longueur d’enfourchure
+Confirmer
+Classification explicable
+D’après les rapports entre poitrine, taille et hanches, et la stature. Vous pouvez la modifier.
+Modifier la silhouette
+Devant
+Dos
+Devant de robe
+Dos de robe
+Devant de manteau
+Devant de veste
+Dos de manteau
+Dos de veste
+Manche
+Génération du patron…
+Le patron mesure environ {0} cm de large, soit plus que la laize de {1} cm ; tournez ou imbriquez les pièces.
+Premier contrôle concluant pour une laize de {0} cm ; établissez un vrai plan de coupe avant de couper.
+Vérifications du patron
+Une marge de couture de {0} cm est incluse.
+Imprimez à 100% et vérifiez le carré de 5 cm ; faites une toile avant de couper le tissu définitif.
+Télécharger le SVG 1:1
+Papier
+Impression en mosaïque
+Télécharger les mesures (JSON)
+Échec de la génération du patron. Confirmez toutes les mesures essentielles.
+Il faut des photos étalonnées de face, de profil droit et de dos.
+Prise de mesures multi-vues en local
+Les photos sont analysées uniquement dans ce navigateur. Les résultats sont des estimations : confirmez les mesures et faites une toile.
+Aucun envoi · Aucun stockage · Aucune identification
+Étapes de la prise de mesures
+Préparation
+Photos
+Étalonnage
+Conseils
+Patron
+Préparation et échelle
+Stature mesurée
+J’accepte le traitement sur cet appareil et je comprends que les mesures sont des estimations.
+Consignes de prise de vue
+Portez des vêtements mats et près du corps, adoptez une pose en A naturelle, tête et pieds visibles, sans changer la hauteur ni la distance de l’appareil photo. Placez la feuille A4 à la même profondeur que le corps.
+3–6 photos et étalonnage A4
+Supprimer
+Choisir une photo
+Marquer la feuille A4
+Annuler l’analyse
+Calculer les mesures et la 3D
+3D approximative, mesures et conseils
+Profil
+Filaire
+Corps 3D approximatif
+Confirmer les mesures essentielles
+Essayer des vêtements en 3D
+Génération de patrons de base
+Modèle
+Jupe cercle
+Jupe demi-cercle
+Jupe crayon
+Jupe trapèze
+Corsage de base
+Robe de base
+Pantalon de base
+Veste non doublée
+Manteau de base
+Longueur
+Aisance de style
+Marge de couture
+Laize
+Confirmez d’abord les tours de poitrine, de taille et de hanches, la largeur d’épaules, la longueur taille dos et l’enfourchure.
+Générer le patron
+Acceptez d’abord le traitement local.
+Prise de mesures multi-vues et patrons en local
+À partir de 3–6 photos, de la stature mesurée et d’un étalonnage A4, obtenez un corps 3D approximatif, des mesures estimées, des conseils de style et des patrons de base. Les photos ne quittent jamais ce navigateur.
+Mesures sur photo et patrons
+Essayage virtuel 3D
+Outils
+Stature
+Bas
+Haut
+Veste ou manteau
+Pose en A
+Bras baissés
+Bras levés
+Pose en T
+Pas en avant
+Jambes écartées
+Uni
+Rayures
+Carreaux
+Pois
+Pied-de-poule
+Image
+Panneau de jupe
+Devant de jupe
+Dos de jupe
+Devant de pantalon
+Dos de pantalon
+Trop serré
+Élasticité requise
+Près du corps
+Ajusté
+Ample
+Très ample
+Taille
+Hanches
+Mi-cuisse
+Genou
+Mollet
+Cheville
+Poignet
+Ourlet
+Mannequin
+Vêtement
+Tissu
+Couleur
+Affichage
+Redraper
+Plateau tournant
+Vent
+Marche
+Faites glisser le fond pour tourner la vue · faites glisser le tissu pour le tirer · Ctrl + molette pour zoomer
+Silhouette
+Mesures sur photo
+Pose
+Taille
+Sur mesure
+Aisance
+Évasement
+Fente
+Encolure
+Encolure bateau
+Encolure en V
+Encolure ronde
+Fermeture devant
+Boutonné
+Ouvert
+Boutons
+Fermeture à glissière
+Réinitialiser le patron
+Grammage
+Rigidité
+Élasticité
+Motif
+Couleur du motif
+Taille du motif
+Choisir une image
+Enregistrer le coloris
+Carte des tensions
+Carte d’aisance
+Maillage
+Afficher le mannequin
+Afficher les coutures
+Auto-collision du tissu
+Bien-aller
+Tout est calculé dans ce navigateur ; rien n’est envoyé.
+Simple approximation : faites une toile avant de couper le tissu.
+Corps
+Vêtement
+Pause
+Simuler
+Simulation…
+Stabilisé
+En pause
+Aucun
+Haut ajusté
+Robe
+Pantalon
+Veste
+Manteau
+Satin de soie
+Laine peignée
+Tweed
+Lin
+Velours
+Organza
+Denim
+Cuir
+Jersey
+Remontez visuellement la taille et évitez les sections trop longues.
+Vestes courtes, jupes au genou et lignes verticales ton sur ton.
+Corrigez la longueur taille dos avant la longueur totale.
+Ajustez d’abord les hanches, puis répartissez le cintrage à la taille.
+Des épaules structurées, des jupes trapèze et des pantalons droits équilibrent les proportions.
+Vérifiez si les jupes ou les pantalons remontent à partir des hanches.
+Assurez l’aisance au ventre avant d’ajouter de la longueur devant.
+Vestes droites et souples, devants ouverts et découpes verticales peu contrastées.
+Surveillez les plis de tension au boutonnage et un ourlet devant qui remonte.
+Utilisez des découpes princesse ou des pinces plutôt que les seules coutures de côté.
+Gardez la taille naturelle et assez d’ampleur à l’ourlet.
+Vérifiez séparément le saillant de poitrine, la ligne de taille et l’aisance de la doublure.
+Construisez la forme par la structure et les superpositions, sans cintrage excessif.
+Coupe tailleur droite, ceinture portée dessous et contraste de matières.
+Levez les bras pour vérifier l’aisance du dos.
+Abaissez la tête de manche ou optez pour une épaule tombante, et ajoutez de l’ampleur sur le bas du corps.
+Évitez les épaulettes épaisses et rigides.
+Croisez les bras comme pour vous enlacer afin de tester l’aisance du dos et des emmanchures.
+Ajustez séparément les longueurs du buste, des manches et sous la taille.
+Manteaux longs, couleurs par blocs et détails à plus grande échelle.
+Vérifiez la hauteur des poches, de la fente et de la ceinture.
+Choisissez la carrure d’après le tour de dessus de poitrine, puis ajoutez le volume de la poitrine.
+Croisure stable, encolures soutenues et tissus extensibles au beau tombé.
+Asseyez-vous et penchez-vous en avant pour vérifier que le décolleté reste couvert.
+Modifier les points
+Coudre
+Faites glisser un point pour remodeler le patron · double-cliquez sur le contour pour ajouter un point · double-cliquez sur un point pour le supprimer
+Faites glisser le repère vers le haut le long d’une couture pour la découdre depuis l’ourlet ; ramenez-le vers le bas pour la recoudre.
+Couture côté gauche
+Couture côté droit
+Couture milieu dos
+ouverte sur {0} cm
+cousue
+Col
+Parementure de revers

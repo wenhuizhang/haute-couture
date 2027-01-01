@@ -1,0 +1,246 @@
+No priekšas
+No labās
+No aizmugures
+No kreisās
+No priekšas 45°
+No aizmugures 45°
+ievadīts manuāli
+vairāki skati
+foto no priekšas
+pēc auguma garuma
+empīrisks novērtējums
+Gaida foto
+Analizē…
+Neizdevās analizēt
+Kvalitāte atbilst
+Pārbaudiet foto
+Kalibrēts
+A4 nav kalibrēts
+Noklikšķiniet uz četriem A4 stūriem
+Gatavi skati: {0} / 3–6
+Krūšu apkārtmērs
+Zemkrūšu apkārtmērs
+Vidukļa apkārtmērs
+Gurnu apkārtmērs
+Augšējais gurnu apkārtmērs
+Kakla apkārtmērs
+Plecu platums
+Muguras garums līdz viduklim
+No vidukļa līdz gurniem
+No vidukļa līdz grīdai
+Piedurknes garums
+Augšstilba apkārtmērs
+Ceļgala apkārtmērs
+Ikru apkārtmērs
+Sēdvīles garums
+Apstiprināt
+Klasifikācija ar skaidrojumu
+Pamatā ir krūšu, vidukļa un gurnu attiecības un auguma garums. Varat to mainīt.
+Mainīt auguma tipu
+Priekšdaļa
+Mugurdaļa
+Kleitas priekšdaļa
+Kleitas mugurdaļa
+Mēteļa priekšdaļa
+Žaketes priekšdaļa
+Mēteļa mugurdaļa
+Žaketes mugurdaļa
+Piedurkne
+Veido piegrieztni…
+Piegrieztne ir aptuveni {0} cm plata — platāka par auduma platumu {1} cm; pagrieziet detaļas vai izkārtojiet tās ciešāk.
+Sākotnējā pārbaude pret {0} cm auduma platumu ir izturēta; pirms piegriešanas kārtīgi izkārtojiet detaļas.
+Piegrieztnes pārbaudes
+Iekļauta {0} cm vīļu atlaide.
+Drukājiet 100% mērogā un pārbaudiet 5 cm kvadrātu; pirms īstā auduma piegriešanas uzšujiet izmēģinājuma modeli.
+Lejupielādēt SVG 1:1
+Papīrs
+Druka uz vairākām lapām
+Lejupielādēt mērus (JSON)
+Piegrieztni neizdevās izveidot. Apstipriniet visus galvenos mērus.
+Nepieciešami kalibrēti foto no priekšas, no labās puses un no aizmugures.
+Lokāla mērīšana no vairākiem skatiem
+Foto tiek analizēti tikai šajā pārlūkā. Rezultāti ir aptuveni: apstipriniet mērus un uzšujiet izmēģinājuma modeli.
+Bez augšupielādes · Bez glabāšanas · Bez identificēšanas
+Mērīšanas soļi
+Sagatavošanās
+Foto
+Kalibrēšana
+Padomi
+Piegrieztne
+Sagatavošanās un mērogs
+Izmērītais auguma garums
+Piekrītu apstrādei šajā ierīcē un saprotu, ka mēri ir aptuveni.
+Fotografēšanas prasības
+Valkājiet pieguļošu matētu apģērbu, stāviet dabiskā A pozā, galvai un pēdām jābūt redzamām, un nemainiet kameras augstumu un attālumu. A4 lapu novietojiet tādā pašā dziļumā kā ķermeni.
+3–6 foto un A4 kalibrēšana
+Noņemt
+Izvēlēties foto
+Atzīmēt A4 lapu
+Atcelt analīzi
+Izveidot mērus un 3D
+Aptuvens 3D modelis, mēri un padomi
+No sāniem
+Karkass
+Aptuvens 3D ķermenis
+Galveno mēru apstiprināšana
+Pielaikot apģērbu 3D
+Pamatpiegrieztnes izveide
+Modelis
+Saules svārki
+Pussaules svārki
+Zīmuļsvārki
+A silueta svārki
+Ņiebura pamatpiegrieztne
+Pamata kleita
+Bikšu pamatpiegrieztne
+Žakete bez oderes
+Pamata mētelis
+Garums
+Modeļa brīvums
+Vīļu atlaide
+Auduma platums
+Vispirms apstipriniet krūtis, vidukli, gurnus, plecu platumu, muguras garumu līdz viduklim un sēdvīles garumu.
+Izveidot piegrieztni
+Vispirms piekrītiet lokālai apstrādei.
+Lokāla mērīšana no vairākiem skatiem un piegrieztnes
+No 3–6 foto, izmērītā auguma garuma un A4 kalibrēšanas tiek izveidots aptuvens 3D ķermenis, aptuveni mēri, dizaina padomi un pamatpiegrieztnes. Foto nekad nepamet šo pārlūku.
+Mērīšana no foto un piegrieztnes
+3D virtuālā pielaikošana
+Rīki
+Auguma garums
+Apakšdaļa
+Augšdaļa
+Virsdrēbes
+A poza
+Rokas nolaistas
+Rokas paceltas
+T poza
+Solī
+Kājas plati
+Vienkrāsains
+Svītras
+Rūtis
+Punktiņi
+Pepita
+Attēls
+Svārku detaļa
+Svārku priekšdaļa
+Svārku mugurdaļa
+Bikšu priekšdaļa
+Bikšu mugurdaļa
+Par ciešu
+Nepieciešama elastība
+Cieši pieguļošs
+Tieši laikā
+Brīvs
+Ļoti brīvs
+Viduklis
+Gurni
+Augšstilba vidus
+Celis
+Ikri
+Potīte
+Plaukstas locītava
+Apakšmala
+Manekens
+Apģērbs
+Audums
+Krāsa
+Attēlojums
+Drapēt no jauna
+Grozāmais paliktnis
+Vējš
+Gaita
+Velciet fonu, lai grieztu skatu · velciet audumu, lai to pavilktu · Ctrl + ritenītis, lai tuvinātu
+Auguma tips
+Mēri no foto
+Poza
+Izmērs
+Pēc mēra
+Brīvums
+Paplatinājums
+Šķēlums
+Kakla izgriezums
+Laiviņas izgriezums
+V veida izgriezums
+Apaļš izgriezums
+Priekšas aizdare
+Aizpogāts
+Vaļā
+Pogas
+Rāvējslēdzējs
+Atiestatīt piegrieztni
+Blīvums
+Stingrums
+Elastība
+Apdruka
+Apdrukas krāsa
+Apdrukas izmērs
+Izvēlēties attēlu
+Saglabāt krāsu variantu
+Spriegojuma karte
+Pieguluma karte
+Režģis
+Rādīt manekenu
+Rādīt vīles
+Auduma sadursme ar sevi
+Piegulums
+Viss tiek aprēķināts šajā pārlūkā; nekas netiek augšupielādēts.
+Aptuvena simulācija: pirms auduma piegriešanas uzšujiet izmēģinājuma modeli.
+Ķermenis
+Apģērbs
+Pauzēt
+Simulēt
+Simulē…
+Nostabilizējies
+Pauzēts
+Nav
+Pieguļošs tops
+Kleita
+Bikses
+Žakete
+Mētelis
+Zīda atlass
+Ķemmvilna
+Tvīds
+Lins
+Samts
+Organza
+Džinsaudums
+Āda
+Džersijs
+Vizuāli paaugstiniet vidukļa līniju un izvairieties no pārāk gariem posmiem.
+Īsas žaketes, svārki līdz ceļgaliem un vertikālas līnijas tonis tonī.
+Vispirms koriģējiet muguras garumu līdz viduklim, tikai tad kopējo garumu.
+Vispirms pielāgojiet gurnos, pēc tam vidukļa sašaurinājumu sadaliet starp iešuvēm un sānu vīlēm.
+Veidoti pleci, A silueta svārki un taisnas bikses līdzsvaro proporcijas.
+Pārbaudiet, vai svārki vai bikses no gurniem neraujas uz augšu.
+Vispirms nodrošiniet brīvumu vēdera daļā, tikai tad pielieciet priekšdaļas garumu.
+Mīkstas taisnas žaketes, vaļēja priekšdaļa un mazkontrastainas vertikālas vīles.
+Pārbaudiet, vai pie pogām neveidojas savilkuma krokas un vai priekšdaļas apakšmala neceļas uz augšu.
+Izmantojiet reljefa vīles vai iešuves, nevis tikai sānu vīles.
+Saglabājiet dabisko vidukļa līniju un pietiekamu apakšmalas platumu.
+Krūšu augstāko punktu, vidukļa līniju un oderes brīvumu pārbaudiet atsevišķi.
+Veidojiet formu ar konstrukciju un kārtām, pārmērīgi nesašaurinot vidukli.
+Taisna piegriezuma žaketes, josta uz apakšējās kārtas un materiālu kontrasts.
+Paceliet rokas, lai pārbaudītu muguras brīvumu.
+Pazeminiet piedurknes kupolu vai izvēlieties nolaistu plecu un pielieciet platumu lejasdaļā.
+Izvairieties no stingriem, bieziem plecu polsteriem.
+Apskaujiet sevi, lai pārbaudītu muguras un roces brīvumu.
+Rumpja, piedurkņu un zem vidukļa esošās daļas garumu koriģējiet atsevišķi.
+Gari mēteļi, krāsu dalījums un lielāka mēroga detaļas.
+Pārbaudiet kabatu, šķēluma un jostas augstumu.
+Plecu izmēru izvēlieties pēc augšējā krūšu apkārtmēra, tad pielieciet apjomu krūtīm.
+Stabils pārlaidums, nostiprināti kakla izgriezumi un krītoši elastīgi audumi.
+Apsēdieties un noliecieties uz priekšu, lai pārbaudītu, vai izgriezums pietiekami nosedz.
+Rediģēt punktus
+Šūšana
+Velciet punktu, lai mainītu piegrieztnes formu · veiciet dubultklikšķi uz kontūras, lai pievienotu punktu · veiciet dubultklikšķi uz punkta, lai to noņemtu
+Velciet marķieri pa vīli uz augšu, lai to atārdītu no apakšmalas; velciet atpakaļ uz leju, lai sašūtu no jauna.
+Kreisā sānu vīle
+Labā sānu vīle
+Muguras vidusvīle
+atārdīta {0} cm
+sašūta
+Apkakle
+Atloka apmale

@@ -1,0 +1,246 @@
+Frente
+Perfil direito
+Costas
+Perfil esquerdo
+Frente 45°
+Costas 45°
+inserida à mão
+multivista
+foto de frente
+pela altura
+estimativa empírica
+Aguardando foto
+Analisando…
+Não foi possível analisar
+Qualidade aprovada
+Confira a foto
+Calibrada
+A4 não calibrado
+Clique nos quatro cantos da folha A4
+{0} / 3–6 vistas prontas
+Busto
+Abaixo do busto
+Cintura
+Quadril
+Quadril alto
+Pescoço
+Largura dos ombros
+Comprimento das costas
+Altura do quadril
+Cintura ao chão
+Comprimento da manga
+Coxa
+Joelho
+Panturrilha
+Comprimento do gancho
+Confirmar
+Classificação explicável
+Com base nas proporções de busto, cintura e quadril e na altura. Você pode alterá-la.
+Alterar silhueta
+Frente
+Costas
+Frente do vestido
+Costas do vestido
+Frente do casaco
+Frente da jaqueta
+Costas do casaco
+Costas da jaqueta
+Manga
+Gerando o molde…
+O molde tem cerca de {0} cm de largura, mais que a largura do tecido de {1} cm; gire ou encaixe as partes.
+Primeira verificação aprovada para a largura de tecido de {0} cm; faça o encaixe completo antes de cortar.
+Verificações do molde
+Inclui margem de costura de {0} cm.
+Imprima em 100% e confira o quadrado de 5 cm; faça uma prova em algodão cru antes de cortar o tecido definitivo.
+Baixar SVG 1:1
+Papel
+Impressão em várias folhas
+Baixar medidas (JSON)
+Falha ao gerar o molde. Confirme todas as medidas essenciais.
+São necessárias fotos calibradas de frente, perfil direito e costas.
+Medição multivista local
+As fotos são analisadas apenas neste navegador. Os resultados são estimativas: confirme as medidas e faça uma prova em algodão cru.
+Sem envio · Sem armazenamento · Sem identificação
+Etapas da medição
+Preparação
+Fotos
+Calibração
+Dicas
+Molde
+Preparação e escala
+Altura medida
+Concordo com o processamento neste dispositivo e entendo que as medidas são estimativas.
+Requisitos das fotos
+Use roupa justa e fosca, fique em uma pose em A natural, com cabeça e pés visíveis, e mantenha fixas a altura e a distância da câmera. Coloque a folha A4 na mesma profundidade do corpo.
+3–6 fotos e calibração A4
+Remover
+Escolher foto
+Marcar a folha A4
+Cancelar análise
+Gerar medidas e 3D
+3D aproximado, medidas e dicas
+Perfil
+Aramado
+Corpo 3D aproximado
+Confirmar medidas essenciais
+Provar roupas em 3D
+Geração de moldes base
+Modelo
+Saia godê
+Saia meio godê
+Saia lápis
+Saia evasê
+Corpo base
+Vestido base
+Calça base
+Jaqueta sem forro
+Casaco base
+Comprimento
+Folga de modelo
+Margem de costura
+Largura do tecido
+Confirme primeiro busto, cintura, quadril, largura dos ombros, comprimento das costas e comprimento do gancho.
+Gerar molde
+Primeiro, aceite o processamento local.
+Medição multivista local e moldes
+Use 3–6 fotos, a altura medida e a calibração com A4 para gerar um corpo 3D aproximado, medidas estimadas, dicas de design e moldes base. As fotos nunca saem deste navegador.
+Medidas por foto e moldes
+Provador virtual 3D
+Ferramentas
+Altura
+Parte de baixo
+Parte de cima
+Agasalho
+Pose em A
+Braços abaixados
+Braços erguidos
+Pose em T
+Passada
+Pernas afastadas
+Liso
+Listras
+Xadrez
+Poá
+Pied-de-poule
+Imagem
+Pano da saia
+Frente da saia
+Costas da saia
+Frente da calça
+Costas da calça
+Apertado demais
+Exige elasticidade
+Justo
+Ajustado
+Folgado
+Muito folgado
+Cintura
+Quadril
+Meio da coxa
+Joelho
+Panturrilha
+Tornozelo
+Pulso
+Barra
+Manequim
+Roupa
+Tecido
+Cor
+Exibição
+Refazer caimento
+Base giratória
+Vento
+Caminhar
+Arraste o fundo para girar a vista · arraste o tecido para puxá-lo · Ctrl + roda do mouse para dar zoom
+Silhueta
+Medidas por foto
+Pose
+Tamanho
+Sob medida
+Folga
+Roda
+Fenda
+Decote
+Decote canoa
+Decote em V
+Decote redondo
+Fechamento frontal
+Abotoado
+Aberto
+Botões
+Zíper
+Restaurar molde
+Gramatura
+Rigidez
+Elasticidade
+Estampa
+Cor da estampa
+Tamanho da estampa
+Escolher imagem
+Salvar variante de cor
+Mapa de tensão
+Mapa de ajuste
+Malha
+Mostrar manequim
+Mostrar costuras
+Autocolisão do tecido
+Ajuste
+Tudo é calculado neste navegador; nada é enviado.
+É uma aproximação: faça uma prova em algodão cru antes de cortar o tecido.
+Corpo
+Roupa
+Pausar
+Simular
+Simulando…
+Assentado
+Pausado
+Nenhum
+Blusa ajustada
+Vestido
+Calça
+Jaqueta
+Casaco
+Cetim de seda
+Lã penteada
+Tweed
+Linho
+Veludo
+Organza
+Denim
+Couro
+Meia malha
+Eleve visualmente a cintura e evite seções compridas demais.
+Jaquetas curtas, saias na altura do joelho e linhas verticais tom sobre tom.
+Corrija o comprimento das costas antes do comprimento total.
+Ajuste primeiro o quadril e depois distribua o acinturamento.
+Ombros estruturados, saias evasê e calças retas equilibram as proporções.
+Veja se saias ou calças sobem a partir do quadril.
+Garanta a folga no abdome antes de acrescentar comprimento à frente.
+Jaquetas retas e macias, frentes abertas e recortes verticais de baixo contraste.
+Observe rugas de tensão nos botões e a barra da frente subindo.
+Use recortes princesa ou pences em vez de ajustar só nas costuras laterais.
+Mantenha a cintura natural e roda suficiente na barra.
+Confira separadamente o ápice do busto, a linha da cintura e a folga do forro.
+Crie forma com estrutura e camadas, sem acinturar demais.
+Alfaiataria de corte reto, cinto por dentro e contraste de texturas.
+Levante os braços para conferir a folga das costas.
+Abaixe a cabeça da manga ou use ombro caído e acrescente largura na parte de baixo.
+Evite ombreiras grossas e rígidas.
+Faça o teste do abraço para conferir a folga das costas e das cavas.
+Ajuste separadamente os comprimentos do tronco, da manga e abaixo da cintura.
+Casacos longos, cor em blocos e detalhes em escala maior.
+Confirme a altura dos bolsos, da fenda e do cinto.
+Escolha a estrutura dos ombros pelo contorno acima do busto e depois acrescente o volume do busto.
+Transpasse firme, decotes estruturados e tecidos com elasticidade e bom caimento.
+Sente-se e incline-se para a frente para conferir se o decote cobre bem.
+Editar pontos
+Costurar
+Arraste um ponto para remodelar o molde · clique duas vezes no contorno para adicionar um ponto · clique duas vezes em um ponto para removê-lo
+Arraste o marcador para cima ao longo de uma costura para descosturá-la a partir da barra; arraste de volta para baixo para costurá-la de novo.
+Costura lateral esquerda
+Costura lateral direita
+Costura do centro das costas
+aberta {0} cm
+costurada
+Gola
+Vista da lapela

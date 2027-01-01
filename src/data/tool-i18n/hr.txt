@@ -1,0 +1,246 @@
+Sprijeda
+Zdesna
+Straga
+Slijeva
+Sprijeda 45°
+Straga 45°
+uneseno ručno
+više pogleda
+fotografija sprijeda
+prema visini
+iskustvena procjena
+Čeka se fotografija
+Analiziranje…
+Analiza nije uspjela
+Kvaliteta zadovoljava
+Provjerite fotografiju
+Kalibrirano
+A4 nije kalibriran
+Kliknite četiri kuta lista A4
+Spremni pogledi: {0} / 3–6
+Opseg prsa
+Opseg ispod prsa
+Opseg struka
+Opseg bokova
+Gornji opseg bokova
+Opseg vrata
+Širina ramena
+Duljina leđa
+Od struka do bokova
+Od struka do poda
+Duljina rukava
+Opseg bedra
+Opseg koljena
+Opseg lista
+Duljina međunožja
+Potvrdi
+Klasifikacija s obrazloženjem
+Temelji se na omjerima prsa, struka i bokova te na visini. Možete je promijeniti.
+Ručni odabir građe
+Prednji dio
+Stražnji dio
+Prednji dio haljine
+Stražnji dio haljine
+Prednji dio kaputa
+Prednji dio sakoa
+Stražnji dio kaputa
+Stražnji dio sakoa
+Rukav
+Izrada kroja…
+Kroj je širok oko {0} cm, što je više od širine tkanine od {1} cm; okrenite dijelove ili ih složite gušće.
+Prva provjera za širinu tkanine od {0} cm uspješno je prošla; prije krojenja ipak pravilno rasporedite dijelove.
+Provjere kroja
+Uključen je dodatak za šavove od {0} cm.
+Ispišite u mjerilu 100% i provjerite kvadrat od 5 cm; prije krojenja prave tkanine sašijte probni model.
+Preuzmi SVG 1:1
+Papir
+Ispis na više listova
+Preuzmi mjere (JSON)
+Izrada kroja nije uspjela. Potvrdite sve ključne mjere.
+Potrebne su kalibrirane fotografije sprijeda, zdesna i straga.
+Lokalno mjerenje iz više pogleda
+Fotografije se analiziraju samo u ovom pregledniku. Rezultati su procjene: potvrdite mjere i sašijte probni model.
+Bez slanja · Bez pohrane · Bez identifikacije
+Koraci mjerenja
+Priprema
+Fotografije
+Kalibracija
+Savjeti
+Kroj
+Priprema i mjerilo
+Izmjerena visina
+Pristajem na obradu na ovom uređaju i razumijem da su mjere procjene.
+Zahtjevi za fotografiranje
+Odjenite pripijenu mat odjeću, stanite u prirodnu A-pozu, glava i stopala moraju biti u kadru, a visinu i udaljenost kamere ne mijenjajte. Papir A4 postavite na istu dubinu kao tijelo.
+3–6 fotografija i kalibracija A4
+Ukloni
+Odaberi fotografiju
+Označi list A4
+Prekini analizu
+Izradi mjere i 3D
+Približan 3D prikaz, mjere i savjeti
+Sa strane
+Žičani model
+Približno 3D tijelo
+Potvrda ključnih mjera
+Isprobaj odjeću u 3D-u
+Izrada temeljnog kroja
+Model
+Kružna suknja
+Polukružna suknja
+Pencil suknja
+Suknja A-kroja
+Temeljni kroj gornjeg dijela
+Osnovna haljina
+Temeljni kroj hlača
+Sako bez podstave
+Osnovni kaput
+Duljina
+Komocija modela
+Dodatak za šavove
+Širina tkanine
+Najprije potvrdite prsa, struk, bokove, širinu ramena, duljinu leđa i duljinu međunožja.
+Izradi kroj
+Najprije pristanite na lokalnu obradu.
+Lokalno mjerenje iz više pogleda i krojevi
+Iz 3–6 fotografija, izmjerene visine i kalibracije A4 nastaju približno 3D tijelo, procijenjene mjere, savjeti za dizajn i temeljni krojevi. Fotografije nikad ne napuštaju ovaj preglednik.
+Mjerenje s fotografija i krojevi
+Virtualna proba u 3D-u
+Alati
+Visina
+Donji dio
+Gornji dio
+Vanjski sloj
+A-poza
+Spuštene ruke
+Podignute ruke
+T-poza
+U koraku
+Raskoračni stav
+Jednobojno
+Pruge
+Karo
+Točkice
+Pepita
+Slika
+Dio suknje
+Prednji dio suknje
+Stražnji dio suknje
+Prednji dio hlača
+Stražnji dio hlača
+Pretijesno
+Traži rastezljivost
+Pripijeno
+Dobro pristaje
+Ležerno
+Vrlo široko
+Struk
+Bokovi
+Sredina bedra
+Koljeno
+List
+Gležanj
+Zapešće
+Donji rub
+Lutka
+Odjeća
+Tkanina
+Boja
+Prikaz
+Ponovno drapiraj
+Okretno postolje
+Vjetar
+Hod
+Povucite pozadinu za okretanje · uhvatite i povucite tkaninu · Ctrl + kotačić za zumiranje
+Građa tijela
+Mjere s fotografija
+Poza
+Veličina
+Po mjeri
+Komocija
+Širenje
+Raspor
+Vratni izrez
+Čamac izrez
+V-izrez
+Okrugli izrez
+Kopčanje sprijeda
+Zakopčano
+Otkopčano
+Gumbi
+Patentni zatvarač
+Vrati izvorni kroj
+Gramatura
+Krutost
+Rastezljivost
+Uzorak
+Boja uzorka
+Veličina uzorka
+Odaberi sliku
+Spremi varijantu boja
+Karta naprezanja
+Karta pristajanja
+Mreža
+Prikaži lutku
+Prikaži šavove
+Sudari tkanine same sa sobom
+Pristajanje
+Sve se računa u ovom pregledniku; ništa se ne šalje.
+Približna simulacija: prije krojenja tkanine sašijte probni model.
+Tijelo
+Odjeća
+Pauziraj
+Simuliraj
+Simuliranje…
+Smireno
+Pauzirano
+Ništa
+Strukirani top
+Haljina
+Hlače
+Sako
+Kaput
+Svileni saten
+Češljana vuna
+Tvid
+Lan
+Baršun
+Organza
+Traper
+Koža
+Žersej
+Vizualno podignite struk i izbjegavajte preduge plohe.
+Kratki sakoi, suknje do koljena i okomite linije ton u tonu.
+Najprije ispravite duljinu leđa, a tek onda ukupnu duljinu.
+Najprije prilagodite kroj bokovima, a zatim suženje u struku rasporedite na ušitke i bočne šavove.
+Naglašena ramena, suknje A-kroja i ravne hlače uravnotežuju proporcije.
+Provjerite penju li se suknje ili hlače od bokova prema gore.
+Najprije osigurajte komociju preko trbuha, a zatim dodajte prednju duljinu.
+Mekani ravni sakoi, otvoreni prednji dijelovi i okomiti šavovi slabog kontrasta.
+Provjerite stvaraju li se oko gumba zatezni nabori i diže li se prednji donji rub.
+Upotrijebite princes šavove ili ušitke, a ne samo bočne šavove.
+Zadržite prirodni struk i dovoljnu širinu donjeg ruba.
+Zasebno provjerite vrh grudi, liniju struka i komociju podstave.
+Oblik gradite konstrukcijom i slojevima, bez pretjeranog sužavanja struka.
+Ravni krojevi sakoa, remen na donjem sloju i kontrast materijala.
+Podignite ruke kako biste provjerili komociju na leđima.
+Spustite rukavnu okruglinu ili odaberite spušteno rame te dodajte širinu u donjem dijelu.
+Izbjegavajte krute i debele jastučiće za ramena.
+Zagrlite sami sebe kako biste provjerili komociju leđa i orukavlja.
+Zasebno prilagodite duljinu trupa, rukava i dijela ispod struka.
+Dugi kaputi, podjela bojama i krupniji detalji.
+Provjerite visinu džepova, raspora i remena.
+Širinu ramena odaberite prema gornjem opsegu prsa, a zatim dodajte volumen za grudi.
+Stabilan preklop, učvršćeni izrezi i rastezljive tkanine lijepog pada.
+Sjednite i nagnite se naprijed kako biste provjerili pokriva li izrez dovoljno.
+Uredi točke
+Šivanje
+Povucite točku za promjenu oblika kroja · dvaput kliknite obris za dodavanje točke · dvaput kliknite točku za uklanjanje
+Povucite oznaku uz šav prema gore da ga rasparate od donjeg ruba; povucite je natrag prema dolje da ga ponovno sašijete.
+Lijevi bočni šav
+Desni bočni šav
+Srednji stražnji šav
+rasparan {0} cm
+sašiven
+Ovratnik
+Podlistak revera

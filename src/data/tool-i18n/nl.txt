@@ -1,0 +1,246 @@
+Voorkant
+Rechterkant
+Achterkant
+Linkerkant
+Voor 45°
+Achter 45°
+handmatig ingevoerd
+meerdere aanzichten
+foto van voren
+op basis van lengte
+vuistregel
+Wachten op foto
+Analyseren…
+Analyse mislukt
+Kwaliteit in orde
+Controleer de foto
+Gekalibreerd
+A4 niet gekalibreerd
+Klik op de vier hoeken van het A4-vel
+{0} / 3–6 aanzichten klaar
+Bovenwijdte
+Onderborstwijdte
+Taillewijdte
+Heupwijdte
+Hoge heupwijdte
+Halswijdte
+Schouderbreedte
+Ruglengte
+Heupdiepte
+Taille tot vloer
+Mouwlengte
+Bovenbeenwijdte
+Kniewijdte
+Kuitwijdte
+Kruisnaadlengte
+Bevestigen
+Verklaarbare indeling
+Gebaseerd op de verhouding tussen borst, taille en heup en op de lichaamslengte. Je kunt de indeling hieronder aanpassen.
+Figuurtype zelf kiezen
+Voorpand
+Achterpand
+Voorpand jurk
+Achterpand jurk
+Voorpand mantel
+Voorpand jasje
+Achterpand mantel
+Achterpand jasje
+Mouw
+Patroon wordt gemaakt…
+Het patroon is ongeveer {0} cm breed, meer dan de stofbreedte van {1} cm; draai de delen of schuif ze in elkaar.
+Een eerste controle met de stofbreedte van {0} cm is geslaagd; leg de delen vóór het knippen nog wel zorgvuldig op de stof.
+Patrooncontrole
+Een naadtoeslag van {0} cm is inbegrepen.
+Druk af op 100% en meet het vierkant van 5 cm na; maak een proefmodel voordat je de definitieve stof knipt.
+SVG 1:1 downloaden
+Papier
+Afdruk op meerdere vellen
+Maten als JSON downloaden
+Het patroon kon niet worden gemaakt. Bevestig alle belangrijke maten.
+Gekalibreerde foto’s van voren, van rechts en van achteren zijn vereist.
+Lokaal maatnemen met meerdere aanzichten
+Foto’s worden alleen in deze browser geanalyseerd. De resultaten zijn schattingen: bevestig de maten en maak een proefmodel.
+Geen upload · Geen opslag · Geen identificatie
+Stappen bij het maatnemen
+Voorbereiding
+Foto’s
+Kalibratie
+Advies
+Patroon
+Voorbereiding en schaal
+Gemeten lichaamslengte
+Ik ga akkoord met verwerking op dit apparaat en begrijp dat de maten schattingen zijn.
+Eisen aan de foto’s
+Draag nauwsluitende, matte kleding, sta ontspannen in A-houding, houd hoofd en voeten in beeld en houd de hoogte en afstand van de camera gelijk. Plaats het A4-vel op dezelfde diepte als het lichaam.
+3–6 foto’s en A4-kalibratie
+Verwijderen
+Foto kiezen
+A4-vel markeren
+Analyse annuleren
+Maten en 3D berekenen
+3D-benadering, maten en advies
+Zijkant
+Draadmodel
+Benaderd 3D-lichaam
+Belangrijke maten bevestigen
+Kleding passen in 3D
+Basispatroon maken
+Model
+Cirkelrok
+Halve cirkelrok
+Kokerrok
+A-lijnrok
+Basislijfje
+Basisjurk
+Basisbroek
+Ongevoerd jasje
+Basismantel
+Lengte
+Ontwerpoverwijdte
+Naadtoeslag
+Stofbreedte
+Bevestig eerst borst, taille, heup, schouderbreedte, ruglengte en kruisnaadlengte.
+Patroon maken
+Ga eerst akkoord met lokale verwerking.
+Lokaal maatnemen met meerdere aanzichten en patronen
+Gebruik 3–6 foto’s, je gemeten lichaamslengte en A4-kalibratie voor een benaderd 3D-lichaam, geschatte maten, ontwerpadvies en basispatronen. De foto’s verlaten deze browser nooit.
+Maatnemen per foto · patronen
+Virtueel passen in 3D
+Hulpmiddelen
+Lichaamslengte
+Onderstuk
+Bovenstuk
+Jas
+A-houding
+Armen omlaag
+Armen omhoog
+T-houding
+Stap
+Spreidstand
+Effen
+Strepen
+Ruiten
+Stippen
+Pied-de-poule
+Afbeelding
+Rokbaan
+Voorpand rok
+Achterpand rok
+Voorpijp
+Achterpijp
+Te strak
+Alleen met rek
+Nauwsluitend
+Aansluitend
+Ruim
+Zeer ruim
+Taille
+Heup
+Halverwege bovenbeen
+Knie
+Kuit
+Enkel
+Pols
+Zoom
+Avatar
+Kledingstuk
+Stof
+Kleur
+Weergave
+Opnieuw draperen
+Draaiplateau
+Wind
+Lopen
+Sleep de achtergrond om te draaien · sleep de stof om eraan te trekken · Ctrl + scrollwiel om te zoomen
+Figuurtype
+Maten uit foto’s
+Pose
+Maat
+Op maat
+Overwijdte
+Zoomwijdte
+Split
+Halslijn
+Boothals
+V-hals
+Ronde hals
+Voorsluiting
+Dichtgeknoopt
+Open
+Knopen
+Rits
+Patroon herstellen
+Gewicht
+Stijfheid
+Rek
+Dessin
+Dessinkleur
+Dessingrootte
+Afbeelding kiezen
+Kleurstelling opslaan
+Rekkaart
+Pasvormkaart
+Raster
+Avatar tonen
+Naden tonen
+Zelfbotsing van de stof
+Pasvorm
+Alles wordt in deze browser berekend; er wordt niets geüpload.
+Een benadering: maak een proefmodel voordat je de stof knipt.
+Lichaam
+Kledingstuk
+Pauzeren
+Simuleren
+Bezig met simuleren…
+Tot rust gekomen
+Gepauzeerd
+Geen
+Aansluitende top
+Jurk
+Broek
+Jasje
+Mantel
+Zijdesatijn
+Kamgaren
+Tweed
+Linnen
+Fluweel
+Organza
+Denim
+Leer
+Tricot
+Leg de taille optisch hoger en vermijd te lange vlakken.
+Korte jasjes, rokken tot op de knie en verticale lijnen ton sur ton.
+Corrigeer eerst de ruglengte en dan pas de totale lengte.
+Pas eerst aan op de heup en verdeel daarna de taillering.
+Gestructureerde schouders, A-lijnrokken en rechte broeken brengen de verhoudingen in balans.
+Controleer of rokken of broeken vanaf de heupen omhoogkruipen.
+Zorg eerst voor genoeg ruimte bij de buik en voeg dan lengte toe aan het voorpand.
+Soepele rechte jasjes, open gedragen voorpanden en verticale naden met weinig contrast.
+Let op trekplooien bij de knopen en een voorzoom die omhoogkomt.
+Gebruik prinsessenaden of figuurnaden in plaats van alleen de zijnaden.
+Behoud de natuurlijke taille en voldoende zoomwijdte.
+Controleer borstpunt, taillelijn en overwijdte van de voering elk apart.
+Bouw vorm op met structuur en lagen, zonder te sterk te tailleren.
+Recht gesneden colberts, een riem onder het jasje en materiaalcontrast.
+Til de armen op om de overwijdte in de rug te controleren.
+Verlaag de mouwkop of kies een verlaagde schoudernaad en voeg onderaan wijdte toe.
+Vermijd stijve, dikke schoudervullingen.
+Omarm jezelf om de overwijdte bij rug en armsgat te testen.
+Pas de lengte van romp, mouw en het deel onder de taille elk apart aan.
+Lange mantels, kleurvlakken en details op grotere schaal.
+Controleer de hoogte van zakken, split en riem.
+Kies de schouderpartij op basis van de bovenborstwijdte en voeg daarna ruimte toe voor de volle buste.
+Stabiele overslag, verstevigde halslijnen en soepel vallende stretchstof.
+Ga zitten en buig voorover om te controleren of alles bedekt blijft.
+Punten bewerken
+Naaien
+Versleep een punt om het patroon te vervormen · dubbelklik op de omtrek om een punt toe te voegen · dubbelklik op een punt om het te verwijderen
+Sleep de markering langs een naad omhoog om de naad vanaf de zoom los te tornen; sleep de markering terug omlaag om de naad weer dicht te naaien.
+Linkerzijnaad
+Rechterzijnaad
+Middenachternaad
+{0} cm open
+dichtgenaaid
+Kraag
+Reversbeleg

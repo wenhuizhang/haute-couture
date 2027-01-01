@@ -117,7 +117,8 @@ const exactTranslations = new Map()
 // English editorial copy of the fabric and colour pages, registered by app.js.
 const pageText = []
 function localizeDetails() {
-    if (!extra || !page || (look && page === 2)) return
+    // The fitting room (page 1) has its own local dictionary for every language.
+    if (!extra || !page || page === 1 || (look && page === 2)) return
     const ownText = [4, 5].includes(page)
     pageText.forEach(t => fixed.add(t))
     let originals = [...fixed].filter(v => /^[\x20-\x7E‘’“”éêèàçôöüî—–·]+$/.test(v) || /[a-zA-Z]{4}/.test(v))

@@ -1,0 +1,246 @@
+Elölről
+Jobbról
+Hátulról
+Balról
+Elölről 45°
+Hátulról 45°
+kézzel megadva
+több nézetből
+elölnézeti fotóból
+testmagasságból
+tapasztalati becslés
+Fotóra vár
+Elemzés…
+Nem sikerült elemezni
+Megfelelő minőség
+Ellenőrizze a fotót
+Kalibrálva
+A4 nincs kalibrálva
+Kattintson az A4-es lap négy sarkára
+{0} / 3–6 nézet kész
+Mellbőség
+Mell alatti bőség
+Derékbőség
+Csípőbőség
+Felső csípőbőség
+Nyakbőség
+Vállszélesség
+Háthossz
+Csípőmélység
+Deréktól a talajig
+Ujjahossz
+Combbőség
+Térdbőség
+Vádlibőség
+Ülepív hossza
+Megerősítés
+Indokolt besorolás
+A mell-, derék- és csípőbőség aránya, valamint a testmagasság alapján. Kézzel felülírható.
+Testalkat felülírása
+Eleje
+Háta
+Ruha eleje
+Ruha háta
+Kabát eleje
+Blézer eleje
+Kabát háta
+Blézer háta
+Ujja
+Szabásminta készítése…
+A szabásminta kb. {0} cm széles, az anyag viszont csak {1} cm; forgassa el vagy illessze egymásba a darabokat.
+Az első ellenőrzés szerint a szabásminta elfér {0} cm anyagszélességen; szabás előtt azért fektesse fel gondosan a darabokat.
+Ellenőrzések
+A szabásminta {0} cm varrásráhagyást tartalmaz.
+Nyomtassa 100%-os méretben, és mérje le az 5 cm-es négyzetet; a végleges anyag kiszabása előtt varrjon próbadarabot.
+SVG letöltése (1:1)
+Papír
+Nyomtatás több lapra
+Méretek letöltése (JSON)
+A szabásminta elkészítése nem sikerült. Erősítse meg az összes fő méretet.
+Kalibrált fotó szükséges elölről, jobbról és hátulról.
+Helyi méretvétel több nézetből
+A fotókat csak ez a böngésző elemzi. Az eredmények becslések: erősítse meg a méreteket, és varrjon próbadarabot.
+Nincs feltöltés · Nincs tárolás · Nincs azonosítás
+A méretvétel lépései
+Előkészítés
+Fotók
+Kalibrálás
+Tanácsok
+Szabásminta
+Előkészítés és lépték
+Mért testmagasság
+Hozzájárulok, hogy a fotók feldolgozása ezen az eszközön történjen, és tudomásul veszem, hogy a méretek becslések.
+A fotózás feltételei
+Viseljen testhez simuló, matt ruhát, álljon természetes A-pózban úgy, hogy a feje és a lábfeje is látsszon, a kamera magassága és távolsága pedig ne változzon. Az A4-es lapot a testtel azonos távolságba helyezze.
+3–6 fotó és A4-es kalibrálás
+Eltávolítás
+Fotó kiválasztása
+A4-es lap megjelölése
+Elemzés megszakítása
+Méretek és 3D modell készítése
+Közelítő 3D modell, méretek és tanácsok
+Oldalról
+Drótváz
+Közelítő 3D test
+Fő méretek megerősítése
+Ruhapróba 3D-ben
+Alapminta készítése
+Fazon
+Teljes körszoknya
+Félkörszoknya
+Ceruzaszoknya
+A-vonalú szoknya
+Felsőrész alapminta
+Alapruha
+Nadrág alapminta
+Béleletlen blézer
+Alapkabát
+Hossz
+Modellbőség
+Varrásráhagyás
+Anyagszélesség
+Előbb erősítse meg a mell-, derék- és csípőbőséget, a vállszélességet, a háthosszt és az ülepív hosszát.
+Szabásminta készítése
+Előbb járuljon hozzá a helyi feldolgozáshoz.
+Helyi méretvétel több nézetből és szabásminták
+3–6 fotóból, a mért testmagasságból és az A4-es kalibrálásból közelítő 3D test, becsült méretek, tervezési tanácsok és alapminták készülnek. A fotók nem hagyják el ezt a böngészőt.
+Méretvétel fotóról és szabásminták
+Virtuális 3D ruhapróba
+Eszközök
+Testmagasság
+Alsórész
+Felsőrész
+Külső réteg
+A-póz
+Leengedett kar
+Felemelt kar
+T-póz
+Lépés
+Terpeszállás
+Egyszínű
+Csíkos
+Kockás
+Pöttyös
+Tyúklábmintás
+Kép
+Szoknyalap
+Szoknya eleje
+Szoknya háta
+Nadrág eleje
+Nadrág háta
+Túl szűk
+Nyúlást igényel
+Feszes
+Testhezálló
+Laza
+Bő
+Derék
+Csípő
+Combközép
+Térd
+Vádli
+Boka
+Csukló
+Alja
+Próbababa
+Ruhadarab
+Anyag
+Szín
+Nézet
+Újraigazítás
+Forgóasztal
+Szél
+Járás
+A háttér húzásával forgathat · az anyagot megfogva meghúzhatja · Ctrl + görgő: nagyítás
+Testalkat
+Fotóról vett méretek
+Póz
+Méret
+Méretre szabott
+Bőség
+Aljabőség
+Hasíték
+Nyakkivágás
+Csónaknyak
+V-nyak
+Kerek nyak
+Elejezáródás
+Begombolva
+Nyitva
+Gombok
+Cipzár
+Szabásminta visszaállítása
+Anyagsúly
+Merevség
+Rugalmasság
+Mintázat
+Mintázat színe
+Mintázat mérete
+Kép kiválasztása
+Színváltozat mentése
+Feszülési térkép
+Illeszkedési térkép
+Háló
+Próbababa megjelenítése
+Varrások megjelenítése
+Anyag önütközése
+Illeszkedés
+Minden számítás ebben a böngészőben történik; semmit sem töltünk fel.
+Közelítő modell: az anyag kiszabása előtt varrjon próbadarabot.
+Test
+Ruhadarab
+Szünet
+Szimuláció
+Szimuláció…
+Nyugalomban
+Szüneteltetve
+Nincs
+Testhezálló felső
+Ruha
+Nadrág
+Blézer
+Kabát
+Selyemszatén
+Fésűsgyapjú
+Tweed
+Lenvászon
+Bársony
+Organza
+Farmeranyag
+Bőr
+Dzsörzé
+Emelje meg optikailag a derékvonalat, és kerülje a túl hosszú részeket.
+Rövid blézerek, térdig érő szoknyák és tónusban maradó függőleges vonalak.
+Előbb a háthosszt igazítsa, csak utána a teljes hosszt.
+Először a csípőre igazítsa a szabásmintát, majd ossza el a derékkarcsúsítást.
+A formált váll, az A-vonalú szoknya és az egyenes szárú nadrág kiegyensúlyozza az arányokat.
+Ellenőrizze, hogy a szoknya vagy a nadrág nem csúszik-e fel a csípőről.
+Előbb a hasnál biztosítsa a bőséget, és csak utána hosszabbítsa az elejét.
+Puha, egyenes vonalú blézerek, nyitva hordott eleje és kis kontrasztú függőleges varrások.
+Ellenőrizze, húzódnak-e ráncok a gomboknál, és nem emelkedik-e fel elöl az alja.
+Ne csak az oldalvarrásból szűkítsen: használjon princesszvonalat vagy szűkítőket.
+Maradjon a természetes derékvonal, és hagyjon elegendő aljabőséget.
+Külön-külön ellenőrizze a mellcsúcsot, a derékvonalat és a bélés bőségét.
+A formát szerkezettel és rétegekkel építse fel, túlzott karcsúsítás nélkül.
+Egyenes szabású blézerek, belül viselt öv és anyagkontraszt.
+Emelje fel a karját, és ellenőrizze a hát bőségét.
+Vegye alacsonyabbra az ujja vállgömbjét, vagy válasszon ejtett vállat, és adjon szélességet az alsórésznek.
+Kerülje a merev, vastag válltömést.
+Ölelje át magát: így ellenőrizheti a hát és a karöltő bőségét.
+A törzs, az ujja és a derék alatti rész hosszát külön-külön igazítsa.
+Hosszú kabátok, színblokkok és nagyobb léptékű részletek.
+Ellenőrizze a zsebek, a hasíték és az öv magasságát.
+A vállrészt a felső mellbőség szerint válassza, majd bővítse a teljes mellbőségre.
+Stabil átfedés, megtámasztott nyakkivágás és szépen eső, rugalmas anyag.
+Üljön le, és hajoljon előre, hogy ellenőrizze a takarást.
+Pontok szerkesztése
+Varrás
+Pont húzásával alakíthatja a szabásmintát · dupla kattintás a körvonalra: új pont · dupla kattintás a pontra: törlés
+Húzza a jelölőt felfelé a varrás mentén, hogy az aljától felbontsa; visszahúzva újra összevarrja.
+Bal oldalvarrás
+Jobb oldalvarrás
+Hátközépvarrás
+{0} cm nyitva
+összevarrva
+Gallér
+Kihajtó alátét

@@ -1,0 +1,246 @@
+Edestä
+Oikealta
+Takaa
+Vasemmalta
+Edestä 45°
+Takaa 45°
+syötetty käsin
+useasta kuvakulmasta
+etukuvasta
+pituuden perusteella
+nyrkkisääntö
+Odottaa kuvaa
+Analysoidaan…
+Analysointi ei onnistunut
+Laatu kunnossa
+Tarkista kuva
+Kalibroitu
+A4 kalibroimatta
+Napsauta A4-arkin neljää kulmaa
+{0} / 3–6 kuvakulmaa valmiina
+Rinnanympärys
+Rinnanalusympärys
+Vyötärönympärys
+Lantionympärys
+Ylälantionympärys
+Kaulanympärys
+Hartialeveys
+Selän pituus
+Lantion korkeus
+Vyötäröltä lattiaan
+Hihan pituus
+Reidenympärys
+Polvenympärys
+Pohkeenympärys
+Haarakaaren pituus
+Vahvista
+Perusteltu luokittelu
+Perustuu rinnan, vyötärön ja lantion suhteisiin sekä pituuteen. Voit vaihtaa tuloksen itse.
+Vartalotyypin vaihto
+Etukappale
+Takakappale
+Mekon etukappale
+Mekon takakappale
+Takin etukappale
+Jakun etukappale
+Takin takakappale
+Jakun takakappale
+Hiha
+Luodaan kaavaa…
+Kaava on noin {0} cm leveä eli leveämpi kuin {1} cm:n kangas; käännä kappaleita tai asettele ne lomittain.
+Alustavan tarkistuksen mukaan kaava mahtuu {0} cm leveälle kankaalle; asettele kappaleet silti huolella ennen leikkaamista.
+Kaavan tarkistukset
+Kaavaan sisältyy {0} cm:n saumanvara.
+Tulosta koossa 100% ja tarkista 5 cm:n ruutu; ompele koeversio ennen varsinaisen kankaan leikkaamista.
+Lataa SVG 1:1
+Paperi
+Monisivutulostus
+Lataa mitat (JSON)
+Kaavan luonti epäonnistui. Vahvista kaikki keskeiset mitat.
+Tarvitaan kalibroidut kuvat edestä, oikealta ja takaa.
+Mittaus valokuvista omalla laitteella
+Kuvat analysoidaan vain tässä selaimessa. Tulokset ovat arvioita: vahvista mitat ja ompele koeversio.
+Ei lähetystä · Ei tallennusta · Ei tunnistamista
+Mittauksen vaiheet
+Valmistelu
+Kuvat
+Kalibrointi
+Neuvot
+Kaava
+Valmistelu ja mittakaava
+Mitattu pituus
+Hyväksyn, että kuvat käsitellään tällä laitteella, ja ymmärrän, että mitat ovat arvioita.
+Kuvausohjeet
+Pue yllesi vartalonmyötäiset, mattapintaiset vaatteet, seiso luontevassa A-asennossa niin, että pää ja jalkaterät näkyvät, ja pidä kameran korkeus ja etäisyys samoina. Aseta A4-arkki samalle etäisyydelle kamerasta kuin vartalo.
+3–6 kuvaa ja A4-kalibrointi
+Poista
+Valitse kuva
+Merkitse A4-arkki
+Peruuta analyysi
+Laske mitat ja 3D-malli
+Likimääräinen 3D-malli, mitat ja neuvot
+Sivulta
+Rautalankamalli
+Likimääräinen 3D-vartalo
+Vahvista keskeiset mitat
+Sovita vaatteita 3D:nä
+Peruskaavan luonti
+Malli
+Täyskellohame
+Puolikellohame
+Kynähame
+A-linjainen hame
+Yläosan peruskaava
+Perusmekko
+Housujen peruskaava
+Vuoriton jakku
+Perustakki
+Vaatteen pituus
+Malliväljyys
+Saumanvara
+Kankaan leveys
+Vahvista ensin rinnan-, vyötärön- ja lantionympärys, hartialeveys, selän pituus ja haarakaaren pituus.
+Luo kaava
+Hyväksy ensin käsittely omalla laitteella.
+Mittaus valokuvista ja kaavat omalla laitteella
+Likimääräinen 3D-vartalo, arvioidut mitat, suunnitteluneuvot ja peruskaavat lasketaan 3–6 valokuvasta, mitatusta pituudesta ja A4-kalibroinnista. Kuvat eivät poistu tästä selaimesta.
+Mittaus valokuvista ja kaavat
+Virtuaalinen 3D-sovitus
+Työkalut
+Pituus
+Alaosa
+Yläosa
+Päällysvaate
+A-asento
+Kädet alhaalla
+Kädet ylhäällä
+T-asento
+Askel
+Haara-asento
+Yksivärinen
+Raidat
+Ruudut
+Pilkut
+Kukonaskel
+Kuva
+Hamekappale
+Hameen etukappale
+Hameen takakappale
+Housujen etukappale
+Housujen takakappale
+Liian tiukka
+Vaatii joustoa
+Vartalonmyötäinen
+Istuva
+Väljä
+Hyvin väljä
+Vyötärö
+Lantio
+Reiden puoliväli
+Polvi
+Pohje
+Nilkka
+Ranne
+Helma
+Sovitusnukke
+Vaate
+Kangas
+Väri
+Näkymä
+Laskeuta uudelleen
+Pyörivä alusta
+Tuuli
+Kävely
+Kierrä näkymää vetämällä taustaa · tartu kankaaseen ja vedä · Ctrl + rulla zoomaa
+Vartalotyyppi
+Mitat valokuvista
+Asento
+Koko
+Mittojen mukaan
+Väljyys
+Helman leveys
+Halkio
+Pääntie
+Venepääntie
+V-pääntie
+Pyöreä pääntie
+Etukiinnitys
+Napitettu
+Auki
+Napit
+Vetoketju
+Palauta kaava
+Neliöpaino
+Jäykkyys
+Jousto
+Kuosi
+Kuosin väri
+Kuosin koko
+Valitse kuva
+Tallenna väritys
+Venymäkartta
+Istuvuuskartta
+Verkko
+Näytä sovitusnukke
+Näytä saumat
+Kankaan itsetörmäys
+Istuvuus
+Kaikki lasketaan tässä selaimessa; mitään ei lähetetä palvelimelle.
+Suuntaa antava malli: ompele koeversio ennen kankaan leikkaamista.
+Vartalo
+Vaate
+Keskeytä
+Simuloi
+Simuloidaan…
+Asettunut
+Keskeytetty
+Ei mitään
+Istuva pusero
+Mekko
+Housut
+Jakku
+Takki
+Silkkisatiini
+Kampavilla
+Tweed
+Pellava
+Sametti
+Organza
+Farkku
+Nahka
+Trikoo
+Nosta vyötärölinjaa optisesti ja vältä liian pitkiä yhtenäisiä osia.
+Lyhyet jakut, polvipituiset hameet ja sävy sävyyn -pystylinjat.
+Korjaa selän pituus ennen kokonaispituutta.
+Sovita ensin lantio ja jaa sitten vyötärön kavennus muotolaskoksiin ja sivusaumoihin.
+Ryhdikäs hartialinja, A-linjaiset hameet ja suorat housut tasapainottavat mittasuhteita.
+Tarkista, nousevatko hameet tai housut lantiolta ylöspäin.
+Varmista ensin väljyys vatsan kohdalla ja lisää vasta sitten etupituutta.
+Pehmeät suoralinjaiset jakut, auki pidettävä etumus ja huomaamattomat pystysaumat.
+Tarkista, vetääkö napitus ryppyjä ja nouseeko etuhelma.
+Muotoile prinsessaleikkauksilla tai muotolaskoksilla, älä pelkillä sivusaumoilla.
+Pidä vyötärö luonnollisella kohdallaan ja jätä helmaan riittävästi askelväljyyttä.
+Tarkista rinnankärjen paikka, vyötärölinja ja vuorin väljyys kukin erikseen.
+Luo muotoa rakenteella ja kerroksilla ilman liiallista vyötärön kavennusta.
+Suoralinjaiset jakut, vyö jakun alla ja materiaalikontrastit.
+Nosta kädet ylös ja tarkista selän väljyys.
+Madalla hihanpyöriötä tai käytä pudotettua olkaa ja lisää alaosaan leveyttä.
+Vältä jäykkiä, paksuja olkatoppauksia.
+Testaa selän ja kädentien väljyys halaamalla itseäsi.
+Säädä ylävartalon, hihan ja vyötärön alapuolen pituudet erikseen.
+Pitkät takit, värilohkot ja kookkaammat yksityiskohdat.
+Varmista taskujen, halkion ja vyön korkeus.
+Valitse hartioiden koko ylärinnanympäryksen mukaan ja lisää sitten rinnalle tilaa.
+Pitävä limitys, tuettu pääntie ja laskeutuva joustokangas.
+Tarkista peittävyys istuen ja eteenpäin nojaten.
+Muokkaa pisteitä
+Ompele
+Muotoile kaavaa vetämällä pistettä · lisää piste kaksoisnapsauttamalla ääriviivaa · poista piste kaksoisnapsauttamalla sitä
+Vedä merkkiä saumaa pitkin ylös, niin sauma purkautuu helmasta alkaen; vedä se takaisin alas, niin sauma ommellaan uudelleen.
+Vasen sivusauma
+Oikea sivusauma
+Keskitakasauma
+auki {0} cm
+ommeltu
+Kaulus
+Käänteen alavara

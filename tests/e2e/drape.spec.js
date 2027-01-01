@@ -102,7 +102,8 @@ test('style, size, ease and fabric change the fit report and the pattern', async
   await wear(page, 'bottom', 'trousers')
   await expect(app(page)).toHaveAttribute('data-pieces', '2')
   await wear(page, 'outer', 'jacket')
-  await expect(app(page)).toHaveAttribute('data-pieces', '3')
+  // Front, back and sleeve, plus the collar and the lapel facing.
+  await expect(app(page)).toHaveAttribute('data-pieces', '5')
   await expect(page.locator('#drape-fit tr[data-length="sleeve"]')).toBeVisible()
   await expect(page.locator('#drape-fit tr[data-length="shoulder"]')).toBeVisible()
 })
@@ -179,6 +180,99 @@ test('dragging a point of the flat pattern recuts the garment', async ({ page })
   await expect.poll(hips).toBeLessThan(before + 1)
 })
 
+test('free points and the sewing tool edit the flat pattern', async ({ page }) => {
+  const { outside, errors } = watch(page)
+  await page.goto('/studio.html?lang=en&tool=3d')
+  await settled(page)
+  const canvas = page.locator('#drape-pattern'), seam = key => page.locator(`#drape-seam-list [data-seam="${key}"]`)
+  await canvas.scrollIntoViewIfNeeded()
+  await expect(page.locator('#drape-pattern-hint')).toContainText('double-click the outline')
+
+  // Double-clicking the outline adds a point; dragging it recuts the side seam.
+  const box = await canvas.boundingBox(), [ex, ey] = (await app(page).getAttribute('data-edge')).split(',').map(Number)
+  await page.mouse.dblclick(box.x + ex * box.width, box.y + ey * box.height)
+  await expect(app(page)).toHaveAttribute('data-handles', / p0:/)
+  const points = () => page.evaluate(() => ScanWorkbench.drape.state.layers.find(layer => layer.points.length)?.points.map(point => point.delta) || [])
+  expect(await points()).toEqual([0])
+  const [x, y] = await handle(page, 'p0')
+  await page.mouse.move(x, y)
+  await page.mouse.down()
+  await page.mouse.move(x + 22, y + 6, { steps: 6 })
+  await page.mouse.up()
+  await expect.poll(async () => Math.abs((await points())[0])).toBeGreaterThan(1)
+  await expect(page.locator('#drape-unedit')).toBeVisible()
+
+  // The sewing tool unpicks a seam from the hem and reports how far it is open.
+  await page.locator('[data-pattern-tool="sew"]').click()
+  await expect(page.locator('#drape-pattern-hint')).toContainText('unpick')
+  await expect(seam('slit')).toHaveAttribute('data-open', '0')
+  await expect(seam('vent')).toHaveAttribute('data-open', '0')
+  for (const key of ['slit', 'vent']) {
+    const [sx, sy] = await handle(page, key)
+    await page.mouse.move(sx, sy)
+    await page.mouse.down()
+    await page.mouse.move(sx, sy - 80, { steps: 6 })
+    await page.mouse.up()
+    await expect(seam(key)).not.toHaveAttribute('data-open', '0')
+    await expect(seam(key)).toContainText(/open \d+ cm/)
+  }
+  await expect(seam('slitRight')).toHaveText(/sewn/)
+  await settled(page)
+
+  // Double-clicking a point removes it; the reset button sews everything up again.
+  await page.locator('[data-pattern-tool="edit"]').click()
+  await canvas.scrollIntoViewIfNeeded()
+  const [rx, ry] = await handle(page, 'p0')
+  await page.mouse.dblclick(rx, ry)
+  await expect.poll(points).toEqual([])
+  await page.locator('#drape-unedit').click()
+  await page.locator('[data-pattern-tool="sew"]').click()
+  await expect(seam('slit')).toHaveAttribute('data-open', '0')
+  expect(errors).toEqual([])
+  expect(outside).toEqual([])
+})
+
+test('a jacket wears its collar and lapels as sewn-on pieces and the avatar bends its knees', async ({ page }) => {
+  const { errors } = watch(page)
+  await page.goto('/studio.html?lang=en&tool=3d')
+  await wear(page, 'outer', 'jacket')
+  await expect(app(page)).toHaveAttribute('data-layers', /jacket$/)
+  await settled(page)
+  const strips = await page.evaluate(() => ScanWorkbench.drape.state.layers.find(layer => layer.kind === 'jacket').cloth.strips.map(strip => strip.name))
+  expect(strips).toEqual(['collar', 'lapelR', 'lapelL'])
+  // Three layers come to rest well inside the time a single garment used to take.
+  const started = Date.now()
+  await wear(page, 'bottom', 'trousers')
+  await wear(page, 'outer', 'coat')
+  await settled(page)
+  expect(Date.now() - started).toBeLessThan(20_000)
+  await page.locator('#drape-walk').click()
+  await expect(app(page)).toHaveAttribute('data-sim', 'running')
+  // The swinging leg bends at the knee instead of staying straight.
+  await expect.poll(() => page.evaluate(() => Math.max(...(ScanWorkbench.drape.state.pose.knee || [0]))), { timeout: 15_000 }).toBeGreaterThan(25)
+  // Two strides later both legs are still inside the trousers.
+  await page.waitForTimeout(2600)
+  const astray = await page.evaluate(() => {
+    const { layers, body } = ScanWorkbench.drape.state, cloth = layers.find(layer => layer.kind === 'trousers').cloth
+    let out = 0
+    for (const tube of cloth.tubes.filter(tube => /^leg/.test(tube.name))) {
+      const leg = body.legs[tube.name === 'legR' ? 0 : 1]
+      for (const row of tube.rows.slice(1)) {
+        const y = row.reduce((sum, i) => sum + cloth.pos[i * 3 + 1], 0) / row.length, ring = leg.at(Math.max(y, leg.foot.y + .5))
+        let inside = false
+        for (let a = 0, b = row.length - 1; a < row.length; b = a++) {
+          const xa = cloth.pos[row[a] * 3], za = cloth.pos[row[a] * 3 + 2], xb = cloth.pos[row[b] * 3], zb = cloth.pos[row[b] * 3 + 2]
+          if ((za > ring.cz) !== (zb > ring.cz) && ring.cx < (xb - xa) * (ring.cz - za) / (zb - za) + xa) inside = !inside
+        }
+        if (!inside) out++
+      }
+    }
+    return out
+  })
+  expect(astray).toBe(0)
+  expect(errors).toEqual([])
+})
+
 test('prints, a local picture, strain map, colorways, snapshot and OBJ export work', async ({ page }) => {
   const { outside, errors } = watch(page)
   await page.goto('/studio.html?lang=en&tool=3d')
@@ -249,9 +343,10 @@ test('the 3D tool speaks every site language from its own local dictionary', asy
     await expect(page.locator(label)).not.toHaveText(english)
     const words = await page.locator('#drape-app').evaluate(host => [
       host.querySelector('[data-drape-tab="garment"]').textContent, host.querySelector('#drape-play').textContent, host.querySelector('#drape-walk').textContent,
-      host.querySelector('[data-layer="outer"]').textContent, host.querySelector('#drape-kind option:checked').textContent, host.querySelector('#drape-fit').textContent
+      host.querySelector('[data-layer="outer"]').textContent, host.querySelector('#drape-kind option:checked').textContent, host.querySelector('#drape-fit').textContent,
+      host.querySelector('#drape-pose').textContent, host.querySelector('.drape-tools').textContent, host.querySelector('#drape-pattern-hint').textContent
     ].join('|'))
-    expect(words).not.toMatch(/Garment|Simulate|Walk|Outer|Dress|Chest|Fitted/)
+    expect(words).not.toMatch(/Garment|Simulate|Walk|Outer|Dress|Chest|Fitted|A-pose|T-pose|Edit points|Sew|Drag/)
     seen.add(words)
   }
   expect(seen.size).toBe(14)

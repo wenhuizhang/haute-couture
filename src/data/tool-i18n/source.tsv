@@ -1,0 +1,246 @@
+Front view	正面	Front
+Right side view	右侧	Right side
+Back view	背面	Back
+Left side view	左侧	Left side
+Front 45° view	前 45°	Front 45°
+Back 45° view	后 45°	Back 45°
+entered by hand	手动输入	entered by hand
+multi-view	多视图	multi-view
+front photo	正面照	front photo
+from height	按身高比例	from height
+rule of thumb	经验估算	rule of thumb
+Waiting for a photo	等待照片	Waiting for a photo
+Analysing…	分析中…	Analysing…
+Could not analyse	无法分析	Could not analyse
+Quality passed	质量通过	Quality passed
+Check the photo	需检查	Check the photo
+Calibrated	已标定	Calibrated
+A4 not calibrated	需标定 A4	A4 not calibrated
+Click the four A4 corners	请依次点击 A4 四角	Click the four A4 corners
+{0} / 3–6 views ready	已完成 {0} / 3–6 个视图	{0} / 3–6 views ready
+Bust	胸围	Bust
+Underbust	下胸围	Underbust
+Waist	腰围	Waist
+Hip	臀围	Hips
+High hip	高臀围	High hip
+Neck girth	颈围	Neck
+Shoulder width	肩宽	Shoulder width
+Back waist length	后腰节长	Back waist length
+Waist to hip	腰臀深	Waist to hip
+Waist to floor	腰至地面	Waist to floor
+Sleeve length	袖长	Sleeve length
+Thigh girth	大腿围	Upper leg
+Knee girth	膝围	Knee
+Calf girth	小腿围	Calf
+Crotch length	裆长	Crotch length
+Confirm	确认	Confirm
+Explainable classification	可解释分类	Explainable classification
+Based on chest, waist, hip ratios and height. You can override it.	依据：胸、腰、臀比例与身高。可在下方手动覆盖。	Based on chest, waist, hip ratios and height. You can override it.
+Profile override	身形覆盖	Profile override
+Front	前片	Front
+Back	后片	Back
+Dress front	连衣裙前片	Dress front
+Dress back	连衣裙后片	Dress back
+Coat front	外套前片	Coat front
+Jacket front	夹克前片	Jacket front
+Coat back	外套后片	Coat back
+Jacket back	夹克后片	Jacket back
+Sleeve	袖片	Sleeve
+Generating pattern…	正在生成纸样…	Generating pattern…
+The pattern is about {0} cm wide, more than the {1} cm fabric width; turn or nest the pieces.	纸样总宽约 {0} cm，超过 {1} cm 面料幅宽；需旋转或分层排料。	The pattern is about {0} cm wide, more than the {1} cm fabric width; turn or nest the pieces.
+A first check against the {0} cm fabric width passed; lay the pieces out properly before cutting.	纸样总宽与 {0} cm 面料幅宽初检通过，裁剪前仍需正式排料。	A first check against the {0} cm fabric width passed; lay the pieces out properly before cutting.
+Generation checks	生成检查	Generation checks
+A seam allowance of {0} cm is included.	缝份 {0} cm 已写入生成参数。	A seam allowance of {0} cm is included.
+Print at 100% and verify the 5 cm square; make a toile before cutting final cloth.	请按 100% 打印并核对 5 cm 方框；裁剪正料前先制作坯布样衣。	Print at 100% and verify the 5 cm square; make a toile before cutting final cloth.
+Download 1:1 SVG	下载 1:1 SVG	Download 1:1 SVG
+Paper	纸张	Paper
+Tiled print	分页打印	Tiled print
+Download measurements JSON	下载量体 JSON	Download measurements JSON
+Pattern generation failed. Confirm all critical measurements.	纸样生成失败，请确认所有关键尺寸。	Pattern generation failed. Confirm all critical measurements.
+Calibrated front, right-side and back photos are required.	至少需要通过标定的正面、右侧和背面照片。	Calibrated front, right-side and back photos are required.
+Local multi-view fitting	本地多视图量体	Local multi-view fitting
+Photos are analysed only in this browser. Results are estimates: confirm measurements and make a toile.	照片只在此浏览器内分析。结果是估算值，必须确认尺寸并先做坯布样衣。	Photos are analysed only in this browser. Results are estimates: confirm measurements and make a toile.
+No upload · No storage · No identity	不上传 · 不保存 · 不识别身份	No upload · No storage · No identity
+Fitting steps	量体步骤	Fitting steps
+Setup	准备	Setup
+Photos	照片	Photos
+Calibration	标定	Calibration
+Advice	建议	Advice
+Pattern	纸样	Pattern
+Setup and scale	准备与尺度	Setup and scale
+Measured height	真实身高	Measured height
+I consent to on-device processing and understand measurements are estimates.	我同意在本设备内处理照片，并理解尺寸为估算值。	I consent to on-device processing and understand measurements are estimates.
+Capture requirements	拍摄要求	Capture requirements
+Wear close-fitting matte clothing, use a neutral A-pose, keep head and feet visible, and keep camera height/distance fixed. Place A4 paper at the same depth as the body.	贴身哑光衣物、自然 A 字站姿、头脚完整、相机高度和距离不变；A4 纸需与身体处于同一深度平面。	Wear close-fitting matte clothing, use a neutral A-pose, keep head and feet visible, and keep camera height/distance fixed. Place A4 paper at the same depth as the body.
+3–6 photos and A4 calibration	3–6 张照片与 A4 标定	3–6 photos and A4 calibration
+Remove	删除	Remove
+Choose photo	选择照片	Choose photo
+Mark the A4 sheet	手工标定 A4	Mark the A4 sheet
+Cancel analysis	取消分析	Cancel analysis
+Build measurements and 3D	生成尺寸与 3D	Build measurements and 3D
+Approximate 3D, measurements and advice	近似 3D、尺寸与建议	Approximate 3D, measurements and advice
+Side view	侧面	Side
+Wireframe	线框	Wireframe
+Approximate 3D body	近似 3D 人体	Approximate 3D body
+Confirm critical measurements	确认关键尺寸	Confirm critical measurements
+Try garments on in 3D	在 3D 试衣中试穿	Try garments on in 3D
+Base pattern generation	基础纸样生成	Base pattern generation
+Style	款式	Style
+Full-circle skirt	全圆裙	Full-circle skirt
+Half-circle skirt	半圆裙	Half-circle skirt
+Pencil skirt	铅笔裙	Pencil skirt
+A-line skirt	A 字裙	A-line skirt
+Basic bodice	基础上衣原型	Basic bodice
+Basic dress	基础连衣裙	Basic dress
+Trouser block	直筒裤原型	Trouser block
+Unlined jacket	无里夹克	Unlined jacket
+Basic coat	基础外套	Basic coat
+Garment length	衣长	Length
+Design ease	设计松量	Design ease
+Seam allowance	缝份	Seam allowance
+Fabric width	面料幅宽	Fabric width
+Confirm chest, waist, hips, shoulder width, back-waist and crotch length first.	请先确认胸、腰、臀、肩宽、后腰节长和裆长。	Confirm chest, waist, hips, shoulder width, back-waist and crotch length first.
+Generate pattern	生成纸样	Generate pattern
+Consent to local processing first.	请先勾选本地处理同意。	Consent to local processing first.
+Local multi-view fitting & patterns	本地多视图量体与纸样	Local multi-view fitting & patterns
+Use 3–6 photos, measured height and A4 calibration to build an approximate 3D body, estimated measurements, design advice and base patterns. Photos never leave this browser.	使用 3–6 张照片、实测身高和 A4 标定生成近似 3D、估算尺寸、设计建议和基础纸样。照片不离开浏览器。	Use 3–6 photos, measured height and A4 calibration to build an approximate 3D body, estimated measurements, design advice and base patterns. Photos never leave this browser.
+Photo measuring & patterns	照片量体与纸样	Photo measuring & patterns
+3D virtual fitting	3D 虚拟试衣	3D virtual fitting
+Tools	工具	Tools
+Height	身高	Height
+Bottom	下装	Bottom
+Top	上装	Top
+Outerwear	外套	Outerwear
+A-pose	A 字站姿	A-pose
+Arms down	自然垂臂	Arms down
+Arms raised	抬臂	Arms raised
+T-pose	平举	T-pose
+Stride	迈步	Stride
+Wide stance	分腿站立	Wide stance
+Solid	纯色	Solid
+Stripes	条纹	Stripes
+Checks	格纹	Checks
+Polka dots	波点	Polka dots
+Houndstooth	千鸟格	Houndstooth
+Image	图片	Image
+Skirt panel	裙片	Skirt panel
+Skirt front	前裙片	Skirt front
+Skirt back	后裙片	Skirt back
+Trouser front	前裤片	Trouser front
+Trouser back	后裤片	Trouser back
+Too tight	过紧	Too tight
+Needs stretch	需拉伸	Needs stretch
+Close	贴体	Close
+Fitted	合体	Fitted
+Relaxed	宽松	Relaxed
+Loose	很宽松	Loose
+Waist level	腰	Waist
+Hip level	臀	Hip
+Mid-thigh	大腿中部	Mid-thigh
+Knee	膝	Knee
+Calf	小腿	Calf
+Ankle	脚踝	Ankle
+Wrist	手腕	Wrist
+Hem	下摆	Hem
+Avatar	人台	Avatar
+Garment	服装	Garment
+Fabric	面料	Fabric
+Color	颜色	Color
+Display	显示	Display
+Re-drape	重新垂落	Re-drape
+Turntable	转台	Turntable
+Wind	风	Wind
+Walk	走动	Walk
+Drag the background to orbit · drag the cloth to pull it · Ctrl + wheel to zoom	拖动空白处旋转 · 拖动布料可拉扯 · Ctrl + 滚轮缩放	Drag the background to orbit · drag the cloth to pull it · Ctrl + wheel to zoom
+Body shape	身形	Body shape
+Photo measurements	照片量体结果	Photo measurements
+Pose	姿势	Pose
+Size	尺码	Size
+Made to measure	量身定制	Made to measure
+Ease	松量	Ease
+Flare	摆量	Flare
+Slit	开衩	Slit
+Neckline	领型	Neckline
+Boat neck	一字领	Boat neck
+V-neck	V 领	V-neck
+Round neck	圆领	Round neck
+Front opening	门襟	Front opening
+Buttoned	系扣	Buttoned
+Open	敞开	Open
+Buttons	纽扣	Buttons
+Zipper	拉链	Zipper
+Reset pattern	还原纸样	Reset pattern
+Weight	克重	Weight
+Stiffness	硬挺度	Stiffness
+Stretch	弹性	Stretch
+Print	印花	Print
+Print color	印花颜色	Print color
+Print size	花型大小	Print size
+Choose image	选择图片	Choose image
+Save colorway	保存配色	Save colorway
+Strain map	应变图	Strain map
+Fit map	贴体图	Fit map
+Mesh	网格	Mesh
+Show avatar	显示人台	Show avatar
+Show seams	显示缝线	Show seams
+Cloth self-collision	布料自碰撞	Cloth self-collision
+Fit	合体度	Fit
+Computed entirely in this browser; nothing is uploaded.	全部在浏览器内计算，不上传。	Computed entirely in this browser; nothing is uploaded.
+An approximation: make a toile before cutting cloth.	示意模拟，裁剪前仍需试做坯布样衣。	An approximation: make a toile before cutting cloth.
+Body	身体	Body
+Garment measurement	成衣	Garment
+Pause	暂停	Pause
+Simulate	模拟	Simulate
+Simulating…	模拟中…	Simulating…
+Settled	已稳定	Settled
+Paused	已暂停	Paused
+None	无	None
+Fitted top	合体上衣	Fitted top
+Dress	连衣裙	Dress
+Trousers	直筒裤	Trousers
+Jacket	夹克	Jacket
+Coat	大衣	Coat
+Silk satin	真丝缎	Silk satin
+Worsted wool	精纺羊毛	Worsted wool
+Tweed	粗花呢	Tweed
+Linen	亚麻布	Linen
+Velvet	丝绒	Velvet
+Organza	欧根纱	Organza
+Denim	牛仔布	Denim
+Leather	皮革	Leather
+Jersey knit	针织汗布	Jersey knit
+Raise the visual waist and avoid overlong sections.	提高视觉腰线，减少过长分割。	Raise the visual waist and avoid overlong sections.
+Short jackets, knee-length skirts and tonal vertical lines.	短外套、及膝裙和同色纵向线条。	Short jackets, knee-length skirts and tonal vertical lines.
+Correct back-waist length before overall length.	先校正背长，再决定总衣长。	Correct back-waist length before overall length.
+Fit the hips first, then distribute waist suppression.	先按臀围选版，再把腰臀差分配给省道和侧缝。	Fit the hips first, then distribute waist suppression.
+Structured shoulders, A-line skirts and straight trousers balance proportions.	肩部结构、A 字裙和顺直裤线可平衡比例。	Structured shoulders, A-line skirts and straight trousers balance proportions.
+Check whether skirts or trousers ride upward from the hips.	试衣时检查裙裤是否从臀部向上窜。	Check whether skirts or trousers ride upward from the hips.
+Secure abdominal ease before adding front length.	先保证腹部围度，再补足前衣长。	Secure abdominal ease before adding front length.
+Soft straight jackets, open fronts and low-contrast vertical seams.	柔软直线外套、开襟和低对比纵向分割。	Soft straight jackets, open fronts and low-contrast vertical seams.
+Check button drag lines and a rising front hem.	检查扣位放射纹和前摆上翘。	Check button drag lines and a rising front hem.
+Use princess seams or darts rather than side seams alone.	用公主线或省道分配胸腰差，避免只收侧缝。	Use princess seams or darts rather than side seams alone.
+Keep the natural waist and enough hem sweep.	强调自然腰位，裙摆留足步幅。	Keep the natural waist and enough hem sweep.
+Verify bust apex, waistline and lining ease separately.	胸点、腰线和里布松量需要单独复核。	Verify bust apex, waistline and lining ease separately.
+Build shape through structure and layers without excessive suppression.	用结构和层次建立轮廓，不必过度收腰。	Build shape through structure and layers without excessive suppression.
+Straight tailoring, an inner belt and textile contrast.	直身西装、腰带内搭和材质对比。	Straight tailoring, an inner belt and textile contrast.
+Raise the arms to verify back ease.	抬臂检查后背活动量。	Raise the arms to verify back ease.
+Lower the sleeve cap or use a dropped shoulder and add lower-body width.	降低袖山或采用落肩，裤裙下摆增加对应宽度。	Lower the sleeve cap or use a dropped shoulder and add lower-body width.
+Avoid rigid heavy shoulder pads.	避免肩端过硬的厚垫肩。	Avoid rigid heavy shoulder pads.
+Use a self-hug test for back and armhole ease.	环抱动作检查后背和袖窿。	Use a self-hug test for back and armhole ease.
+Adjust torso, sleeve and below-waist lengths separately.	分别调整背长、袖长和腰下长度，不要只放大整版。	Adjust torso, sleeve and below-waist lengths separately.
+Long coats, segmented colour and larger-scale details.	长大衣、分段配色和较大细节比例。	Long coats, segmented colour and larger-scale details.
+Confirm pocket, vent and belt heights.	确认口袋、开衩和腰带高度。	Confirm pocket, vent and belt heights.
+Choose the shoulder frame from high bust, then add full-bust volume.	按上胸围选肩颈框架，再做胸部增量。	Choose the shoulder frame from high bust, then add full-bust volume.
+Stable overlap, supported necklines and draping stretch cloth.	稳定交叠量、支撑领边和有垂感的弹力面料。	Stable overlap, supported necklines and draping stretch cloth.
+Sit and lean forward to verify coverage.	坐下和前倾检查领口覆盖。	Sit and lean forward to verify coverage.
+Edit points	改点	Edit points
+Sewing tool	缝合	Sew
+Drag a dot to reshape the pattern · double-click the outline to add a point · double-click a point to remove it	拖动圆点修改纸样 · 双击轮廓线添加控制点 · 双击控制点删除	Drag a dot to reshape the pattern · double-click the outline to add a point · double-click a point to remove it
+Drag the marker up a seam to unpick it from the hem; drag it back down to sew it up again.	沿缝线向上拖动标记，从下摆拆开缝线；向下拖回即重新缝合。	Drag the marker up a seam to unpick it from the hem; drag it back down to sew it up again.
+Left side seam	左侧缝	Left side seam
+Right side seam	右侧缝	Right side seam
+Centre back seam	后中缝	Centre back seam
+open {0} cm	拆开 {0} cm	open {0} cm
+sewn	已缝合	sewn
+Collar	领子	Collar
+Lapel facing	驳头挂面	Lapel facing

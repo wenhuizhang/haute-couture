@@ -1,0 +1,246 @@
+Olddan
+O‘ngdan
+Orqadan
+Chapdan
+Olddan 45°
+Orqadan 45°
+qo‘lda kiritilgan
+bir necha ko‘rinishdan
+old rasmdan
+bo‘y asosida
+tajribaviy baho
+Rasm kutilmoqda
+Tahlil qilinmoqda…
+Tahlil qilib bo‘lmadi
+Sifat yetarli
+Rasmni tekshiring
+Kalibrlangan
+A4 kalibrlanmagan
+A4 varag‘ining to‘rt burchagini bosing
+{0} / 3–6 ko‘rinish tayyor
+Ko‘krak aylanasi
+Ko‘krak osti aylanasi
+Bel aylanasi
+Bo‘ksa aylanasi
+Yuqori bo‘ksa aylanasi
+Bo‘yin aylanasi
+Yelka kengligi
+Belgacha orqa uzunligi
+Beldan bo‘ksagacha
+Beldan yergacha
+Yeng uzunligi
+Son aylanasi
+Tizza aylanasi
+Boldir aylanasi
+Og‘ uzunligi
+Tasdiqlash
+Izohli tasnif
+Ko‘krak, bel va bo‘ksa nisbatlari hamda bo‘yga asoslangan. Uni o‘zingiz o‘zgartirishingiz mumkin.
+Gavda turini o‘zgartirish
+Old bo‘lak
+Orqa bo‘lak
+Ko‘ylakning old bo‘lagi
+Ko‘ylakning orqa bo‘lagi
+Paltoning old bo‘lagi
+Jaketning old bo‘lagi
+Paltoning orqa bo‘lagi
+Jaketning orqa bo‘lagi
+Yeng
+Andaza tayyorlanmoqda…
+Andazaning umumiy eni taxminan {0} cm, bu {1} cm bo‘lgan mato enidan ortiq; bo‘laklarni buring yoki bir-birining orasiga joylang.
+{0} cm mato eni bo‘yicha dastlabki tekshiruvdan o‘tdi; bichishdan oldin bo‘laklarni matoga puxta joylashtiring.
+Andaza tekshiruvlari
+{0} cm chok haqi qo‘shilgan.
+100% masshtabda chop eting va 5 cm li kvadratni o‘lchab ko‘ring; asosiy matoni bichishdan oldin sinov nusxasini tiking.
+1:1 SVG yuklab olish
+Qog‘oz
+Varaqlarga bo‘lib chop etish
+O‘lchamlarni JSON shaklida yuklab olish
+Andaza tayyorlanmadi. Barcha asosiy o‘lchamlarni tasdiqlang.
+Kalibrlangan old, o‘ng yon va orqa rasmlar kerak.
+Qurilmada bir necha ko‘rinishdan o‘lcham olish
+Rasmlar faqat shu brauzerda tahlil qilinadi. Natijalar taxminiy: o‘lchamlarni tasdiqlang va sinov nusxasini tiking.
+Yuborilmaydi · Saqlanmaydi · Shaxs aniqlanmaydi
+O‘lcham olish bosqichlari
+Tayyorgarlik
+Rasmlar
+Kalibrlash
+Maslahatlar
+Andaza
+Tayyorgarlik va masshtab
+O‘lchangan bo‘y
+Rasmlar shu qurilmada qayta ishlanishiga roziman va o‘lchamlar taxminiy ekanini tushunaman.
+Suratga olish talablari
+Tanaga yopishib turadigan, yaltiramaydigan kiyim kiying, tabiiy A-pozada turing, bosh va oyoqlar kadrga to‘liq tushsin, kamera balandligi va masofasini o‘zgartirmang. A4 varag‘ini tana bilan bir xil chuqurlikka qo‘ying.
+3–6 ta rasm va A4 kalibrlash
+Olib tashlash
+Rasm tanlash
+A4 varag‘ini belgilash
+Tahlilni bekor qilish
+O‘lchamlar va 3D modelni yaratish
+Taxminiy 3D model, o‘lchamlar va maslahatlar
+Yondan
+Sim karkas
+Taxminiy 3D tana
+Asosiy o‘lchamlarni tasdiqlang
+Kiyimni 3D da kiyib ko‘rish
+Asos andazani tayyorlash
+Fason
+To‘liq doira yubka
+Yarim doira yubka
+Qalam yubka
+A-siluetli yubka
+Ustki qism asos andazasi
+Oddiy ko‘ylak
+Shim asos andazasi
+Astarsiz jaket
+Oddiy palto
+Uzunlik
+Fason erkinligi
+Chok haqi
+Mato eni
+Avval ko‘krak, bel, bo‘ksa, yelka kengligi, belgacha orqa uzunligi va og‘ uzunligini tasdiqlang.
+Andaza tayyorlash
+Avval qurilmada qayta ishlashga rozilik bering.
+Qurilmada bir necha ko‘rinishdan o‘lcham olish va andazalar
+3–6 ta rasm, o‘lchangan bo‘y va A4 kalibrlash asosida taxminiy 3D tana, taxminiy o‘lchamlar, dizayn maslahatlari va asos andazalar tayyorlanadi. Rasmlar bu brauzerdan tashqariga chiqmaydi.
+Rasmdan o‘lcham olish va andazalar
+3D virtual kiyib ko‘rish
+Asboblar
+Bo‘y
+Pastki kiyim
+Yuqori kiyim
+Ustki kiyim
+A-poza
+Qo‘llar pastda
+Qo‘llar ko‘tarilgan
+T-poza
+Qadam
+Oyoqlar kerilgan
+Sidirg‘a
+Yo‘l-yo‘l
+Katak-katak
+Xol-xol
+G‘oz panjasi
+Rasm
+Yubka bo‘lagi
+Yubkaning old bo‘lagi
+Yubkaning orqa bo‘lagi
+Shimning old bo‘lagi
+Shimning orqa bo‘lagi
+Juda tor
+Cho‘zilishi kerak
+Tanaga yopishgan
+Loyiq
+Erkin
+Keng
+Bel
+Bo‘ksa
+Son o‘rtasi
+Tizza
+Boldir
+To‘piq
+Bilak
+Etak
+Maneken
+Kiyim
+Mato
+Rang
+Ko‘rinish
+Qayta kiydirish
+Aylanma taglik
+Shamol
+Yurish
+Aylantirish uchun fonni sudrang · tortish uchun matoni sudrang · kattalashtirish uchun Ctrl + g‘ildirakcha
+Gavda turi
+Rasmdan olingan o‘lchamlar
+Poza
+O‘lcham
+Shaxsiy o‘lcham
+Erkinlik
+Etak kengligi
+Yirmoch
+Yoqa o‘yindisi
+Qayiqsimon yoqa
+V-simon yoqa
+Dumaloq yoqa
+Old taqilma
+Tugmalangan
+Ochiq
+Tugmalar
+Zanjir
+Andazani tiklash
+Zichlik
+Qattiqlik
+Cho‘ziluvchanlik
+Naqsh
+Naqsh rangi
+Naqsh o‘lchami
+Rasm tanlash
+Rang variantini saqlash
+Taranglik xaritasi
+Moslik xaritasi
+To‘r
+Manekenni ko‘rsatish
+Choklarni ko‘rsatish
+Matoning o‘z-o‘zi bilan to‘qnashuvi
+Moslik
+Hammasi shu brauzerda hisoblanadi; hech narsa yuborilmaydi.
+Taxminiy model: matoni bichishdan oldin sinov nusxasini tiking.
+Tana
+Kiyim
+Pauza
+Simulyatsiya
+Simulyatsiya qilinmoqda…
+Tindi
+Pauzada
+Yo‘q
+Qomatga mos kofta
+Ko‘ylak
+Shim
+Jaket
+Palto
+Ipak atlas
+Kamvol jun
+Tvid
+Zig‘ir mato
+Baxmal
+Organza
+Jinsi mato
+Charm
+Jersi trikotaj
+Bel chizig‘ini ko‘zga balandroq ko‘rsating va haddan tashqari uzun qismlardan saqlaning.
+Kalta jaketlar, tizzagacha yubkalar va bir tusdagi tik chiziqlar.
+Umumiy uzunlikdan oldin belgacha orqa uzunligini to‘g‘rilang.
+Avval bo‘ksaga moslang, so‘ng bel ortiqchasini vitachkalar va yon choklarga taqsimlang.
+Shaklli yelkalar, A-siluetli yubkalar va to‘g‘ri shimlar nisbatlarni muvozanatlaydi.
+Yubka yoki shim bo‘ksadan yuqoriga siljib chiqmayotganini tekshiring.
+Avval qorin sohasidagi erkinlikni ta’minlang, so‘ng old uzunlikni qo‘shing.
+Yumshoq to‘g‘ri jaketlar, ochiq kiyiladigan old tomon va kam kontrastli tik choklar.
+Tugmalar atrofida tortilish burmalari bor-yo‘qligini va old etak ko‘tarilmayotganini tekshiring.
+Faqat yon choklar bilan cheklanmang: relyef choklari yoki vitachkalardan foydalaning.
+Tabiiy bel chizig‘ini saqlang va etakda qadam uchun yetarli kenglik qoldiring.
+Ko‘krak nuqtasi, bel chizig‘i va astar erkinligini alohida-alohida tekshiring.
+Shaklni belni ortiqcha toraytirmasdan, konstruksiya va qatlamlar bilan yarating.
+To‘g‘ri bichimli jaketlar, ichkaridan taqilgan kamar va faktura kontrasti.
+Orqadagi erkinlikni tekshirish uchun qo‘llarni ko‘taring.
+Yeng boshini pasaytiring yoki tushirilgan yelkadan foydalaning, pastki qismga kenglik qo‘shing.
+Qattiq va qalin yelka yostiqchalaridan saqlaning.
+Orqa va yeng o‘mizi erkinligini o‘zingizni quchoqlab tekshiring.
+Tana, yeng va beldan pastki uzunliklarni alohida-alohida sozlang.
+Uzun paltolar, rang bloklari va yirikroq detallar.
+Cho‘ntak, yirmoch va kamar balandligini tasdiqlang.
+Yelka o‘lchamini yuqori ko‘krak aylanasiga qarab tanlang, so‘ng ko‘krak uchun hajm qo‘shing.
+Barqaror ustma-ust old bo‘laklar, mustahkamlangan yoqa o‘yindisi va mayin to‘kiladigan cho‘ziluvchan mato.
+Yopilishini tekshirish uchun o‘tiring va oldinga engashing.
+Nuqtalarni tahrirlash
+Tikish
+Andaza shaklini o‘zgartirish uchun nuqtani sudrang · nuqta qo‘shish uchun konturni ikki marta bosing · o‘chirish uchun nuqtani ikki marta bosing
+Chokni etakdan so‘kish uchun belgini chok bo‘ylab yuqoriga sudrang; qayta tikish uchun pastga qaytaring.
+Chap yon chok
+O‘ng yon chok
+Orqa o‘rta chok
+{0} cm ochiq
+tikilgan
+Yoqa
+Latskan adipi

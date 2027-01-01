@@ -1,0 +1,246 @@
+Przód
+Prawy bok
+Tył
+Lewy bok
+Przód 45°
+Tył 45°
+wpisano ręcznie
+z wielu ujęć
+ze zdjęcia z przodu
+ze wzrostu
+szacunek orientacyjny
+Oczekiwanie na zdjęcie
+Analizowanie…
+Nie udało się przeanalizować
+Jakość w porządku
+Sprawdź zdjęcie
+Skalibrowano
+Brak kalibracji A4
+Kliknij cztery rogi kartki A4
+Gotowe ujęcia: {0} z 3–6
+Obwód biustu
+Obwód pod biustem
+Obwód talii
+Obwód bioder
+Obwód wysokich bioder
+Obwód szyi
+Szerokość barków
+Długość tyłu do talii
+Od talii do bioder
+Od talii do podłogi
+Długość rękawa
+Obwód uda
+Obwód kolana
+Obwód łydki
+Długość podkroju krocza
+Potwierdź
+Klasyfikacja z uzasadnieniem
+Na podstawie proporcji biustu, talii i bioder oraz wzrostu. Możesz zmienić typ ręcznie.
+Zmień typ sylwetki
+Przód
+Tył
+Przód sukienki
+Tył sukienki
+Przód płaszcza
+Przód żakietu
+Tył płaszcza
+Tył żakietu
+Rękaw
+Tworzenie wykroju…
+Wykrój ma około {0} cm szerokości, czyli więcej niż szerokość tkaniny {1} cm; obróć elementy lub ułóż je ciaśniej.
+Wstępna kontrola przy szerokości tkaniny {0} cm wypadła pomyślnie; przed krojeniem rozłóż elementy dokładnie.
+Kontrola wykroju
+Uwzględniono zapas na szwy {0} cm.
+Drukuj w skali 100% i sprawdź kwadrat 5 cm; przed krojeniem docelowej tkaniny uszyj model próbny.
+Pobierz SVG 1:1
+Papier
+Druk na arkuszach
+Pobierz wymiary JSON
+Nie udało się utworzyć wykroju. Potwierdź wszystkie kluczowe wymiary.
+Potrzebne są skalibrowane zdjęcia z przodu, z prawego boku i z tyłu.
+Lokalny pomiar sylwetki z wielu ujęć
+Zdjęcia są analizowane tylko w tej przeglądarce. Wyniki są szacunkowe: potwierdź wymiary i uszyj model próbny.
+Bez wysyłania · Bez zapisywania · Bez identyfikacji
+Etapy pomiaru
+Przygotowanie
+Zdjęcia
+Kalibracja
+Porady
+Wykrój
+Przygotowanie i skala
+Zmierzony wzrost
+Zgadzam się na przetwarzanie na tym urządzeniu i rozumiem, że wymiary są szacunkowe.
+Wymagania dotyczące zdjęć
+Załóż obcisłe, matowe ubranie, stań w naturalnej pozie A, zadbaj, by głowa i stopy były widoczne, i nie zmieniaj wysokości ani odległości aparatu. Kartkę A4 umieść na tej samej głębokości co ciało.
+3–6 zdjęć i kalibracja A4
+Usuń
+Wybierz zdjęcie
+Zaznacz kartkę A4
+Anuluj analizę
+Oblicz wymiary i 3D
+Przybliżony model 3D, wymiary i porady
+Bok
+Szkielet
+Przybliżona sylwetka 3D
+Potwierdź kluczowe wymiary
+Przymierz ubrania w 3D
+Tworzenie wykroju podstawowego
+Fason
+Spódnica z koła
+Spódnica z półkola
+Spódnica ołówkowa
+Spódnica trapezowa
+Forma podstawowa bluzki
+Sukienka podstawowa
+Forma podstawowa spodni
+Żakiet bez podszewki
+Płaszcz podstawowy
+Długość
+Luz modelowy
+Zapas na szwy
+Szerokość tkaniny
+Najpierw potwierdź obwód biustu, talii i bioder, szerokość barków, długość tyłu do talii i długość podkroju krocza.
+Utwórz wykrój
+Najpierw wyraź zgodę na przetwarzanie lokalne.
+Lokalny pomiar sylwetki z wielu ujęć i wykroje
+Na podstawie 3–6 zdjęć, zmierzonego wzrostu i kalibracji A4 powstają przybliżona sylwetka 3D, szacunkowe wymiary, porady projektowe i wykroje podstawowe. Zdjęcia nie opuszczają tej przeglądarki.
+Pomiar ze zdjęć i wykroje
+Wirtualna przymiarka 3D
+Narzędzia
+Wzrost
+Dół
+Góra
+Okrycie wierzchnie
+Poza A
+Ręce opuszczone
+Ręce uniesione
+Poza T
+Wykrok
+Rozkrok
+Gładki
+Paski
+Krata
+Grochy
+Pepitka
+Obraz
+Bryt spódnicy
+Przód spódnicy
+Tył spódnicy
+Przód spodni
+Tył spodni
+Za ciasne
+Wymaga elastyczności
+Przylegające
+Dopasowane
+Luźne
+Bardzo luźne
+Talia
+Biodra
+Połowa uda
+Kolano
+Łydka
+Kostka
+Nadgarstek
+Linia dołu
+Manekin
+Ubranie
+Tkanina
+Kolor
+Widok
+Ułóż ponownie
+Stół obrotowy
+Wiatr
+Chód
+Przeciągnij tło, aby obrócić widok · przeciągnij tkaninę, aby ją pociągnąć · Ctrl + kółko myszy, aby powiększyć
+Typ sylwetki
+Wymiary ze zdjęć
+Poza
+Rozmiar
+Na miarę
+Luz
+Rozkloszowanie
+Rozcięcie
+Dekolt
+Łódka
+W serek
+Okrągły
+Zapięcie
+Zapięte
+Rozpięte
+Guziki
+Suwak
+Przywróć wykrój
+Gramatura
+Sztywność
+Elastyczność
+Deseń
+Kolor desenia
+Wielkość desenia
+Wybierz obraz
+Zapisz kolorystykę
+Mapa naprężeń
+Mapa przylegania
+Siatka
+Pokaż manekin
+Pokaż szwy
+Kolizje własne tkaniny
+Dopasowanie
+Wszystko jest obliczane w tej przeglądarce; nic nie jest wysyłane.
+To przybliżenie: przed krojeniem tkaniny uszyj model próbny.
+Ciało
+Ubranie
+Wstrzymaj
+Symuluj
+Symulowanie…
+Ułożone
+Wstrzymano
+Brak
+Dopasowany top
+Sukienka
+Spodnie
+Żakiet
+Płaszcz
+Satyna jedwabna
+Wełna czesankowa
+Tweed
+Len
+Aksamit
+Organza
+Dżins
+Skóra
+Dżersej
+Podnieś optycznie linię talii i unikaj zbyt długich odcinków.
+Krótkie żakiety, spódnice do kolan i pionowe linie ton w ton.
+Najpierw popraw długość tyłu do talii, potem długość całkowitą.
+Najpierw dopasuj biodra, potem rozłóż wcięcie w talii na zaszewki i szwy boczne.
+Podkreślone ramiona, spódnice trapezowe i proste spodnie równoważą proporcje.
+Sprawdź, czy spódnica lub spodnie nie podjeżdżają od bioder do góry.
+Najpierw zapewnij luz na brzuchu, potem dodaj długości z przodu.
+Miękkie, proste żakiety noszone rozpięte i pionowe szwy o małym kontraście.
+Sprawdź, czy przy guzikach nie tworzą się ciągnące fałdy i czy dół przodu się nie unosi.
+Stosuj cięcia francuskie lub zaszewki, a nie same szwy boczne.
+Zachowaj naturalną talię i wystarczający obwód dołu.
+Osobno sprawdź szczyt biustu, linię talii i luz podszewki.
+Buduj formę konstrukcją i warstwami, bez nadmiernego wcinania talii.
+Żakiety o prostym kroju, pasek pod żakietem i kontrast tkanin.
+Unieś ręce, aby sprawdzić luz na plecach.
+Obniż główkę rękawa lub zastosuj opuszczone ramię i poszerz dół spódnicy lub spodni.
+Unikaj sztywnych, grubych poduszek barkowych.
+Obejmij się ramionami, aby sprawdzić luz na plecach i w podkroju pachy.
+Długość tułowia, rękawa i części poniżej talii koryguj osobno.
+Długie płaszcze, bloki kolorów i detale w większej skali.
+Sprawdź wysokość kieszeni, rozporka i paska.
+Rozmiar w ramionach dobierz według obwodu nad biustem, potem dodaj objętość na pełny biust.
+Stabilne założenie, usztywniony dekolt i lejąca się elastyczna tkanina.
+Usiądź i pochyl się do przodu, aby sprawdzić, czy dekolt nie odsłania zbyt wiele.
+Edycja punktów
+Szycie
+Przeciągnij punkt, aby zmienić kształt wykroju · kliknij dwukrotnie kontur, aby dodać punkt · kliknij dwukrotnie punkt, aby go usunąć
+Przeciągnij znacznik w górę szwu, aby rozpruć go od dołu; przeciągnij z powrotem w dół, aby zszyć go ponownie.
+Lewy szew boczny
+Prawy szew boczny
+Szew środkowy tyłu
+rozpruto {0} cm
+zszyto
+Kołnierz
+Odszycie klapy
