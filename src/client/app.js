@@ -1,25 +1,29 @@
 const $ = s => document.querySelector(s), main = $('main'), params = new URLSearchParams(location.search)
 let E = lang !== 'zh', T = tr, D = translatedAtlas()
 globalThis.FormStyleRuntime = { lang, T, D }
-const pages = ['index', 'shapes', 'houses', 'notes', 'studio'], names = T(['首页', '身形图鉴', '品牌比较', '制版笔记', '试衣工作室'], ['Home', 'Silhouettes', 'Houses', 'Notebook', 'Fitting room']); if (extra) names.splice(0, 5, ...L.slice(2, 7))
+const pages = ['index', 'studio', 'shapes', 'notes', 'textures', 'colors', 'houses']
+const names = T(
+    ['首页', '试衣工作间', '身型', '制版', 'TEXTURES', '颜色', '品牌比较'],
+    ['Home', 'Fitting room', 'Body shapes', 'Pattern', 'TEXTURES', 'Color', 'Houses']
+)
 const page = Math.max(0, pages.indexOf(location.pathname.split('/').pop().split('.')[0]))
 function url(p, i = '') { return pages[p] + '.html?lang=' + lang + (i !== '' ? '&i=' + i : '') }
 function person(i) { return '<div class="person" role="img" aria-label="' + D[i][0] + '" style="background-image:url(' + (i < 4 ? 'a' : 'b') + '.png);background-position:' + ([0, 32.5, 66.67, 100, 0, 33.33, 66.67, 100][i]) + '% center"></div>' }
 function swatches(s) { return '<div class="sw">' + s.split(' ').map(c => '<i style="background:#' + c + '"></i><small>#' + c + '</small>').join('') + '</div>' }
-function grid() { return '<div class="grid">' + D.map((r, i) => '<a href="' + url(1, i) + '">' + person(i) + '<b>0' + (i + 1) + '　' + r[0] + ' ↗</b><p>' + r[2] + '</p></a>').join('') + '</div>' }
+function grid() { return '<div class="grid">' + D.map((r, i) => '<a href="' + url(2, i) + '">' + person(i) + '<b>0' + (i + 1) + '　' + r[0] + ' ↗</b><p>' + r[2] + '</p></a>').join('') + '</div>' }
 function title(k, h, p) { return '<small>' + k + '</small><h1>' + h + '</h1><p>' + p + '</p>' }
 let id = Number(params.get('i')); if (!D[id]) id = 0
-document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : lang; document.title = names[page] + ' — Haute Couture'
-$('header').innerHTML = '<a class="logo" href="' + url(0) + '">Haute Couture</a><nav>' + names.map((n, i) => '<a class="' + (i === page ? 'on' : '') + '" href="' + url(i) + '">' + n + '</a>').join('') + '</nav>'
+document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : lang; document.title = (page ? names[page] + ' — ' : '') + 'Haute Couture'
+$('header').innerHTML = '<a class="logo" href="' + url(0) + '">Haute Couture</a><nav>' + names.slice(1).map((n, i) => '<a class="' + (i + 1 === page ? 'on' : '') + '" href="' + url(i + 1) + '">' + n + '</a>').join('') + '</nav>'
 setupLanguages()
 $('footer').innerHTML = 'Haute Couture　　 ' + T('私人订制　·　只买对的，不买贵的', 'Bespoke   /   Buy for fit, not price.') + '　　<a href="' + url(3) + '">' + T('方法与来源', 'Methods & sources') + ' ↗</a>'
 if (!page) {
-    main.innerHTML = '<section class="hero"><div>' + title('N° 01　 /　 ATELIER DE COUPE', T('本地多视图量体', 'Local multi-view fitting'), T('照片不上传，尺寸可确认，纸样可打印。', 'No photo upload. Confirm measurements. Print patterns.')) + '<p>' + T('用 3–6 张正侧背照片、实测身高和 A4 标定，在浏览器内生成近似 3D、估算尺寸、设计建议和五类基础纸样。', 'Use 3–6 front, side and back photos, measured height and A4 calibration to create an approximate 3D body, estimated measurements, design advice and five categories of base patterns in your browser.') + '</p><a class="cta" href="' + url(4) + '">' + T('开始本地量体', 'Start local fitting') + '　↗</a>　<a href="' + url(2) + '">' + T('对比 20 个品牌', 'Compare 20 houses') + ' →</a></div><div class="trio">' + [0, 3, 6].map(person).join('') + '</div></section><h2>' + T('八种身形，八个制版问题', 'Eight silhouettes, eight fitting questions') + '</h2>' + grid()
-}
-if (page === 1) {
-    let a = D[id]; main.innerHTML = title('01 — 08  /  FIT ATLAS', a[0], a[1]) + '<div class="tabs">' + D.map((r, i) => '<a class="' + (i === id ? 'on' : '') + '" href="' + url(1, i) + '">' + r[0] + '</a>').join('') + '</div><section class="split"><div class="art">' + person(id) + fig(id) + '</div><article><small>' + a[3] + '　/　' + a[2] + '</small>' + T(['量体观察', '纸样调整', '上身效果', '面料性能', '试穿检查'], ['Measure', 'Pattern change', 'On the body', 'Textiles', 'Fit test']).map((t, i) => '<p><b>' + t + '</b>　' + a[i + 4] + '</p>').join('') + '<p>' + a[9] + ' · ' + a[10] + '</p>' + swatches(a[11]) + '<p>' + T('灰虚线为基准，红线示意调整。数值为例，身形可以重叠。', 'Grey dashes mark reference lines. Red shows an adjustment. Dimensions are examples and profiles can overlap.') + '</p><a class="cta" href="' + url(4, id) + '">' + T('用此身形制版', 'Draft with this profile') + ' →</a>　<a href="0' + (id < 4 ? id + 1 : id + 2) + '.png" download>' + T('下载中文海报', 'Chinese poster') + ' ↓</a></article></section>'
+    main.innerHTML = '<section class="hero"><div>' + title('N° 01　 /　 ATELIER DE COUPE', T('从身体开始设计', 'Design from the body'), T('量体、身型、制版、材质与颜色，在同一间数字工作室完成。', 'Measurements, shape, pattern, texture and color in one digital atelier.')) + '<p>' + T('用 3–6 张正侧背照片、实测身高和 A4 标定，在浏览器内生成近似 3D、估算尺寸、设计建议和基础纸样。', 'Use 3–6 front, side and back photos, measured height and A4 calibration to create an approximate 3D body, estimated measurements, design advice and base patterns in your browser.') + '</p><a class="cta" href="' + url(1) + '">' + T('进入试衣工作间', 'Enter fitting room') + '　↗</a>　<a href="' + url(6) + '">' + T('对比 20 个品牌', 'Compare 20 houses') + ' →</a></div><div class="trio">' + [0, 3, 6].map(person).join('') + '</div></section><section class="atelier-path">' + names.slice(1).map((name, i) => '<a href="' + url(i + 1) + '"><small>0' + (i + 1) + '</small><b>' + name + '</b><span>↗</span></a>').join('') + '</section><h2>' + T('八种身形，八个制版问题', 'Eight silhouettes, eight fitting questions') + '</h2>' + grid()
 }
 if (page === 2) {
+    let a = D[id]; main.innerHTML = title('01 — 08  /  FIT ATLAS', a[0], a[1]) + '<div class="tabs">' + D.map((r, i) => '<a class="' + (i === id ? 'on' : '') + '" href="' + url(2, i) + '">' + r[0] + '</a>').join('') + '</div><section class="split"><div class="art">' + person(id) + fig(id) + '</div><article><small>' + a[3] + '　/　' + a[2] + '</small>' + T(['量体观察', '纸样调整', '上身效果', '面料性能', '试穿检查'], ['Measure', 'Pattern change', 'On the body', 'Textiles', 'Fit test']).map((t, i) => '<p><b>' + t + '</b>　' + a[i + 4] + '</p>').join('') + '<p>' + a[9] + ' · ' + a[10] + '</p>' + swatches(a[11]) + '<p>' + T('灰虚线为基准，红线示意调整。数值为例，身形可以重叠。', 'Grey dashes mark reference lines. Red shows an adjustment. Dimensions are examples and profiles can overlap.') + '</p><a class="cta" href="' + url(1, id) + '">' + T('用此身形制版', 'Draft with this profile') + ' →</a>　<a href="0' + (id < 4 ? id + 1 : id + 2) + '.png" download>' + T('下载中文海报', 'Chinese poster') + ' ↓</a></article></section>'
+}
+if (page === 6) {
     const dims = T(['曲线', '权威', '性感', '前卫', '低调', '日常'], ['Curves', 'Authority', 'Sensuality', 'Experiment', 'Restraint', 'Everyday wear'])
     const rowLabels = T(['廓形代码', '穿着场景', '品牌故事'], ['Silhouette code', 'Occasion', 'House note'])
     const houseOpts = houses.map((h, j) => '<option value="' + j + '">' + h[0] + '</option>').join('')
@@ -143,5 +147,50 @@ if (page === 2) {
 if (page === 3) {
     main.innerHTML = title('02  /  PATTERN ENGINEERING', T('制版笔记', 'Pattern notebook'), T('先标人体基准线，后定衣服结构。', 'Mark body landmarks before drawing seams.')) + '<div class="catalog">' + notes.map(r => '<article><h3>' + r[+E] + '</h3>' + r[2 + Number(E)] + '</article>').join('') + '</div><h2>' + T('同一人体，六件西装', 'One body, six jackets') + '</h2><p>' + T('胸／腰／臀 88／68／94 cm。教学实验，非品牌原版。', 'Bust / waist / hip 88 / 68 / 94 cm. Teaching simulation, not proprietary patterns.') + '</p><div style="overflow:auto"><table>' + [T(['风格', '胸围', '腰围', '单肩延伸', '肩垫厚', '后中长', '胸松量', '腰松量'], ['Style', 'Bust', 'Waist', 'Shoulder extension', 'Pad', 'Back length', 'Bust ease', 'Waist ease']), ...['Chanel 98 92 0.5 0.5 52 10 24', 'Dior 94 73 0 0.5 60 6 5', 'Armani 104 96 1 0 72 16 28', 'Saint-Laurent 98 78 3 1.5 76 10 10', 'McQueen 94 72 4 2 66 6 4', 'Balenciaga 124 120 9 2.5 85 36 52'].map(l => l.split(' '))].map(r => '<tr><td>' + r.join('</td><td>') + '</td></tr>').join('') + '</table></div><h2>' + T('方法与来源', 'Methods & sources') + '</h2><p>' + T('多视图工具以实测身高和 A4 纸建立尺度，融合正面宽度与侧面深度，并用椭圆截面估算围度。MediaPipe 只用于姿势质检；3D 为参数化近似人体。照片和推理均留在浏览器内。估算值不可替代专业量体。', 'The multi-view tool establishes scale from measured height and A4 paper, combines front width with side depth, and estimates girths from elliptical sections. MediaPipe is used only for pose quality; the 3D body is parametric and approximate. Photos and inference remain in the browser. Estimates do not replace professional measurement.') + '</p><p><a href="https://www.iso.org/standard/61686.html">ISO 8559-1 · Anthropometry ↗</a>　<a href="https://developers.google.com/mediapipe/solutions/vision/pose_landmarker">MediaPipe · Pose Landmarker ↗</a>　<a href="https://freesewing.dev/">FreeSewing · Parametric patterns ↗</a>　<a href="https://www.cashmerette.com/pages/full-bust-adjustment">Cashmerette · FBA ↗</a></p><h2>' + T('中文海报原图', 'Original posters in Chinese') + '</h2><div class="catalog">' + Array.from({ length: 9 }, (_, i) => '<a href="0' + (i + 1) + '.png" download><img loading="lazy" width="100%" alt="Poster ' + (i + 1) + '" src="0' + (i + 1) + '.png"></a>').join('') + '</div>'
 }
-if (page === 4) studio()
+if (page === 4) {
+    const textiles = [
+        ['silk', '01', T('真丝缎', 'Silk satin'), T('流动 · 光泽', 'Fluid · Lustrous'), T('适合斜裁、垂褶和贴体礼服；针迹与水痕会明显。', 'For bias cuts, drape and close evening shapes; needle marks and water spots remain visible.'), 'light'],
+        ['wool', '02', T('精纺羊毛', 'Worsted wool'), T('回弹 · 塑形', 'Resilient · Shapeable'), T('蒸汽定型稳定，适合西装、裤装与结构连衣裙。', 'Responds cleanly to steam shaping for tailoring, trousers and structured dresses.'), 'tailoring'],
+        ['tweed', '03', T('花呢', 'Tweed'), T('肌理 · 体积', 'Texture · Volume'), T('松散织纹需要粘衬或里布稳定，边缘可作为设计语言。', 'Open weaves benefit from support and lining; fringed edges can become a design detail.'), 'tailoring'],
+        ['linen', '04', T('亚麻', 'Linen'), T('透气 · 折痕', 'Breathable · Creased'), T('轮廓清爽且会形成生活化折痕，裁前应充分预缩。', 'Crisp with expressive wear creases; pre-shrink thoroughly before cutting.'), 'natural'],
+        ['velvet', '05', T('丝绒', 'Velvet'), T('方向 · 深色', 'Nap · Depth'), T('所有裁片必须同向排料，熨烫时避免压平绒面。', 'Cut every piece in one nap direction and avoid crushing the pile while pressing.'), 'luxury'],
+        ['organza', '06', T('欧根纱', 'Organza'), T('透明 · 支撑', 'Sheer · Supportive'), T('用轻量结构制造体积，缝份与内部结构会被看见。', 'Builds volume with little weight; seam allowances and inner structure remain visible.'), 'light'],
+        ['denim', '07', T('丹宁', 'Denim'), T('耐磨 · 成型', 'Durable · Moulding'), T('布重决定版型松量；厚料需减少交叠层数并测试针号。', 'Weight determines ease; reduce bulky intersections and test needle size.'), 'utility'],
+        ['leather', '08', T('皮革', 'Leather'), T('记忆 · 无回针', 'Memory · No undo'), T('针孔不可恢复，纸样需在裁剪前完成全部修正。', 'Needle holes are permanent, so perfect the pattern before cutting.'), 'luxury']
+    ]
+    main.innerHTML = title('04  /  MATERIAL LIBRARY', 'TEXTURES', T('先理解垂坠、回弹、厚度和表面，再让纸样与面料互相成就。', 'Read drape, recovery, weight and surface before matching cloth to pattern.')) +
+        '<div class="material-filter" role="group" aria-label="' + T('筛选材质', 'Filter materials') + '"><button class="on" data-filter="all">' + T('全部', 'All') + '</button><button data-filter="light">' + T('轻盈', 'Light') + '</button><button data-filter="tailoring">' + T('剪裁', 'Tailoring') + '</button><button data-filter="natural">' + T('天然', 'Natural') + '</button><button data-filter="luxury">' + T('奢华', 'Luxury') + '</button><button data-filter="utility">' + T('实用', 'Utility') + '</button></div>' +
+        '<section class="texture-grid">' + textiles.map(([texture, no, name, trait, note, group]) => '<article data-group="' + group + '"><div class="texture-sample texture-' + texture + '"><span>' + no + '</span></div><small>' + trait + '</small><h2>' + name + '</h2><p>' + note + '</p></article>').join('') + '</section>'
+    document.querySelectorAll('.material-filter button').forEach(button => button.onclick = () => {
+        document.querySelectorAll('.material-filter button').forEach(item => item.classList.toggle('on', item === button))
+        document.querySelectorAll('.texture-grid article').forEach(card => { card.hidden = button.dataset.filter !== 'all' && card.dataset.group !== button.dataset.filter })
+    })
+}
+if (page === 5) {
+    const palettes = [
+        [T('酒红工坊', 'Burgundy atelier'), '64172c a85c65 d8b0a6 f2e6d8 2a2020'],
+        [T('午夜剪裁', 'Midnight tailoring'), '111827 26354a 667085 b8c1cc f4f1eb'],
+        [T('矿物中性', 'Mineral neutrals'), '312f2c 736d63 aaa296 d8d0c3 f5f0e8'],
+        [T('花园粉彩', 'Garden pastels'), '7f9b86 bbc9ad e8d8b7 d8a6a6 8b6072'],
+        [T('珠宝色', 'Jewel tones'), '173f35 126e62 204b7a 5b2b66 b58b2a'],
+        [T('高定黑白', 'Couture monochrome'), '0c0c0d 424245 8c8b88 d9d6d0 faf8f3']
+    ]
+    const paletteHtml = palettes.map(([name, colors], index) => '<article><small>0' + (index + 1) + '</small><h3>' + name + '</h3><div class="palette-strip">' + colors.split(' ').map(color => '<button style="--color:#' + color + '" data-color="#' + color + '" aria-label="#' + color + '"><span>#' + color.toUpperCase() + '</span></button>').join('') + '</div></article>').join('')
+    main.innerHTML = title('05  /  COLOR ATELIER', T('颜色工作间', 'Color atelier'), T('从主色出发，观察明度、冷暖与对比，而不是孤立地选择一个色号。', 'Start with a key color and read value, temperature and contrast rather than choosing a swatch in isolation.')) +
+        '<section class="color-lab"><div><small>' + T('选择主色', 'Choose a key color') + '</small><h2 id="color-value">#64172C</h2><input id="color-picker" type="color" value="#64172c" aria-label="' + T('选择颜色', 'Choose color') + '"></div><div class="color-preview" id="color-preview"><span>' + T('主色', 'Key') + '</span><span>' + T('柔和', 'Soft') + '</span><span>' + T('深调', 'Deep') + '</span><span>' + T('反差', 'Contrast') + '</span></div></section>' +
+        '<section class="palette-gallery">' + paletteHtml + '</section>'
+    const clamp = value => Math.max(0, Math.min(255, value))
+    const renderColor = hex => {
+        const rgb = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16))
+        const mix = amount => '#' + rgb.map(value => clamp(Math.round(value + amount)).toString(16).padStart(2, '0')).join('')
+        $('#color-value').textContent = hex.toUpperCase()
+        $('#color-picker').value = hex
+        const colors = [hex, mix(72), mix(-52), '#' + rgb.map(value => (255 - value).toString(16).padStart(2, '0')).join('')]
+        document.querySelectorAll('#color-preview span').forEach((item, i) => item.style.background = colors[i])
+    }
+    $('#color-picker').oninput = event => renderColor(event.target.value)
+    document.querySelectorAll('.palette-strip button').forEach(button => button.onclick = () => renderColor(button.dataset.color))
+    renderColor('#64172c')
+}
+if (page === 1) studio()
 localizeDetails()

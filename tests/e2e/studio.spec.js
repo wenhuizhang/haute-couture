@@ -68,3 +68,15 @@ test('comparison notes wrap inside their own cells', async ({ page }) => {
     expect(await cell.evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBe(true)
   }
 })
+
+test('atelier navigation follows the six-step order', async ({ page }) => {
+  await page.goto('/index.html?lang=zh')
+  await expect(page.locator('header nav a')).toHaveText([
+    '试衣工作间', '身型', '制版', 'TEXTURES', '颜色', '品牌比较'
+  ])
+  await expect(page.locator('.atelier-path a')).toHaveCount(6)
+  await page.goto('/textures.html?lang=zh')
+  await expect(page.locator('.texture-grid article')).toHaveCount(8)
+  await page.goto('/colors.html?lang=zh')
+  await expect(page.locator('.palette-strip button')).toHaveCount(30)
+})

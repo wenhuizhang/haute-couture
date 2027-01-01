@@ -47,8 +47,8 @@ function setupLanguages() {
 function changeLanguage(code) {
     const panel = $('#lang-panel'); if (!Ls.has(code) || code === lang) { if (panel) panel.hidden = true; return }
     try { localStorage.setItem('atelier.language', code) } catch { }
-    if (page === 4) try { sessionStorage.setItem('settings', JSON.stringify({ values: [...document.querySelectorAll('input[type=number]')].map(n => n.value), i: $('#shape').value, cut: $('#cut').selectedIndex })) } catch { }
-    if (page === 2) { const s = [...document.querySelectorAll('.compare-select')]; params.set('pair', s.map(x => x.value).join(',')); params.set('n', s.length) }
+    if (page === 1) try { sessionStorage.setItem('settings', JSON.stringify({ values: [...document.querySelectorAll('input[type=number]')].map(n => n.value), i: $('#shape').value, cut: $('#cut').selectedIndex })) } catch { }
+    if (page === 6) { const s = [...document.querySelectorAll('.compare-select')]; params.set('pair', s.map(x => x.value).join(',')); params.set('n', s.length) }
     params.set('lang', code); location.search = params
 }
 function vocab() {
@@ -109,7 +109,7 @@ const moreText = [["Bespoke   /   Buy for fit, not price.", "Buy for fit, not pr
 const fixed = new Set([...moreText.flat(), ...en.flatMap(r => r.slice(1, 9).concat(r[10])), ...houses.flatMap(r => [r[3], r[5]]), ...profiles.map(r => r[1]), ...notes.flatMap(r => [r[1], r[3]])])
 const exactTranslations = new Map()
 function localizeDetails() {
-    if (!extra || !page || (look && page === 1)) return
+    if (!extra || !page || [4, 5].includes(page) || (look && page === 2)) return
     let originals = [...fixed].filter(v => /^[\x20-\x7E‘’“”éêèàçôöüî—–·]+$/.test(v) || /[a-zA-Z]{4}/.test(v))
     if (book) originals = originals.filter(v => !notes.some(n => n.includes(v)))
     const originalNodes = new WeakMap()
@@ -134,8 +134,8 @@ function localizeDetails() {
     watch.observe(main, { childList: true, subtree: true })
     walk()
     function relevant() {
-        let input = page === 2 ? houses.flatMap((h, i) => [h[3], h[5], profiles[i][1]]) : page === 3 ? (book ? [] : notes.flatMap(n => [n[1], n[3]])) : page === 1 ? en[id] : en.flat()
-        if (!book) input = input.concat(moreText[page === 4 ? 1 : 0]); return [...new Set(input.filter(t => originals.includes(t) && !exactTranslations.has(t)))]
+        let input = page === 6 ? houses.flatMap((h, i) => [h[3], h[5], profiles[i][1]]) : page === 3 ? (book ? [] : notes.flatMap(n => [n[1], n[3]])) : page === 2 ? en[id] : en.flat()
+        if (!book) input = input.concat(moreText[page === 1 ? 1 : 0]); return [...new Set(input.filter(t => originals.includes(t) && !exactTranslations.has(t)))]
     }
     if (!relevant().length) bar.hidden = true
     button.onclick = async () => {

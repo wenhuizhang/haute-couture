@@ -5,7 +5,7 @@
 **正式访问地址（无自定义 DNS，仅用 GitHub Pages 项目页）：**  
 https://wenhuizhang.github.io/haute-couture/
 
-A multilingual static tailoring atlas, brand comparator and in-browser fitting studio.  
+A multilingual static tailoring atlas, in-browser fitting studio, textile library, color atelier and brand comparator.
 多语言身形图鉴、二十品牌比较、纸样设计与本地试衣工具。
 
 ## Quick start

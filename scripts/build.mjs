@@ -82,7 +82,7 @@ await bundle({
 })
 
 const html = read('src/template.html')
-for (const page of ['index', 'shapes', 'houses', 'notes', 'studio']) {
+for (const page of ['index', 'studio', 'shapes', 'notes', 'textures', 'colors', 'houses']) {
   fs.writeFileSync(path.join(dist, `${page}.html`), html)
 }
 
