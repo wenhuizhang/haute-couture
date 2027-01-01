@@ -1040,6 +1040,7 @@ header nav a.on::after {
 }
 
 @media(max-width:900px) {
+
     .atelier-path,
     .texture-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr))
@@ -1097,11 +1098,10 @@ body::before {
     background: #171312
 }
 
+/* No z-index or backdrop-filter here: either one creates a stacking context
+   that traps the language panel underneath .lang-backdrop. */
 header {
-    position: relative;
-    z-index: 20;
-    background: #f5f2ebec;
-    backdrop-filter: blur(14px)
+    position: relative
 }
 
 header nav a {

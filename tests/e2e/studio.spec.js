@@ -69,6 +69,27 @@ test('comparison notes wrap inside their own cells', async ({ page }) => {
   }
 })
 
+test('language menu opens above the backdrop and switches language', async ({ page }) => {
+  await page.goto('/index.html?lang=zh')
+  await page.locator('#lang').click()
+  await expect(page.locator('#lang-panel')).toBeVisible()
+  const option = page.locator('#options button[lang="en"]')
+  const onTop = await option.evaluate(el => {
+    const r = el.getBoundingClientRect()
+    return el.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2))
+  })
+  expect(onTop).toBe(true)
+  await page.locator('#query').fill('fran')
+  await expect(page.locator('#options button[lang="fr"]')).toBeVisible()
+  await page.locator('#query').fill('')
+  await option.click()
+  await expect(page).toHaveURL(/lang=en/)
+  await expect(page.locator('header nav a').first()).toHaveText('Fitting room')
+  await page.locator('#lang').click()
+  await page.locator('#lang-close').click()
+  await expect(page.locator('#lang-panel')).toBeHidden()
+})
+
 test('atelier navigation follows the six-step order', async ({ page }) => {
   await page.goto('/index.html?lang=zh')
   await expect(page.locator('header nav a')).toHaveText([
