@@ -61,38 +61,38 @@ const result = await page.evaluate(async ({ sheets, VIEWS, CELL_X, COUNT }) => {
     // Connected blobs of ink; the large ones are the figures.
     const label = new Int32Array(w * h), blobs = [], stack = []
     let figures
-    for (;;) {
-    label.fill(0); blobs.length = 0
-    for (let start = 0; start < w * h; start++) {
-      if (!ink[start] || label[start]) continue
-      const id = blobs.length + 1, blob = { id, area: 0, sumX: 0, x0: w, x1: 0, y0: h, y1: 0 }
-      label[start] = id; stack.push(start)
-      while (stack.length) {
-        const i = stack.pop(), x = i % w, y = (i - x) / w
-        blob.area++; blob.sumX += x
-        if (x < blob.x0) blob.x0 = x; if (x > blob.x1) blob.x1 = x
-        if (y < blob.y0) blob.y0 = y; if (y > blob.y1) blob.y1 = y
-        for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
-          const nx = x + dx, ny = y + dy
-          if (nx < 0 || ny < 0 || nx >= w || ny >= h) continue
-          const n = ny * w + nx
-          if (ink[n] && !label[n]) { label[n] = id; stack.push(n) }
+    for (; ;) {
+      label.fill(0); blobs.length = 0
+      for (let start = 0; start < w * h; start++) {
+        if (!ink[start] || label[start]) continue
+        const id = blobs.length + 1, blob = { id, area: 0, sumX: 0, x0: w, x1: 0, y0: h, y1: 0 }
+        label[start] = id; stack.push(start)
+        while (stack.length) {
+          const i = stack.pop(), x = i % w, y = (i - x) / w
+          blob.area++; blob.sumX += x
+          if (x < blob.x0) blob.x0 = x; if (x > blob.x1) blob.x1 = x
+          if (y < blob.y0) blob.y0 = y; if (y > blob.y1) blob.y1 = y
+          for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+            const nx = x + dx, ny = y + dy
+            if (nx < 0 || ny < 0 || nx >= w || ny >= h) continue
+            const n = ny * w + nx
+            if (ink[n] && !label[n]) { label[n] = id; stack.push(n) }
+          }
         }
+        blobs.push(blob)
       }
-      blobs.push(blob)
-    }
-    const biggest = Math.max(...blobs.map(b => b.area))
-    figures = blobs.filter(b => b.area > biggest * .25).sort((a, b) => a.x0 - b.x0)
-    if (figures.length >= count) break
-    // Cut the widest blob in two along its emptiest column near the middle.
-    const wide = figures.reduce((a, b) => b.x1 - b.x0 > a.x1 - a.x0 ? b : a), span = wide.x1 - wide.x0
-    let cutX = 0, least = Infinity
-    for (let x = Math.round(wide.x0 + span * .3); x <= wide.x0 + span * .7; x++) {
-      let n = 0
-      for (let y = wide.y0; y <= wide.y1; y++) n += label[y * w + x] === wide.id
-      if (n < least) { least = n; cutX = x }
-    }
-    for (let y = wide.y0; y <= wide.y1; y++) for (const x of [cutX, cutX + 1]) if (label[y * w + x] === wide.id) ink[y * w + x] = 0
+      const biggest = Math.max(...blobs.map(b => b.area))
+      figures = blobs.filter(b => b.area > biggest * .25).sort((a, b) => a.x0 - b.x0)
+      if (figures.length >= count) break
+      // Cut the widest blob in two along its emptiest column near the middle.
+      const wide = figures.reduce((a, b) => b.x1 - b.x0 > a.x1 - a.x0 ? b : a), span = wide.x1 - wide.x0
+      let cutX = 0, least = Infinity
+      for (let x = Math.round(wide.x0 + span * .3); x <= wide.x0 + span * .7; x++) {
+        let n = 0
+        for (let y = wide.y0; y <= wide.y1; y++) n += label[y * w + x] === wide.id
+        if (n < least) { least = n; cutX = x }
+      }
+      for (let y = wide.y0; y <= wide.y1; y++) for (const x of [cutX, cutX + 1]) if (label[y * w + x] === wide.id) ink[y * w + x] = 0
     }
     // Loose bits (an earring, a strand of hair) join the figure they sit next to.
     const owner = new Int32Array(blobs.length + 1)
