@@ -180,9 +180,13 @@ if (page === 5) {
         [P('珠宝色', 'Jewel tones'), '173f35 126e62 204b7a 5b2b66 b58b2a'],
         [P('高定黑白', 'Couture monochrome'), '0c0c0d 424245 8c8b88 d9d6d0 faf8f3']
     ]
+    const tones = [P('主色', 'Key'), P('柔和', 'Soft'), P('深调', 'Deep'), P('反差', 'Contrast')]
     const paletteHtml = palettes.map(([name, colors], index) => '<article><small>0' + (index + 1) + '</small><h3>' + name + '</h3><div class="palette-strip">' + colors.split(' ').map(color => '<button style="--color:#' + color + '" data-color="#' + color + '" aria-label="#' + color + '"><span>#' + color.toUpperCase() + '</span></button>').join('') + '</div></article>').join('')
     main.innerHTML = title('05  /  COLOR ATELIER', P('颜色工作间', 'Color atelier'), P('从主色出发，观察明度、冷暖与对比，而不是孤立地选择一个色号。', 'Start with a key color and read value, temperature and contrast rather than choosing a swatch in isolation.')) +
-        '<section class="color-lab"><div><small>' + P('选择主色', 'Choose a key color') + '</small><h2 id="color-value">#64172C</h2><input id="color-picker" type="color" value="#64172c" aria-label="' + T('选择颜色', 'Choose color') + '"></div><div class="color-preview" id="color-preview"><span>' + P('主色', 'Key') + '</span><span>' + P('柔和', 'Soft') + '</span><span>' + P('深调', 'Deep') + '</span><span>' + P('反差', 'Contrast') + '</span></div></section>' +
+        '<section class="color-lab"><div><small>' + P('选择主色', 'Choose a key color') + '</small><h2 id="color-value">#64172C</h2><input id="color-picker" type="color" value="#64172c" aria-label="' + T('选择颜色', 'Choose color') + '"></div><div class="color-preview" id="color-preview"><span>' + tones[0] + '</span><span>' + tones[1] + '</span><span>' + tones[2] + '</span><span>' + tones[3] + '</span></div>' +
+        // The same four colours worn in 3D: a dress draped in the browser, one figure per colour (see src/scan/color-stage.js).
+        '<figure class="color-stage" id="color-stage" data-turn aria-label="' + P('四种颜色的 3D 试穿', 'The four colours worn in 3D') + '"><figcaption>' + tones.map(tone => '<span><b>' + tone + '</b><i></i></span>').join('') + '</figcaption></figure>' +
+        '<p class="color-stage-note">' + P('同一条真丝连衣裙，四种颜色。指针移上去（或轻点）旋转，点击定住，再点继续。', 'One silk dress in four colours. Hover or tap to turn the figures, click to hold, click again to carry on.') + '</p></section>' +
         '<section class="palette-gallery">' + paletteHtml + '</section>'
     const clamp = value => Math.max(0, Math.min(255, value))
     const renderColor = hex => {
@@ -192,6 +196,9 @@ if (page === 5) {
         $('#color-picker').value = hex
         const colors = [hex, mix(72), mix(-52), '#' + rgb.map(value => (255 - value).toString(16).padStart(2, '0')).join('')]
         document.querySelectorAll('#color-preview span').forEach((item, i) => item.style.background = colors[i])
+        document.querySelectorAll('#color-stage figcaption i').forEach((item, i) => item.textContent = colors[i].toUpperCase())
+        const stage = $('#color-stage')
+        stage.dataset.colors = colors.join(' '); stage.dispatchEvent(new Event('colors'))
     }
     $('#color-picker').oninput = event => renderColor(event.target.value)
     document.querySelectorAll('.palette-strip button').forEach(button => button.onclick = () => renderColor(button.dataset.color))

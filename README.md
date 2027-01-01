@@ -75,6 +75,8 @@ The second tab of the fitting room (`studio.html?tool=3d`) is a small cloth-simu
 - **Output 输出** — image-based lighting with soft shadows, 2× PNG snapshot and OBJ export of all layers and the avatar (units: cm).
 - **Languages 语言** — the photo tool and the 3D tool speak all fifty site languages, pose names included. Their labels live in `src/data/tool-i18n/`: `source.tsv` lists every string (key, Chinese, English) and `<code>.txt` holds one translation per line. The build turns each into a small same-origin script that is loaded on demand; nothing is requested from a translation service. `node scripts/check-tool-words.mjs` checks completeness, placeholders and fixed terms.
 
+The colour page (`colors.html`) uses the same engine: the key colour and its soft, deep and contrast companions are each worn as a silk dress on a 3D figure. The dress is draped once in the browser and shared by the four figures; hovering or tapping turns them, a click holds them, and choosing another colour recolours them (`src/scan/color-stage.js`).
+
 这是示意性的近似模拟，不是专业 3D 服装软件：自碰撞做到“粒子对三角面”，没有“边对边”，且衣服穿上约 0.8 秒后才启用；内层穿出外层的部分是在绘制时隐藏，而不是物理上挡住；行走时裤腿大部分随腿带动，惯性摆动偏小；自由控制点只能加在侧缝上，缝纫工具只能从下摆拆开侧缝和后中缝（整圆裙、半圆裙和裤子没有），不是完整的纸样 CAD。除中文、英文外的界面文字由 AI 翻译并经 AI 复核，未经母语者校对。裁剪前仍需制作坯布样衣。
 
 ## Generated bundles
@@ -90,7 +92,7 @@ The second tab of the fitting room (`studio.html?tool=3d`) is a small cloth-simu
 - `dist/studio.js` — studio entry plus backwards-compatible geometry functions
 - `dist/fig.js` — schematic alteration diagrams
 - `dist/app.js`, `dist/style.css` — layout and navigation
-- `dist/spin.js` — turntable: figures show front, sides and back from an 8-view sprite; posters and swatches turn as flat sheets (hover turns, click holds or resumes)
+- `dist/spin.js` — turntable: figures show front, sides and back from an 8-view sprite; posters and swatches turn as flat sheets (hover turns, click holds or resumes); the 3D figures of the colour page turn the same way
 - `dist/turn-0.webp` … `turn-7.webp` — the eight figures, each from 8 directions 45° apart
 
 Independent educational project. No affiliation with featured houses.

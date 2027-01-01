@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test'
+import { PNG } from 'pngjs'
 
 // Flat sheets (posters, swatches) turn with a CSS transform.
 const angle = locator => locator.evaluate(el => {
@@ -108,6 +109,54 @@ test('working canvases in the fitting room are left alone', async ({ page }) => 
   await page.waitForTimeout(200)
   await expect(canvas).not.toHaveAttribute('data-spin', /.+/)
   await expect(page.locator('.spin-cursor.on')).toHaveCount(0)
+})
+
+test('the colour page wears its colours in 3D: the figures turn, hold and follow the key colour', async ({ page }) => {
+  const outside = [], errors = []
+  page.on('pageerror', error => errors.push(error.message))
+  page.on('request', request => {
+    const url = new URL(request.url())
+    if (!['blob:', 'data:'].includes(url.protocol) && !['127.0.0.1', 'localhost'].includes(url.hostname)) outside.push(request.url())
+  })
+  await page.goto('/colors.html?lang=en')
+  const stage = page.locator('#color-stage'), canvas = stage.locator('canvas')
+  // The dress is draped in the browser, then shown on one figure per colour.
+  await expect(stage).toHaveAttribute('data-stage', 'ready', { timeout: 30_000 })
+  await expect(stage).toHaveAttribute('data-figures', '4')
+  await expect(stage).toHaveAttribute('data-colors', /^#64172c #[0-9a-f]{6} #[0-9a-f]{6} #[0-9a-f]{6}$/)
+  await expect(stage.locator('figcaption b')).toHaveText(['Key', 'Soft', 'Deep', 'Contrast'])
+  await expect(stage.locator('figcaption i').first()).toHaveText('#64172C')
+  // Something is drawn: the canvas is not one flat colour.
+  const png = PNG.sync.read(await canvas.screenshot())
+  const seen = new Set()
+  for (let i = 0; i < png.data.length; i += 4 * 97) seen.add(png.data[i] >> 4 << 8 | png.data[i + 1] >> 4 << 4 | png.data[i + 2] >> 4)
+  expect(seen.size).toBeGreaterThan(20)
+
+  const turned = () => stage.evaluate(el => Number(el.dataset.angle || 0))
+  const box = await canvas.boundingBox(), x = box.x + box.width / 2, y = box.y + box.height / 2
+  await page.mouse.move(x, y)
+  await expect(stage).toHaveAttribute('data-spin', 'spinning')
+  await expect(page.locator('.spin-cursor.on')).toHaveCount(1)
+  await expect.poll(turned).toBeGreaterThan(30)
+  await page.mouse.click(x, y)
+  await expect(stage).toHaveAttribute('data-spin', 'frozen')
+  const held = await turned()
+  await page.waitForTimeout(400)
+  expect(await turned()).toBe(held)
+
+  // A palette colour becomes the key colour of the figures.
+  await page.locator('.palette-strip button[data-color="#204b7a"]').click()
+  await expect(stage).toHaveAttribute('data-colors', /^#204b7a /)
+  await expect(stage.locator('figcaption i').first()).toHaveText('#204B7A')
+  // The page may have scrolled to the palette; a second click on the figures lets them turn again.
+  await canvas.scrollIntoViewIfNeeded()
+  const again = await canvas.boundingBox()
+  await page.mouse.click(again.x + again.width / 2, again.y + again.height / 2)
+  await expect(stage).toHaveAttribute('data-spin', 'spinning')
+  await page.mouse.move(5, 5)
+  await expect(stage).not.toHaveAttribute('data-spin', /.+/, { timeout: 10_000 })
+  expect(errors).toEqual([])
+  expect(outside).toEqual([])
 })
 
 test('touch: first tap turns, second holds, third resumes', async ({ browser }) => {

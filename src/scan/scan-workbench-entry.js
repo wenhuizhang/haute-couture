@@ -6,6 +6,7 @@ import { Bella } from '@freesewing/bella'
 import { Titan } from '@freesewing/titan'
 import adviceData from '../data/design-advice.json'
 import { mountDrape } from './drape-studio.js'
+import { mountColorStage } from './color-stage.js'
 import { text, fill, language, loadWords } from './words.js'
 
 const core = globalThis.ScanCore
@@ -629,7 +630,10 @@ function localizePage() {
   document.querySelector('.tool-switch')?.setAttribute('aria-label', text('工具', 'Tools'))
 }
 async function mountTools() {
-  // The bundle is shared by every page; only the studio page carries the tools.
+  // The bundle is shared by every page: the colour page has its 3D figures,
+  // and only the studio page carries the tools.
+  const colors = document.querySelector('#color-stage')
+  if (colors) mountColorStage(colors)
   if (!document.querySelector('#scan-app')) return
   await loadWords()
   localizePage()

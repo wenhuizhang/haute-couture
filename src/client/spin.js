@@ -2,12 +2,14 @@
 // Figures (.person) are real turntables: each is a sprite of 8 views, 45° apart,
 // so turning shows the front, both sides and the back of the garment.
 // Posters and fabric swatches are flat sheets and simply turn in 3D space.
+// A live 3D scene marked data-turn (the figures of the colour page) is told
+// the angle with a "turn" event and turns its own models.
 //
 // Hover with a mouse: the pointer grows into a ring and the picture turns.
 // Click: the picture holds its angle. Click again: it carries on turning.
 // Touch: the first tap starts the turn, later taps hold and resume it.
 (() => {
-    const SELECTOR = '.person, main img, .texture-sample'
+    const SELECTOR = '.person, main img, .texture-sample, [data-turn]'
     const VIEWS = 8, STEP = 360 / VIEWS
     const FIGURE_SPEED = 100, SHEET_SPEED = 80   // degrees per second
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
@@ -17,7 +19,7 @@
 
     const stateOf = el => {
         let state = states.get(el)
-        if (!state) states.set(el, state = { el, angle: 0, frozen: false, touch: false, figure: el.classList.contains('person'), view: 0, ghost: null })
+        if (!state) states.set(el, state = { el, angle: 0, frozen: false, touch: false, figure: el.classList.contains('person'), scene: el.hasAttribute('data-turn'), view: 0, ghost: null })
         return state
     }
     const spinning = state => !state.frozen && (state === current || state.touch)
@@ -53,6 +55,7 @@
     function paint(state) {
         const { el } = state, rest = !state.frozen && !spinning(state) && state.angle === 0
         if (state.figure) showView(state, ((Math.round(state.angle / STEP) % VIEWS) + VIEWS) % VIEWS)
+        else if (state.scene) el.dispatchEvent(new CustomEvent('turn', { detail: { angle: state.angle } }))
         else el.style.transform = rest ? '' : 'perspective(900px) rotateY(' + state.angle.toFixed(2) + 'deg)'
         if (rest) {
             delete el.dataset.spin; delete el.dataset.view

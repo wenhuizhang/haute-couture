@@ -93,6 +93,26 @@ function drawPrint(ctx, size, print, base) {
   } else if (print.type === 'image' && print.image) ctx.drawImage(print.image, 0, 0, size, size)
 }
 
+// Cloth as it is drawn, here and on the colour page.
+export function clothMaterial() {
+  const material = new THREE.MeshPhysicalMaterial({ side: THREE.DoubleSide, roughness: .8, envMapIntensity: .9 })
+  // Armholes and necklines are trimmed in the shader along the zero line of
+  // the `cut` field, which gives a smooth edge on a coarse mesh. `under` does
+  // the same for cloth that pokes through a garment worn over it.
+  material.onBeforeCompile = shader => {
+    shader.vertexShader = 'attribute float cut;\nattribute float under;\nvarying float vCut;\nvarying float vUnder;\n' + shader.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvCut = cut;\nvUnder = under;')
+    shader.fragmentShader = 'varying float vCut;\nvarying float vUnder;\n' + shader.fragmentShader.replace('#include <clipping_planes_fragment>', 'if (vCut > 0.0 || vUnder > 0.0) discard;\n#include <clipping_planes_fragment>')
+  }
+  return material
+}
+// The weave of a fabric as a relief that repeats over the cloth.
+export function bumpTexture(key) {
+  const texture = new THREE.CanvasTexture(weaveTile(key)), tile = WEAVE_TILE[key] || 3
+  texture.wrapS = texture.wrapT = THREE.RepeatWrapping
+  texture.repeat.set(1 / tile, 1 / tile)
+  return texture
+}
+
 export async function mountDrape(host, scan) {
   if (!host || host.dataset.mounted || !core) return null
   host.dataset.mounted = '1'
@@ -356,17 +376,6 @@ export async function mountDrape(host, scan) {
   // ----------------------------------------------------------------- layers
   const designOf = l => ({ kind: l.kind, ease: l.ease, length: l.length, flare: l.flare, slit: l.slit, slitRight: l.slitRight, vent: l.vent, neck: l.neck, front: l.front, buttons: l.buttons, adjust: l.adjust, points: l.points.map(pt => [pt.level, pt.delta]) })
   const fabricOf = l => Object.assign({}, core.FABRICS[l.fabricKey], l.fabric)
-  function clothMaterial() {
-    const material = new THREE.MeshPhysicalMaterial({ side: THREE.DoubleSide, roughness: .8, envMapIntensity: .9 })
-    // Armholes and necklines are trimmed in the shader along the zero line of
-    // the `cut` field, which gives a smooth edge on a coarse mesh. `under` does
-    // the same for cloth that pokes through a garment worn over it.
-    material.onBeforeCompile = shader => {
-      shader.vertexShader = 'attribute float cut;\nattribute float under;\nvarying float vCut;\nvarying float vUnder;\n' + shader.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvCut = cut;\nvUnder = under;')
-      shader.fragmentShader = 'varying float vCut;\nvarying float vUnder;\n' + shader.fragmentShader.replace('#include <clipping_planes_fragment>', 'if (vCut > 0.0 || vUnder > 0.0) discard;\n#include <clipping_planes_fragment>')
-    }
-    return material
-  }
   function dropLayer(l) {
     if (l.mesh) { turntable.remove(l.mesh); l.mesh.geometry.dispose() }
     if (l.extras) { turntable.remove(l.extras.group); l.extras.dispose() }
@@ -458,12 +467,6 @@ export async function mountDrape(host, scan) {
     texture.colorSpace = THREE.SRGBColorSpace
     texture.anisotropy = 4
     texture.repeat.set(1 / period, 1 / period)
-    return texture
-  }
-  function bumpTexture(key) {
-    const texture = new THREE.CanvasTexture(weaveTile(key)), tile = WEAVE_TILE[key] || 3
-    texture.wrapS = texture.wrapT = THREE.RepeatWrapping
-    texture.repeat.set(1 / tile, 1 / tile)
     return texture
   }
   function paintMaterial(l) {
